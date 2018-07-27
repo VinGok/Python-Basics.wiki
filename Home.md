@@ -10,7 +10,7 @@
 - 2 programming tasks per week; 3 weeks' deadline for each week's task <br/>
 - All tasks are mandatory, and will be graded on a scale of 10; a minimum of 5 is necessary for acceptance
 - Homework submissions carry credits, and **count significantly** towards final grade (at least 25%)
-- Discussions allowed, but we will watch out strictly for copy cases
+- Discussions allowed, but we are intolerant towards malpractice
 - Submissions through *moodle*
 
 **3.** **Examination**: 
