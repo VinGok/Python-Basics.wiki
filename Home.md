@@ -1,21 +1,21 @@
-## Welcome to the Python Basics Course - Winter 2018!
+## Welcome to the Python Basics Course - Winter 2018
 
-## The deadline for credits is 5th January 2019. I will be in my office all day. The condition for credits is 80% attendance (or appologized) and 80% of homeworks (We will create a credit system of 100 points max - it means that you must have 80 points from homeworks minimum to be. [The situation you can check in moodle.]
+### Course Structure
 
-## For the exam only students with credits will be pertmitted.
+**1.** **Class**:
+- 1.5 hours of teaching + 0.5 hours of practice + 10 minutes' break
+- 80% attendance for gaining eligibility to take up examination (with an exception though)
 
-## The term for exam is **we will agree** 2017/2017 in our schoolroom Pc.4.
-1. Written part 1 PM -75 minutes
-1. 60 minutes marking, validation
-1. Individual oral exams - 30 minutes each up to 8 PM.
+**2.** **Homework**: 
+- 2 programming tasks per week; 3 weeks' deadline for each week's task <br/>
+- All tasks are mandatory, and will be graded on a scale of 10; a minimum of 5 is necessary for acceptance
+- Homework submissions carry credits, and **count significantly** towards final grade (at least 25%)
+- Discussions allowed, but we will watch out strictly for copy cases
+- Submissions through *moodle*
 
-## The second term for exam is .........
-1. Written part 1 PM -75 minutes
-1. 60 minutes marking, validation
-1. Individual oral exams - 30 minutes each up to the last.
+**3.** **Examination**: 
+- Spread over 2 parts - *objective* and *programming*
+- Objective - no access to books and internet; Programming - access to notes, textbooks, but not internet
+- More details as we approach the exam dates
 
-## The third term for exam is ........ This time with examining board.
-1. Written part 1 PM -75 minutes
-1. 60 minutes marking, validation
-1. Individual oral exams - 30 minutes each up to the last.
 
