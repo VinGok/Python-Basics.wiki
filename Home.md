@@ -1,4 +1,4 @@
-## Welcome to the Python Basics Course - Winter 2018
+## Welcome to Python Basics Course - Winter 2018
 
 ### Course Structure
 
