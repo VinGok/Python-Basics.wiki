@@ -12,6 +12,7 @@
 - Homework submissions carry credits, and **count significantly** towards final grade (at least 25%)
 - Discussions allowed, but we are intolerant towards malpractice
 - Submissions through *moodle*
+- **Challenge Assignment** - To be attempted individually; successful candidates will get exemption from attending classes and other homework; can appear directly for the examination!
 
 **3.** **Examination**: 
 - Spread over 2 parts - *objective* and *programming*
