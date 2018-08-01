@@ -24,12 +24,13 @@
 
 ***
 
-## Login Credentials
-### Desktop Machine
+### Login Credentials
+
+**Desktop Machine**:
 - Username:
 - Password:
 
-### Virtual Machine
+**Virtual Machine**:
 - IP address: 160.217.213.xxx
 - Username: 
 - Password:
