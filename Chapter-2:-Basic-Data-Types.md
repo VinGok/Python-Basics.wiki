@@ -1,11 +1,15 @@
 Data type deals with the form of data. Example: integer, floating, boolean, etc.
 
 Data types
-1. Basic
-- Integer: integral values; Examples: 2, 100, -1000, etc.
-- Float: fractional values; Examples: 2.0, 100.9999, -999.12, etc.
-- String: single/multiple characters; Examples: 'python', 'basics', 'python-basics', etc.
+1. **Basic**
+- **Integer**: integral values; Examples: 2, 100, -1000, etc.
+- **Float**: fractional values; Examples: 2.0, 100.9999, -999.12, etc.
+- **String**: single/multiple characters; Examples: 'python', 'basics', 'python-basics', etc.
 2. Collection
+- **List**: 
+- **Tuple**: 
+- **Set**: 
+- **Dictionary**: 
 
 
 ** Identifiers and Keywords
