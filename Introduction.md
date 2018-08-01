@@ -29,5 +29,7 @@ Python is a dominantly used *interpreted language* that has
 - rich, extensive set of libraries
 - easy portability across operating systems
 
-Applications - YouTube, Google search engine, Quora, Dropbox, Instagram, among others.
-###
+
+***
+Applications - YouTube, Google search engine, Quora, Dropbox, Instagram, among other#s.
+##
