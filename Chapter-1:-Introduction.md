@@ -51,6 +51,6 @@ Applications using Python - YouTube, Google search engine, Quora, Dropbox, Insta
 ***
 
 ### Python installation 
-Installed Python 3.x; editor PyCharm.
+Installed **Python 3.x**; **PyCharm** editor.
 ***
 
