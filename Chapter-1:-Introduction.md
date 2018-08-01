@@ -36,6 +36,18 @@ Python is a dominantly used *interpreted language* that has
 Applications using Python - YouTube, Google search engine, Quora, Dropbox, Instagram, among others.
 
 ***
+### Login Credentials
+## Desktop Machine
+- Username:
+- Password:
+
+## Virtual Machine
+- IP address: 160.217.213.xxx
+- Username: 
+- Password:
+
+***
 ### Python installation 
 Installed Python 3.x; editor PyCharm.
 ***
+
