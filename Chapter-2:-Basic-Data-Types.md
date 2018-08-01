@@ -74,13 +74,30 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 |bin(i)| Returns the binary representation of int i as a string|
 |hex(i)|Returns the hexadecimal representation of i as a string |
 |int(x)| Converts object x to an integer; raises ValueError on failure—or TypeError if x ’s data type does not support integer conversion. If x is a floating-point number it is truncated.|
-|int(s, base)| Converts str s to an integer; raises ValueError on failure. If the optional base argument is given it should be an integer between 2 and 36 inclusive. Returns the octal representation of i as a string|
+|int(s, base)      | Converts str s to an integer; raises ValueError on failure. If the optional base argument is given it should be an integer between 2 and 36 inclusive. Returns the octal representation of i as a string|
+
+**Base conversion**
+
+1. Decimal to binary 
+- Go on **dividing** decimal number **d** by 2 until it is no more divisible
+- After each division, note down the reminders (1 or 0)
+- At the end, write the reminders in reverse chronological order to get the binary equivalent of **d**
+
+2. Binary to decimal
+- Associate each digit of binary number with pow(2, x) where x = 0 for the rightmost digit and increases by 1 leftwards
+- **Multiply** each digit with the corresponding pow(2, x)
+- Add all products to get the decimal number
+
+3. Any to any
+- Convert Any to decimal
+- Convert decimal to any
+
 
 ```diff
 ->>> bin(10)
 '0b1010'
 
-->>> int('1010',2)
+->>> int('1010', 2)
 10
 
 ->>> int('1010')
