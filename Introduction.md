@@ -20,3 +20,4 @@
 - More details as we approach the exam dates
 
 
+### Why learn Python?
