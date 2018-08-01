@@ -36,3 +36,4 @@ Python is a dominantly used *interpreted language* that has
 Applications using Python - YouTube, Google search engine, Quora, Dropbox, Instagram, among others.
 
 ***
+### Python installation 
