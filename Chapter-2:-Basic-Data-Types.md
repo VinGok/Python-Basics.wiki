@@ -28,16 +28,16 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 - **Set**: modifiable, unordered group of basic data types
 - **Dictionary**: modifiable, unordered group of name-value pairs
 
-##
+***
 
-Integer
-1. int
-1. boolean
+## Integer
+- int: 10, 35, -499
+- boolean: True, False
 
-*** Numeric Operators and Functions
+**Numeric Operators and Functions**
 
 |Syntax |Description|
-|-------------------|---------------------------------------------------------------------------------------|
+|------------------------|----------------------------------------------------------------------------------|
 |x + y |Adds number x and number y|
 |x - y |Subtracts y from x|
 |x * y |Multiplies x by y|
@@ -46,14 +46,28 @@ Integer
 |x % y| Produces the modulus (remainder) of dividing x by y|
 |x ** y| Raises x to the power of y ; see also the pow() functions|
 |-x| Negates x ; changes x ’s sign if nonzero, does nothing if zero|
-|+x |Does nothing; is sometimes used to clarify code|
 |abs(x)| Returns the absolute value of x|
-|divmod(x, y) |Returns the quotient and remainder of dividing x by y as a tuple of two integers|
-|pow(x, y)| Raises x to the power of y ; the same as the ** operator|
-|pow(x, y, z)|faster alternative to (x ** y) % z|
-|round(x, n)| Returns x rounded to n integral digits if n is a negative int or returns x rounded to n decimal places if n is a positive int, the returned value has the same type as x|
+|divmod(x, y)     |Returns the quotient and remainder of dividing x by y as a tuple of two integers|
+|pow(x, y)  | Raises x to the power of y ; the same as the ** operator|
 
-** Integer Conversion Functions
+
+```diff
+->>> a=120
+->>> b=80
+->>> c=50
+
+->>> type(a)
+<class 'int'>
+
+->>> divmod(a, b)
+(1, 40)
+
+->>> a+b/c
+121.6
+```
+##
+
+**Integer Conversion Functions**
 
 |Syntax |Description|
 |-------------------|---------------------------------------------------------------------------------------|
@@ -62,7 +76,23 @@ Integer
 |int(x)| Converts object x to an integer; raises ValueError on failure—or TypeError if x ’s data type does not support integer conversion. If x is a floating-point number it is truncated.|
 |int(s, base)| Converts str s to an integer; raises ValueError on failure. If the optional base argument is given it should be an integer between 2 and 36 inclusive. Returns the octal representation of i as a string|
 
-** Integer Bitwise Operators
+```diff
+->>> bin(10)
+'0b1010'
+
+->>> int('1010',2)
+10
+
+->>> int('1010')
+1010
+
+->>> hex(14600926)
+'0XDECADE'
+
+```
+##
+
+**Integer Bitwise Operators**
 
 |Syntax |Description|
 |-------------------|---------------------------------------------------------------------------------------|
@@ -72,9 +102,12 @@ Integer
 |i << j| Shifts i left by j bits; like i * (2 <sup>j</sup>) without overflow checking|
 |i >> j| Shifts i right by j bits; like i // (2<sup>j</sup>) without overflow checking|
 |~i| Inverts i ’s bits|
+##
 
-*** Boolean
-_and or not_
+**Boolean**
+- and - True only if all operands are True; else False
+- or - False only if all operands are False; else True
+- not - invert the operand's value
 
 ```diff
 ->>> a=True
