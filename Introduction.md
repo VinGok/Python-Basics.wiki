@@ -19,5 +19,15 @@
 - Objective - no access to books and internet; Programming - access to notes, textbooks, but not internet
 - More details as we approach the exam dates
 
+##
 
-### Why learn Python?
+### What is Python and why learn it?
+
+Python is a dominantly used *interpreted language* that has
+- user-friendly, English-like syntax
+- powerful syntax allowing the programmer to focus more on logic and less on optimization
+- rich, extensive set of libraries
+- easy portability across operating systems
+
+Applications - YouTube, Google search engine, Quora, Dropbox, Instagram, among others.
+##
