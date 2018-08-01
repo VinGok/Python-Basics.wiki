@@ -81,15 +81,22 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 1. Decimal to binary 
 - Go on **dividing** decimal number **d** by 2 until it is no more divisible
 - After each division, note down the reminders (1 or 0)
-- At the end, write the reminders in reverse chronological order to get the binary equivalent of **d**
+- At the end, write the reminders in reverse chronological order to get the binary equivalent of **d** </br></br>
+
 
 2. Binary to decimal
 - Associate each digit of binary number with pow(2, x) where x = 0 for the rightmost digit and increases by 1 leftwards
 - **Multiply** each digit with the corresponding pow(2, x)
 - Add all products to get the decimal number
 
-3. Any to any
-- Convert Any to decimal
+3. Decimal to any
+- Replace 2 in (1) by the current base
+
+4. Any to decimal
+- Replace 2 in (2) by the current base
+
+5. ANY (non-decimal) to any (non-decimal)
+- Convert ANY to decimal
 - Convert decimal to any
 
 
