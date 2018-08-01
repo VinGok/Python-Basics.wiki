@@ -1,26 +1,9 @@
-Data type deals with the form of data. Example: integer, floating, boolean, etc.
+## Identifiers
+Variable names given for data type values. Identifiers point to the memory location that hold the data.
 
-Data types
-1. **Basic**
-- **Integer**: integral values; Examples: 2, 100, -1000, etc.
-- **Float**: fractional values; Examples: 2.0, 100.9999, -999.12, etc.
-- **String**: single/multiple characters; Examples: 'python', 'basics', 'python-basics', etc.
-2. Collection
-- **List**: 
-- **Tuple**: 
-- **Set**: 
-- **Dictionary**: 
-
-
-** Identifiers and Keywords
-*** 1st rule
-The names we give to our object references are called _identifiers_ or just plain _names_. The start char-
-acter can be anything that Unicode considers to be a letter, including the ASCII
-letters (“a”, “b”, ..., “z”, “A”, “B”, ..., “Z”), the underscore (“_”), as well as the let-
-ters from most non-English languages. Identifiers are case-sensitive - _mCipher, MCIPHER, Mcipher_ are different identifiers. 
-
-*** 2nd rule
-No identifier can have the same name as one of Python’s keywords.
+**Rules to follow while naming identifiers**
+- The start character can be any alphabet ("a", "b", ..., "z", "A", "B", ..., "Z"), the underscore ("_"), as well as the letters from most non-English languages. Identifiers are **case-sensitive**.
+- Avoid using Python’s keywords, function names, data types (int, float, string, etc).
 
 
 |Python’s |keywords ||||||
@@ -30,49 +13,27 @@ No identifier can have the same name as one of Python’s keywords.
 |assert |del |finally |import |nonlocal |return |yield|
 |break |elif |for |in |not |True |class| else |from| is |or| try | 
 
-Avoid using _NotImplemented_ and _Ellipsis_ , and the name of any of Python’s built-in data types (such as _int_ , _float_ , _list_ , _str_ , _tuple_ )
+***
+## Data types
 
-Built-in function called _dir()_ returns a list of an object’s attributes. Those that begin with a capital letter are _Python’s built-in exceptions_; others are _function_ and _data type_ names. Names that begin with one or two leading underscores __ (and that don’t end with two underscores) are treated specially in some contexts.
-```diff
-->>> dir()
-['__builtins__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'a', 'i', 'q']
+Data type deals with the form of data. Example: integer, floating, boolean, etc.
 
-->>> dir('__builtins__')
-['__add__', '__class__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getnewargs__', '__gt__', '__hash__', '__init__', '__iter__', '__le__', '__len__', '__lt__', '__mod__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__rmod__', '__rmul__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'capitalize', 'casefold', 'center', 'count', 'encode', 'endswith', 'expandtabs', 'find', 'format', 'format_map', 'index', 'isalnum', 'isalpha', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'maketrans', 'partition', 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase', 'title', 'translate', 'upper', 'zfill']
+1. Basic
+- **Integer**: integral values; Examples: 2, 100, -1000, etc.
+- **Float**: fractional values; Examples: 2.0, 100.9999, -999.12, etc.
+- **String**: single/multiple characters; Examples: 'python', 'basics', 'python-basics', etc.
+2. Collection
+- **List**: modifiable, ordered group of basic data types
+- **Tuple**: un-modifiable, ordered group of basic data types
+- **Set**: modifiable, unordered group of basic data types
+- **Dictionary**: modifiable, unordered group of name-value pairs
 
-->>> a="124567"
-->>> a.__contains__("7")
-True
+##
 
-->>> a.index("45")
-2
-
-->>> "A".islower()
-False
-```
-_ is used in _for ... in_ loops, when content of variable has no meaning. But is has content.
-```diff
-->>> _ = "Madonna"
-->>> _
-'Madonna'
-
-all Unicode
-->>> import math as m
-->>> π = m.pi
-->>> π
-3.141592653589793
-```
-
-*** Integral Types
+Integer
 1. int
 1. boolean
 
-```diff
-coding
-->>> import locale
-->>> locale.getpreferredencoding()
-'UTF-8'
-```
 *** Numeric Operators and Functions
 
 |Syntax |Description|
