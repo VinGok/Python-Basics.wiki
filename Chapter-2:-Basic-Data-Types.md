@@ -1,9 +1,12 @@
-* Chapter 2: Data types
+Data type deals with the form of data. Example: integer, floating, boolean, etc.
 
-** Development drawing for Linux
-Try [yEd Graph Editor](http://www.yworks.com/products/yed/download) 
-or 
-[Lucidchart free version](https://www.lucidchart.com/)
+Data types
+1. Basic
+- Integer: integral values; Examples: 2, 100, -1000, etc.
+- Float: fractional values; Examples: 2.0, 100.9999, -999.12, etc.
+- String: single/multiple characters; Examples: 'python', 'basics', 'python-basics', etc.
+2. Collection
+
 
 ** Identifiers and Keywords
 *** 1st rule
