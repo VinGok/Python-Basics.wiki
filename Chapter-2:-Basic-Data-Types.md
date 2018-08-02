@@ -327,6 +327,7 @@ Slicing - extracting a portion of the string
 Striding - Selectively choose while slicing
 
 ```diff
+->>> a = "this is Python Basics course"
 ->>> a[2:14:2]
 'i sPto'
 
@@ -340,61 +341,33 @@ Striding - Selectively choose while slicing
 'ti sPto aiscus'
 ```
 
-```diff
-->>> sorted([ord(i) for i in a])
-[32, 76, 84, 97, 101, 105, 105, 110, 110, 111, 114, 114, 115, 116, 121]
-
-->>> sorted([ord(a[i]) for i in range(0,len(a),2)])
-[32, 84, 97, 105, 111, 114, 114, 116]
-
-->>> sorted(a.upper())
-[' ', 'A', 'E', 'I', 'I', 'L', 'N', 'N', 'O', 'R', 'R', 'S', 'T', 'T', 'Y']
-->>> "".join(sorted(a.upper()))
-' AEIILNNORRSTTY'
-
-or :-)
-
-->>> "\"],[\"".join(sorted(a.upper()))
-' "],["A"],["E"],["I"],["I"],["L"],["N"],["N"],["O"],["R"],["R"],["S"],["T"],["T"],["Y'
-
-Try
-->>> a
-'Tyrion Lanister'
-->>> a[5]
-'n'
-->>> a[4:5]
-'o'
-->>> a[-1:1:-2]
-'rtia or'
-```
-
-*** Sorting
-[see](https://docs.python.org/3/howto/sorting.html#sortinghowto)
-```diff
-->>> "".join(sorted(a,reverse=True))
-'ytsrronniieaTL '
-```
-*** String Operators and Methods
-try 
+**String Operators and Methods**
 
 1.  join
 1.  \+
 1.  \*
 
-*** ValueError - exception on failure
 
+|Syntax |Description|
+|-----------------------------|------------------------------------------------------------------------------|
+|s.count(t,start, end)|Returns the number of occurrences of str t in str s (or in the start:end slice of s)|
+|s.find(t,start, end) |Returns the leftmost position of t in s (or in the start:end slice of s ) or -1 if not found. Use str.rfind() to find the rightmost position. See also str.index()|
+|s.index(t, start, end)| Returns the leftmost position of t in s (or in the start:end slice of s ) or raises ValueError if not found. Use str.rindex() to search from the right. See str.find()|
+|s.join(seq)| Returns the concatenation of every item in the sequence seq , with str s (which may be empty) between each one|
+|s.lower() | Returns a lowercased copy of s ; see also str.upper()|
+|s.strip(chars) | Returns a copy of s with leading and trailing whitespace (or the characters in str chars ) removed; str.lstrip() strips only at the start, and str.rstrip() strips only at the end|
+|s.swapcase() | Returns a copy of s with uppercase characters lowercased and lowercase characters uppercased; see also str.lower() and str.upper()|
+|s.upper() | Returns an uppercased copy of s ; see also str.lower()|
 
+**Additional Functions**
 |Syntax |Description|
 |-----------------------------|------------------------------------------------------------------------------|
 |s.capitalize() |Returns a copy of str s with the first letter capitalized; see also the str.title() method
 |s.center(width,char)|Returns a copy of s centered in a string of length width padded with spaces or optionally with char (a string of length 1); see str.ljust() , str.rjust() , and str.format()__|
-|s.count(t,start, end)|Returns the number of occurrences of str t in str s (or in the start:end slice of s)|
 |s.encode(encoding,err)|Returns a bytes object that represents the string using the default encoding or using the specified encoding and handling errors according to the optional err argument bytes |
 |s.endswith(x,start, end) |Returns True if s (or the start:end slice of s ) ends with str x or with any of the strings in tuple x ; otherwise, returns False . See also str.startswith(). |
 |s.expandtabs(size) | Returns a copy of s with tabs replaced with spaces in multiples of 8 or of size if specified| 
-|s.find(t,start, end) |Returns the leftmost position of t in s (or in the start:end slice of s ) or -1 if not found. Use str.rfind() to find the rightmost position. See also str.index()|
 |s.format(...) |Returns a copy of s formatted according to the given arguments. This method and its arguments are covered in the next subsection.|
-|s.index(t, start, end)| Returns the leftmost position of t in s (or in the start:end slice of s ) or raises ValueError if not found. Use str.rindex() to search from the right. See str.find()|
 |s.isalnum() |Returns True if s is nonempty and every character in s is alphanumeric|
 |s.isalpha() |Returns True if s is nonempty and every character in s is alphabetic|
 |s.isdecimal() |Returns True if s is nonempty and every character in s is a Unicode base 10 digit|
@@ -406,21 +379,18 @@ try
 |s.isspace() |Returns True if s is nonempty and every character in s is a whitespace character|
 |s.istitle() |Returns True if s is a nonempty title-cased string; see also str.title()|
 |s.isupper() |Returns True if str s has at least one uppercaseable character and all its uppercaseable characters are uppercase; see also str.islower()|
-|s.join(seq)| Returns the concatenation of every item in the sequence seq , with str s (which may be empty) between each one|
 |s.ljust(width,char) |Returns a copy of s left-aligned in a string of length width padded with spaces or optionally with char (a string of length 1). Use str.rjust() to right-align and str.center() to center. See also str.format()|
-|s.lower() | Returns a lowercased copy of s ; see also str.upper()|
 |s.maketrans() | Companion of str.translate() ; see text for details|
 |s.partition(t) | Returns a tuple of three strings—the part of str s before the leftmost str t , t , and the part of s after t ; or if t isn’t in s returns s and two empty strings. Use str.rpartition() to partition on the rightmost occurrence of t .|
 |s.replace(t, u, n) | Returns a copy of s with every (or a maximum of n if given) occurrences of str t replaced with str u|
 |s.split(t, n) |Returns a list of strings splitting at most n times on str t ; if n isn’t given, splits as many times as possible; if t isn’t given, splits on whitespace. Use str.rsplit() to split from the right—this makes a difference only if n is given and is less than the maximum number of splits possible.|
 |s.splitlines(f) | Returns the list of lines produced by splitting s on line terminators, stripping the terminators unless f is True|
 |s.startswith( x, start, end) | Returns True if s (or the start:end slice of s ) starts with str x or with any of the strings in tuple x ; otherwise, returns False . See also str.endswith() .|
-|s.strip(chars) | Returns a copy of s with leading and trailing whitespace (or the characters in str chars ) removed; str.lstrip() strips only at the start, and str.rstrip() strips only at the end|
-|s.swapcase() | Returns a copy of s with uppercase characters lowercased and lowercase characters uppercased; see also str.lower() and str.upper()|
 |s.title() | Returns a copy of s where the first letter of each word is uppercased and all other letters are lowercased; see str.istitle()|
 |s.translate() | Companion of str.maketrans() ; see text for details |
-|s.upper() | Returns an uppercased copy of s ; see also str.lower()|
 |s.zfill(w) | Returns a copy of s , which if shorter than w is padded with leading zeros to make it w characters long|
+
+
 
 ```diff
 ->>> a
