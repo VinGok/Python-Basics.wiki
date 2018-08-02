@@ -128,9 +128,17 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 ##
 
 **Boolean**
+- Generates a truth value - *True* or *False*
+- Examples: 1 < 2 - False, 10 > 5 - True
+
+**Boolean Operators**
 - and - True only if all operands are True; else False
 - or - False only if all operands are False; else True
 - not - invert the operand's value
+
+**Important**: Every data type is associated with a boolean value.
+False - 0, 0.0, '', [], {}, ()
+True - all others
 
 ```diff
 ->>> a=True
