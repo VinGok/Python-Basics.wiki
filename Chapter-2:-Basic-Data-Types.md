@@ -289,14 +289,14 @@ SyntaxError: invalid syntax
  **Important**: Indexing in Python begins from 0 and not 1.
 
 ```diff
-->>> a="Tyrion Lanister"
+->>> a = "this is Python Basics course"
 ->>> a[5]
-'n'
+'i'
 
 ->>> a[-2]
-'e'
+'s'
 
-->>> a[15]
+->>> a[28]
 IndexError: string index out of range
 ```
 
@@ -304,20 +304,21 @@ IndexError: string index out of range
 Slicing - extracting a portion of the string
 
 ```diff
+->>> a = "this is Python Basics course"
 ->>> a[5:10]
-'n Lan'
+'is Py'
 
-->>> [-5:-2]
-'ist'
+->>> a[-5:-2]
+'our'
 
 ->>> a[:]
-'Tyrion Lanister'
+'this is Python Basics course'
 
 ->>> a[2:]
-'rion Lanister'
+'is is Python Basics course'
 
 ->>> a[:8]
-'Tyrion L'
+'this is '
 
 ->>> a[-2:7]
 ''
@@ -327,16 +328,16 @@ Striding - Selectively choose while slicing
 
 ```diff
 ->>> a[2:14:2]
-'ro ait'
+'i sPto'
 
 ->>> a[-2:-14:-1]
-'etsinaL noir'
+'sruoc scisaB'
 
 ->>> a[-2:14:1]
-'e'
+''
 
 ->>> a[::2]
-'Tro aitr'
+'ti sPto aiscus'
 ```
 
 ```diff
