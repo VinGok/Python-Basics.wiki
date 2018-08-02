@@ -270,7 +270,7 @@ Decimal('7.3688738651547538438535411842167377471923828125')
 ***
 
 ## Strings
-String is enclosed within **' '** **" "** or **""" """**
+String is enclosed within single quote (**' '**) or double quote (**" "**) or triple quotes (**""" """**).
 If you want to use the same quotes as a part of the string, the escape sequence **\** must precede the quotes.
 
 
@@ -284,14 +284,10 @@ this is "Python Basics" course
 
 ->>> b = 'this is 'Python Basics' course'
 SyntaxError: invalid syntax
-
-text = """A triple quoted string like this can include 'quotes' and
-"quotes" without formality. We can also escape newlines \
-so this particular string is actually only two lines long."""
 ```
 
 
-*** Sorting
+## Sorting
 Different alphabetic order for national alphabets. By default, Python using Unicode code points. Late we will see other options.
 The whole issue of sorting Unicode strings is explained in detail in the Unicode Collation Algorithm document ( unicode.org/reports/tr10 ).
 
