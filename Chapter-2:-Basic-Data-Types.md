@@ -137,55 +137,71 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 - not - invert the operand's value
 
 **Important**: Every data type is associated with a boolean value.
-False - 0, 0.0, '', [], {}, ()
-True - all others
+False - 0, 0.0, '', [], {}, (); True - all others
 
 ```diff
 ->>> a=True
 ->>> type(a)
 <class 'bool'>
-->>> a is 1
-False
+
 ->>> a == 1
 True
-->>> a is True
+
+->>> b = 0.0
+->>> not b
 True
-```
-*** Floating point
-Python provides three kinds of floating-point values: the built-in _float_ and _complex_ types, and the _decimal_. If an operation is attempted using incompatible types, a _TypeError_ exception is raised.
 
-```diff
-->>> for i in [0.00089, 8.9e-05, 8.9, -0.89,2,1+4j,True,"ab",[1,2,5]]:
--	print(i,type(i))
-	
-0.00089 <class 'float'>
-8.9e-05 <class 'float'>
-8.9 <class 'float'>
--0.89 <class 'float'>
-2 <class 'int'>
-(1+4j) <class 'complex'>
-True <class 'bool'>
-ab <class 'str'>
-[1, 2, 5] <class 'list'>
+->>> b = 0.00000000000001
+->>> not b
+False
 ```
 
-** Try it practically
+***
+
+## Floating point
+Python provides three kinds of floating-point values
+- the built-in *float* 
+- *complex* - real and imaginary parts can be floating; Example: 1.1 + 4.5j
+- *decimal* - higher precision than built-in float
+
 ```diff
+->>> a = 1.1=4.5j
+->>> type(a)
+<class 'complex'>
+
 ->>> import math as m
 ->>> from decimal import Decimal as d
 ->>> m.pi
 3.141592653589793
+
 ->>> d(m.pi)
 Decimal('3.141592653589793115997963468544185161590576171875')
+
 ->>> type(d(m.pi))
 <class 'decimal.Decimal'>
-->>> type(m.pi)
-<class 'float'>
-->>> round(d(m.pi),13)
-Decimal('3.1415926535898')
 
+->>> 23/2.22
+10.36036036036036
+
+->>> d(23)/d(2.22)
+Decimal('10.36036036036035944846546472')
 ```
-*** Math Module’s Functions and Constants
+
+**Math Module’s Functions and Constants**
+
+|Syntax |Description|
+|------------|-------------------------------------------------------------------------------|
+|math.ceil(x) |Returns ⎡ x ⎤ , i.e., the smallest integer greater than or equal to x as an int|
+|math.e| The constant e; approximately 2.718 281 828 459 045 1|
+|math.exp(x)| Returns e<sup>x</sup>|
+|math.fabs(x) |Returns the absolute value of x as a float|
+|math.floor(x) |Returns ⎣ x ⎦ , i.e., the largest integer less than or equal to x as an int|
+|math.isinf(x) |Returns True if float x is ± inf (± ∞)|
+|math.isnan(x) |Returns True if float x is nan (“not a number”)|
+|math.pi |The constant π; approximately 3.141 592 653 589 793 1|
+|math.sqrt(x) |Returns square root of x|
+
+**Additional functions**
 
 |Syntax |Description|
 |------------|-------------------------------------------------------------------------------|
@@ -196,58 +212,42 @@ Decimal('3.1415926535898')
 |math.atan(x) |Returns the arc tangent of x in radians|
 |math.atan2(y, x) |Returns the arc tangent of y / x in radians|
 |math.atanh(x) |Returns the arc hyperbolic tangent of x in radians|
-|math.ceil(x) |Returns ⎡ x ⎤ , i.e., the smallest integer greater than or equal to x as an int|
 |math.copysign(x,y) |Returns x with y's sign|
 |math.cos(x) |Returns the cosine of x in radians|
 |math.cosh(x) |Returns the hyperbolic cosine of x in radians|
 |math.degrees(r) |Converts float r from radians to degrees|
-|math.e| The constant e; approximately 2.718 281 828 459 045 1|
-|math.exp(x)| Returns e<sup>x</sup>|
-|math.fabs(x) |Returns the absolute value of x as a float|
 |math.factorial(x) |Returns x!|
-|math.floor(x) |Returns ⎣ x ⎦ , i.e., the largest integer less than or equal to x as an int|
 |math.fmod(x, y) |Produces the modulus (remainder) of dividing x by y ; this produces better results than % for float s|
 |math.frexp(x)| Returns a 2-tuple with the mantissa (as a float) and n the exponent (as an int) so, x= m×2<sup>n</sup> ; see math.ldexp()|
 |math.fsum(i) |Returns the sum of the values in iterable i as a float|
 |math.hypot(x, y) |Returns square root of x<sup>2</sup> + y<sup>2</sup>|
-|math.isinf(x) |Returns True if float x is ± inf (± ∞)|
-|math.isnan(x) |Returns True if float x is nan (“not a number”)|
 |math.ldexp(m, n) |Returns m×2<sup>n</sup>|
 |math.log(x, b) |Returns log x to the base b; b is optional and defaults to math.e|
 |math.log10(x)| Returns log x to the base 10|
 |math.log1p(x) |Returns log (1 + x) to the base e|
 |math.modf(x) |Returns x's fractional and whole parts as two floats|
-|math.pi |The constant π; approximately 3.141 592 653 589 793 1|
 |math.pow(x, y) |Returns x<sup>y</sup> as a float|
 |math.radians(d) |Converts float d from degrees to radians|
 |math.sin(x) |Returns the sine of x in radians|
 |math.sinh(x)| Returns the hyperbolic sine of x in radians|
-|math.sqrt(x) |Returns square root of x|
 |math.tan(x)| Returns the tangent of x in radians|
 |math.tanh(x) |Returns the hyperbolic tangent of x in radians|
 |math.trunc(x) |Returns the whole part of x as an int ; same as int(x)|
 
-
-*** Complex Numbers
+## Complex Numbers
 ```diff
-->>> for i in [3.5+2j , 0.5j , 4+0j , -1-3.7j]:
--	print(i,type(i))
-	
-(3.5+2j) <class 'complex'>
-0.5j <class 'complex'>
-(4+0j) <class 'complex'>
-(-1-3.7j) <class 'complex'>
-
 ->>> i = 0.5j
 ->>> i.real
 0.0
+
 ->>> i.imag
 0.5
+
 >>> i.conjugate()
 -0.5j
-
 ```
-*** Decimal Numbers
+
+## Decimal Numbers
 Higher precision. Imported module, try _dir(decimal)_
 ```diff
 ->>> import decimal as d
