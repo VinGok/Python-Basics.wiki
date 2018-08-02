@@ -129,7 +129,7 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 
 **Boolean**
 - Generates a truth value - *True* or *False*
-- Examples: 1 < 2 - False, 10 > 5 - True
+- Examples: 1 > 2 - False, 10 > 5 - True
 
 **Boolean Operators**
 - and - True only if all operands are True; else False
