@@ -85,7 +85,7 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 
 
 2. Binary to decimal
-- Associate each digit of binary number with pow(2, x) where x = 0 for the rightmost digit and increases by 1 leftwards
+- Associate each digit of binary number with 2<sup>x</sup>, where x = 0 for the rightmost digit and increases by 1 per digit to it's left
 - **Multiply** each digit with the corresponding pow(2, x)
 - Add all products to get the decimal number
 
@@ -123,9 +123,8 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 |i \| j | Bitwise OR of int i and int j ; negative numbers are assumed to be represented using 2’s complement|
 |i ^ j| Bitwise XOR (exclusive or) of i and j|
 |i & j| Bitwise AND of i and j|
-|i << j| Shifts i left by j bits; like i * (2 <sup>j</sup>) without overflow checking|
-|i >> j| Shifts i right by j bits; like i // (2<sup>j</sup>) without overflow checking|
-|~i| Inverts i ’s bits|
+|i << j| Shifts i left by j bits; like i * (2 <sup>j</sup>)|
+|i >> j| Shifts i right by j bits; like i // (2<sup>j</sup>)|
 ##
 
 **Boolean**
