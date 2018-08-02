@@ -360,6 +360,7 @@ Striding - Selectively choose while slicing
 |s.upper() | Returns an uppercased copy of s ; see also str.lower()|
 
 **Additional Functions**
+
 |Syntax |Description|
 |-----------------------------|------------------------------------------------------------------------------|
 |s.capitalize() |Returns a copy of str s with the first letter capitalized; see also the str.title() method
