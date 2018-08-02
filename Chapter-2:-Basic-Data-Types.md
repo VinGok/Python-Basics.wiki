@@ -264,104 +264,32 @@ Decimal and e.g. float cannot be mixed.
 Decimal('21.9047619047619047619047619047619047619047619047619047619047619048')
 ->>> dd(23.15 / math.pi)
 Decimal('7.3688738651547538438535411842167377471923828125')
-
 ```
-** Strings
-String is surrounded by **"'** or **"""**
-If "text" is used, you can use ' inside and opposite. If you want to use the same quotas **\** must precede.
 
-_a = "Single 'quotes' are fine; \"doubles\" must be escaped."_
-_b = 'Single \'quotes\' must be escaped; "doubles" are fine.'_
+
+***
+
+## Strings
+String is enclosed within **' '** **" "** or **""" """**
+If you want to use the same quotes as a part of the string, the escape sequence **\** must precede the quotes.
+
+
 ```diff
+->>> a = "this is "Python Basics" course"
+SyntaxError: invalid syntax
+
+->>> a = "this is \"Python Basics\" course"
+->>> print(a)
+this is "Python Basics" course
+
+->>> b = 'this is 'Python Basics' course'
+SyntaxError: invalid syntax
+
 text = """A triple quoted string like this can include 'quotes' and
 "quotes" without formality. We can also escape newlines \
 so this particular string is actually only two lines long."""
 ```
-|Escape |Meaning|
-|------------|-------------------------------------------------------------------------------| 
-|\newline| Escape (i.e., ignore) the newline|
-|\\ |Backslash (\)|
-|\' |Single quote (’)|
-|\" |Double quote (")|
-|\a |ASCII bell (BEL)|
-|\b |ASCII backspace (BS)|
-|\f |ASCII formfeed (FF)|
-|\n |ASCII linefeed (LF)|
-|\N{name} |Unicode character with the given name [see list of Unicode names](https://en.wikipedia.org/wiki/List_of_Unicode_characters)|
-|\ooo |Character with the given octal value|
-|\r |ASCII carriage return (CR)|
-|\t |ASCII tab (TAB)|
-|\uhhhh |Unicode character with the given 16-bit hexadecimal value|
-|\Uhhhhhhhh |Unicode character with the given 32-bit hexadecimal value|
-|\v |ASCII vertical tab (VT)|
-|\xhh |Character with the given 8-bit hexadecimal value|
 
-**Try it**
-```diff
-->>> print("\N{colon}")
-:
-```
-If we need more sophisticated formatting and more escape sequences - use
-
-*** Raw formatting
-```diff
-->>> phone2 = re.compile(r"^((?:[(]\d+[)])?\s*\d+(?:-\d+)?)$")
-->>> print(phone2.pattern)
-'^((?:[(]\d+[)])?\s*\d+(?:-\d+)?)$'
-->>> type(phone2)
-<class '_sre.SRE_Pattern'>
-->>> 
-->>> phone2[3]
-Traceback (most recent call last):
-  File "<pyshell#52>", line 1, in <module>
-    phone2[3]
-TypeError: '_sre.SRE_Pattern' object is not subscriptable
-->>> len(phone2)
-Traceback (most recent call last):
-  File "<pyshell#53>", line 1, in <module>
-    len(phone2)
-TypeError: object of type '_sre.SRE_Pattern' has no len()
-
-
-->>> a=("e""f")
-->>> print(a,type(a))
-ef <class 'str'>
-->>> a=("e","f")
-->>> print(a,type(a))
-('e', 'f') <class 'tuple'>
-->>> a="e" +\
--   "f"
-->>> a
-'ef'
-
-->>> euros = " \N{euro sign} \u20AC \U000020AC"
-->>> euros
-' € € €'
->>> euros = " \N{Circle with vertical fill}"
->>> euros
-' ◍ '
-
-->>> ord("\N{Circle with vertical fill}")
-9677
-
-You can combine
-
-->>> hex(ord("\N{Circle with vertical fill}"))
-'0x25cd'
-
->>> "I need some \u26FE"
-'I need some ⛾'
-```
-*** Comparing Strings
-**** Problems
-*** Various representations in Unicode and UTF-8. 
-One of solution is **normalization** 
-(this is a normalization method—three others are also available,** "NFC" , "NFD" , and "NFKD"** )
-```diff
-->>> import unicodedata
-->>> unicodedata.normalize('NFD', u'\u26FE')
-'⛾'
-```
 
 *** Sorting
 Different alphabetic order for national alphabets. By default, Python using Unicode code points. Late we will see other options.
