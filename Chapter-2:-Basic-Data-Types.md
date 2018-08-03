@@ -384,9 +384,6 @@ this is Python Basics coursethis is Python Basics course
 ->>> a = "this is Python Basics course"
 ->>> print(len(a))
 28
-
-->>> a[::2]
-'ti sPto aiscus'
 ```
 
 |Syntax |Description|
