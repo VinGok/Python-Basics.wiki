@@ -67,7 +67,7 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 ```
 
 **Programming Practice**
-1. Find out which of these has larger area: (i) circle with radius 10 units, (ii) square with side of 18 units.
+1. Find out if a number is even or odd.
 
 ##
 **Integer Conversion Functions**
@@ -159,6 +159,8 @@ True
 False
 ```
 
+**Programming Practice**
+1. Find out if a number is even or odd by extracting the unit digit.
 ***
 
 ## Floating point
@@ -197,7 +199,6 @@ Decimal('10.36036036036035944846546472')
 |math.ceil(x) |Returns ⎡ x ⎤ , i.e., the smallest integer greater than or equal to x as an int|
 |math.e| The constant e; approximately 2.718 281 828 459 045 1|
 |math.exp(x)| Returns e<sup>x</sup>|
-|math.fabs(x) |Returns the absolute value of x as a float|
 |math.floor(x) |Returns ⎣ x ⎦ , i.e., the largest integer less than or equal to x as an int|
 |math.isinf(x) |Returns True if float x is ± inf (± ∞)|
 |math.isnan(x) |Returns True if float x is nan (“not a number”)|
@@ -236,6 +237,9 @@ Decimal('10.36036036036035944846546472')
 |math.tan(x)| Returns the tangent of x in radians|
 |math.tanh(x) |Returns the hyperbolic tangent of x in radians|
 |math.trunc(x) |Returns the whole part of x as an int ; same as int(x)|
+
+**Programming Practice**
+1. Find out which of these has larger area: (i) circle with radius 10 units, (ii) square with side of 18 units.
 
 ## Complex Numbers
 ```diff
@@ -343,6 +347,10 @@ Striding - Selectively choose while slicing
 ->>> a[::2]
 'ti sPto aiscus'
 ```
+
+**Programming Practice**
+1. From the following statement, choose every 3<sup>rd</sup> character starting from the 5<sup>th</sup> character until the end. **This is Python basics course running in Winter semester!**
+2. From the above statement, choose every 2<sup>nd</sup> character between 5<sup>th</sup> and 40<sup>th</sup> character in the reverse order. 
 
 **String Operators and Methods**
 
