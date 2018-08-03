@@ -4,7 +4,7 @@ Variable names given for data type values. Identifiers point to the memory locat
 **Rules to follow while naming identifiers**
 - The start character can be any alphabet ("a", "b", ..., "z", "A", "B", ..., "Z"), the underscore ("_"), as well as the letters from most non-English languages. Identifiers are **case-sensitive**.
 - Avoid using Python’s keywords, function names, data types (int, float, string, etc).
-
+- Identifiers are *case-sensitive*.
 
 |Python’s |keywords ||||||
 | -----|------|------|-----|---- |------|------|
@@ -70,6 +70,7 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 ->>> print("{0} plus {1} equals {2}".format(a, b, a+b))
 30 plus 50 equals 80
 ```
+**Indentations have strict meaning. Do not use them unnecessarily!**
 
 **Programming Practice**
 1. Find out if a number is even or odd.
