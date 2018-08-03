@@ -160,7 +160,7 @@ False
 ```
 
 **Programming Practice**
-1. Find out if a number is even or odd by extracting the unit digit.
+2. Find out if a number is even or odd by extracting the unit digit.
 ***
 
 ## Floating point
@@ -239,7 +239,7 @@ Decimal('10.36036036036035944846546472')
 |math.trunc(x) |Returns the whole part of x as an int ; same as int(x)|
 
 **Programming Practice**
-1. Find out which of these has larger area: (i) circle with radius 10 units, (ii) square with side of 18 units.
+3. Find out which of these has larger area: (i) circle with radius 10 units, (ii) square with side of 18 units.
 
 ## Complex Numbers
 ```diff
@@ -349,8 +349,8 @@ Striding - Selectively choose while slicing
 ```
 
 **Programming Practice**
-1. From the following statement, choose every 3<sup>rd</sup> character starting from the 5<sup>th</sup> character until the end. **This is Python basics course running in Winter semester!**
-2. From the above statement, choose every 2<sup>nd</sup> character between 5<sup>th</sup> and 40<sup>th</sup> character in the reverse order. 
+4. From the following statement, choose every 3<sup>rd</sup> character starting from the 5<sup>th</sup> character until the end. **This is Python basics course running in Winter semester!**
+5. From the above statement, choose every 2<sup>nd</sup> character between 5<sup>th</sup> and 40<sup>th</sup> character in the reverse order. 
 
 **String Operators and Methods**
 
@@ -467,5 +467,5 @@ True
 ```
 
 **Programming Practice**
-1. Count the number of occurrences of the characters **t** and **h** irrespective of their case (upper or lower) in the following statement . **This is a very short paragraph which gives no useful information. The point of this statement is to only make the paragraph long. However, it's time to end it here!**
+1. Count the number of occurrences of the characters **t**, **h**, and non-alphabetic characters in the following statement . **This is a very short paragraph which gives no useful information. The point of this statement is to only make the paragraph long. However, it's time to end it here!**
 2. Which of the following words are palindromes: **racecar**, **malayalam**, **study**, **civic**, **garnish**, **paternal**, **noon** 
