@@ -64,6 +64,11 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 
 ->>> a+b/c
 121.6
+
+->>> a = 30
+->>> b = 50
+->>> print("{0} plus {1} equals {2}".format(a, b, a+b))
+30 plus 50 equals 80
 ```
 
 **Programming Practice**
