@@ -65,8 +65,11 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 ->>> a+b/c
 121.6
 ```
-##
 
+**Programming Practice**
+1. Find out which of these has larger area: (i) circle with radius 10 units, (ii) square with side of 18 units.
+
+##
 **Integer Conversion Functions**
 
 |Syntax |Description|
@@ -129,7 +132,7 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 
 **Boolean**
 - Generates a truth value - *True* or *False*
-- Examples: 1 > 2 - False, 10 > 5 - True
+- Examples: 1 > 2 - False, 10 > 5 - True.
 
 **Boolean Operators**
 - and - True only if all operands are True; else False
@@ -357,6 +360,7 @@ Striding - Selectively choose while slicing
 |s.strip(chars) | Returns a copy of s with leading and trailing whitespace (or the characters in str chars ) removed; str.lstrip() strips only at the start, and str.rstrip() strips only at the end|
 |s.swapcase() | Returns a copy of s with uppercase characters lowercased and lowercase characters uppercased; see also str.lower() and str.upper()|
 |s.upper() | Returns an uppercased copy of s ; see also str.lower()|
+|s.isalpha() |Returns True if s is nonempty and every character in s is alphabetic|
 
 **Additional Functions**
 
@@ -370,7 +374,6 @@ Striding - Selectively choose while slicing
 |s.expandtabs(size) | Returns a copy of s with tabs replaced with spaces in multiples of 8 or of size if specified| 
 |s.format(...) |Returns a copy of s formatted according to the given arguments. This method and its arguments are covered in the next subsection.|
 |s.isalnum() |Returns True if s is nonempty and every character in s is alphanumeric|
-|s.isalpha() |Returns True if s is nonempty and every character in s is alphabetic|
 |s.isdecimal() |Returns True if s is nonempty and every character in s is a Unicode base 10 digit|
 |s.isdigit() |Returns True if s is nonempty and every character in s is an ASCII digit|
 |s.isidentifier() |Returns True if s is nonempty and is a valid identifier|
@@ -430,3 +433,7 @@ True
 ->>> s.split(" ")
 ['I', 'have', 'a', 'cat', 'her', 'name', 'is', 'Tit', 'and', 'on', 'the', 'mat', 'she', 'loves', 'to', 'sit']
 ```
+
+**Programming Practice**
+1. Count the number of occurrences of the characters **t** and **h** irrespective of their case (upper or lower) in the following statement . **This is a very short paragraph which gives no useful information. The point of this statement is to only make the paragraph long. However, it's time to end it here!**
+2. Which of the following words are palindromes: **racecar**, **malayalam**, **study**, **civic**, **garnish**, **paternal**, **noon** 
