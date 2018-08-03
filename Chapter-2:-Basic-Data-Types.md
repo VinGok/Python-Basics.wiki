@@ -354,21 +354,52 @@ Striding - Selectively choose while slicing
 
 **String Operators and Methods**
 
-1.  join
-1.  \+
-1.  \*
+1. join
+2. \+
+3. \*
+4. len
 
+```diff
+->>> a = "this is Python Basics course"
+->>> print("-".join(a))
+t-h-i-s- -i-s- -P-y-t-h-o-n- -B-a-s-i-c-s- -c-o-u-r-s-e
+
+->>> print(a)
+this is Python Basics course
+
+->>> a = a + " running in winter semester"
+->>> print(a)
+this is Python Basics course running in winter semester
+
+->>> a = "this is Python Basics course"
+->>> a += " running in winter semester"
+->>> print(a)
+this is Python Basics course running in winter semester
+
+->>> a = "this is Python Basics course"
+->>> a *= 2
+->>> print(a)
+this is Python Basics coursethis is Python Basics course
+
+->>> a = "this is Python Basics course"
+->>> print(len(a))
+28
+
+->>> a[::2]
+'ti sPto aiscus'
+```
 
 |Syntax |Description|
 |-----------------------------|------------------------------------------------------------------------------|
-|s.count(t,start, end)|Returns the number of occurrences of str t in str s (or in the start:end slice of s)|
-|s.index(t, start, end)| Returns the leftmost position of t in s (or in the start:end slice of s ) or raises ValueError if not found. Use str.rindex() to search from the right. See str.find()|
-|s.join(seq)| Returns the concatenation of every item in the sequence seq , with str s (which may be empty) between each one|
+|s.count(t,start, end)|Returns the number of occurrences of string t in string s (or in the start:end slice of s)|
+|s.index(t, start, end)| Returns the leftmost position of  t in s (or in the start:end slice of s ) or raises ValueError if not found. Use str.rindex() to search from the right. See str.find()|
+|s.join(seq)| Returns the concatenation of every item in the sequence seq , with string s (which may be empty) between each one|
 |s.lower() | Returns a lowercased copy of s ; see also str.upper()|
 |s.strip(chars) | Returns a copy of s with leading and trailing whitespace (or the characters in str chars ) removed; str.lstrip() strips only at the start, and str.rstrip() strips only at the end|
-|s.swapcase() | Returns a copy of s with uppercase characters lowercased and lowercase characters uppercased; see also str.lower() and str.upper()|
+|s.swapcase() | Returns a copy of string s with uppercase characters lowercased and lowercase characters uppercased; see also str.lower() and str.upper()|
 |s.upper() | Returns an uppercased copy of s ; see also str.lower()|
 |s.isalpha() |Returns True if s is nonempty and every character in s is alphabetic|
+|s.replace(t, u, n) | Returns a copy of s with every (or a maximum of n if given) occurrences of string t replaced with string u|
 
 **Additional Functions**
 
@@ -394,7 +425,6 @@ Striding - Selectively choose while slicing
 |s.ljust(width,char) |Returns a copy of s left-aligned in a string of length width padded with spaces or optionally with char (a string of length 1). Use str.rjust() to right-align and str.center() to center. See also str.format()|
 |s.maketrans() | Companion of str.translate() ; see text for details|
 |s.partition(t) | Returns a tuple of three strings—the part of str s before the leftmost str t , t , and the part of s after t ; or if t isn’t in s returns s and two empty strings. Use str.rpartition() to partition on the rightmost occurrence of t .|
-|s.replace(t, u, n) | Returns a copy of s with every (or a maximum of n if given) occurrences of str t replaced with str u|
 |s.split(t, n) |Returns a list of strings splitting at most n times on str t ; if n isn’t given, splits as many times as possible; if t isn’t given, splits on whitespace. Use str.rsplit() to split from the right—this makes a difference only if n is given and is less than the maximum number of splits possible.|
 |s.splitlines(f) | Returns the list of lines produced by splitting s on line terminators, stripping the terminators unless f is True|
 |s.startswith( x, start, end) | Returns True if s (or the start:end slice of s ) starts with str x or with any of the strings in tuple x ; otherwise, returns False . See also str.endswith() .|
@@ -415,9 +445,6 @@ Striding - Selectively choose while slicing
 
 ->>> a.rfind("i")
 10
-
-->>> [i for i in range(len(a)) if a.startswith('i', i)]
-[3, 10]
 
 ->>> a.count("i")
 2
