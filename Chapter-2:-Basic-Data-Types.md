@@ -368,7 +368,7 @@ yP si s
 ->>> print(::)
 This is Python Basics course
 
-->>> print(::-1)
+->>> print(a[::-1])
 esruoc scisaB nohtyP si sihT
 
 ->>> print(a[2::-1])
@@ -378,23 +378,23 @@ ihT
 Striding - extracting a discontinuous portion of the string
 
 ```diff
-->>> a = "this is Python Basics course"
-->>> a[2:14:2]
-'i sPto'
+->>> a = "This is Python Basics course"
+->>> print(a[2:14:2])
+i sPto
 
-->>> a[-2:-14:-1]
-'sruoc scisaB'
+->>> print(a[-2:-14:-3])
+soss
 
-->>> a[-2:14:1]
-''
+->>> print(a[-2:len(a):5])
+s
 
-->>> a[::2]
-'ti sPto aiscus'
+->>> print(a[::2])
+ti sPto aiscus
 ```
 
 **Programming Practice**
 4. From the following statement, choose every 3<sup>rd</sup> character starting from the 5<sup>th</sup> character until the end. **This is Python basics course running in Winter semester!**
-5. From the above statement, choose every 2<sup>nd</sup> character between 5<sup>th</sup> and 40<sup>th</sup> character in the reverse order. 
+5. From the above statement, choose every 2<sup>nd</sup> character between starting and 40<sup>th</sup> characters in the reverse order. 
 
 **String Operators and Methods**
 
