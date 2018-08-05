@@ -343,26 +343,36 @@ T
 Slicing - extracting a continuous portion of the string
 
 ```diff
-->>> a = "this is Python Basics course"
-->>> a[5:10]
-'is Py'
+->>> a = "This is Python Basics course"
+->>> print(a[5:10])
+is Py
 
-->>> a[-5:-2]
-'our'
+->>> print(a[-5:-2])
+our
 
-->>> a[:]
-'this is Python Basics course'
+->>> print(a[:])
+This is Python Basics course
 
-->>> a[2:]
-'is is Python Basics course'
+->>> print(a[2:])
+is is Python Basics course
 
 ->>> a[:8]
-'this is '
+'This is '
 
 ->>> a[-2:7]
 ''
 
-->>> a[]
+->>> print(a[9:2:-1])
+yP si s
+
+->>> print(::)
+This is Python Basics course
+
+->>> print(::-1)
+esruoc scisaB nohtyP si sihT
+
+->>> print(a[2::-1])
+ihT
 ```
 
 Striding - extracting a discontinuous portion of the string
