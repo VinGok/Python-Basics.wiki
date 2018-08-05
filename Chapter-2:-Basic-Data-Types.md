@@ -278,9 +278,9 @@ Decimal('21.9047619047619047619047619047619047619047619047619047619047619048')
 ->>> dd(23.15 / math.pi)
 Decimal('7.3688738651547538438535411842167377471923828125')
 ```
-
-
 ***
+
+** Start control functions and then continue from here**
 
 ## Strings
 String is enclosed within single quote (**' '**) or double quote (**" "**) or triple quotes (**""" """**).
