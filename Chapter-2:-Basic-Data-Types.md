@@ -288,33 +288,59 @@ If you want to use the same quotes as a part of the string, the escape sequence 
 
 
 ```diff
-->>> a = "this is "Python Basics" course"
-SyntaxError: invalid syntax
-
-->>> a = "this is \"Python Basics\" course"
+->>> a = "This is Python Basics course"
 ->>> print(a)
-this is "Python Basics" course
+This is Python Basics course
 
-->>> b = 'this is 'Python Basics' course'
+->>> print(len(a))
+28
+
+->>> a = 'It's a Thursday'
 SyntaxError: invalid syntax
+
+->>> a = 'It\'s a Thursday'
+->>> print(a)
+It's a Thursday
+
+->>> b = "This is "Python Basics" course"
+SyntaxError: invalid syntax
+
+->>> b = "This is \"Python Basics\" course"
+This is "Python Basics" course
+
+->>> c = "This is Python Basics Course.
+It runs every Thursday"
+SyntaxError: EOL while scanning string literal
+
+->>> c = """This is Python Basics Course.
+It runs every Thursday"""
+->>> print(c)
+This is Python Basics Course.
+It runs every Thursday
 ```
 
- **Important**: Indexing in Python begins from 0 and not 1.
+**Accessing characters**: Indexing in Python begins from 0 and not 1. Negative indexes also exist.
 
 ```diff
-->>> a = "this is Python Basics course"
-->>> a[5]
-'i'
+->>> a = "This is Python Basics course"
+->>> print(a[5])
+i
 
-->>> a[-2]
-'s'
+->>> print(a[-2])
+s
 
-->>> a[28]
+->>> print(a[len(a)])
 IndexError: string index out of range
+
+->>> print(a[len(a)-1])
+e
+
+->>> print(a[-len(a)])
+T
 ```
 
 ## Slicing and Striding
-Slicing - extracting a portion of the string
+Slicing - extracting a continuous portion of the string
 
 ```diff
 ->>> a = "this is Python Basics course"
@@ -335,9 +361,11 @@ Slicing - extracting a portion of the string
 
 ->>> a[-2:7]
 ''
+
+->>> a[]
 ```
 
-Striding - Selectively choose while slicing
+Striding - extracting a discontinuous portion of the string
 
 ```diff
 ->>> a = "this is Python Basics course"
