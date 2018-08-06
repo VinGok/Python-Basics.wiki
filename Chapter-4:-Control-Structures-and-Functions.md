@@ -49,8 +49,7 @@ else:
 *Example*: Score to grade conversion for 6 courses
 
 ```diff
-count = 0
-while (count < 6):
+for i in range(1,7):
     score = int(input("Enter the score: "))
 
     if (score > 90):
@@ -63,8 +62,6 @@ while (count < 6):
         print ("Grade: D")
     else:
         print ("Grade: F")
-
-    count = count + 1
 
 print("End of the score to grade conversion")
 
