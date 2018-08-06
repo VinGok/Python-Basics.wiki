@@ -141,8 +141,18 @@ These statements are used to control execution inside a loop. There are three ty
 ## break statement
 It is used to abruptly break out of a loop
 
+Print all integers between two entered numbers until the first number divisible by 10 is encountered
 ```diff
+x = int(input("Enter first number "))
+y = int(input("Enter second number "))
 
+for i in range(x, y+1):
+    if (i%10 == 0):
+        break
+    print(i, end = " ")
+
+
+->>> 12 13 14 15 16 17 18 19 
 ```
 
 ***
@@ -150,11 +160,27 @@ It is used to abruptly break out of a loop
 ## continue statement
 It is used to skip a block of statements
 
+Print all integers from 0 to 100 which are not divisible by 5
+```diff
+for i in range(0,101):
+    if (i%5 == 0):
+        continue
+    print(i, end = "  ")
+
+->>> 1  2  3  4  6  7  8  9  11  12  13  14  16  17  18  19  21  22  23  24  26  27  28  29  31  32  33  34  36  37  38  39  41  42  43  44  46  47  48  49  51  52  53  54  56  57  58  59  61  62  63  64  66  67  68  69  71  72  73  74  76  77  78  79  81  82  83  84  86  87  88  89  91  92  93  94  96  97  98  99
+```
 ***
 
 ## pass statement
-It is used as a filler to avoid an empty block
+It is used as a filler to be replaced by a functionality at a later point in time
 
+```diff
+x = int(input("Enter first number "))
+y = int(input("Enter second number "))
+
+for i in range(x, y+1):
+   pass
+```
 ***
 
 
