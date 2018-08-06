@@ -80,6 +80,36 @@ Grade: F
 
 ```
 
+**Nested for loop**: Print multiplication tables for 1 and 2
+```diff
+for i in range (1, 3):
+    for j in range (1, 11):
+        print ("{0} X {1} = {2}".format( i, j, i*j))
+    print ("\n")
+
+->>> 1 X 1 = 1
+1 X 2 = 2
+1 X 3 = 3
+1 X 4 = 4
+1 X 5 = 5
+1 X 6 = 6
+1 X 7 = 7
+1 X 8 = 8
+1 X 9 = 9
+1 X 10 = 10
+
+
+2 X 1 = 2
+2 X 2 = 4
+2 X 3 = 6
+2 X 4 = 8
+2 X 5 = 10
+2 X 6 = 12
+2 X 7 = 14
+2 X 8 = 16
+2 X 9 = 18
+2 X 10 = 20
+```
 ***
 
 
@@ -186,6 +216,9 @@ for i in range(x, y+1):
 ```
 ***
 
+**Programming Practice**
+1. Print all the prime numbers from 0 to 1000.
+2. 
 
 ** Exception Handling
 Python indicates errors and exceptional conditions by raising exceptions, although some third-party Python libraries use more old-fashioned techniques, such as “error” return values.
