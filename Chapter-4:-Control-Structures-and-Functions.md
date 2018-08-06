@@ -130,6 +130,29 @@ Ending the conversion since an invalid score was entered
 
 ***
 
+## In-loop control statements
+These statements are used to control execution inside a loop. There are three types:
+- break
+- continue
+- pass
+
+***
+
+## break statement
+It is used to abruptly break out of a loop
+
+***
+
+## continue statement
+It is used to skip a block of statements
+
+***
+
+## pass statement
+It is used as a filler to avoid an empty block
+
+***
+
 
 ** Exception Handling
 Python indicates errors and exceptional conditions by raising exceptions, although some third-party Python libraries use more old-fashioned techniques, such as “error” return values.
