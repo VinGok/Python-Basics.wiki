@@ -564,8 +564,7 @@ print("The word '{0}' consists of maximum number of {1} characters".format(word,
 ```
 
 **Programming Practice**
-1. Count the number of occurrences of the characters **t**, **h**, and non-alphabetic characters in the following statement . **This is a very short paragraph which gives no useful information. The point of this statement is to only make the paragraph long. However, it's time to end it here!**
+6. Find out which of these pairs form anagrams: (**mars**, **arms**), (**rite**, **tire**), (**goods**, **dogs**),
+(**tan**, **train**)
 
-2. Find out which of these pairs form anagrams: (**mars**, **arms**), (**rite**, **tire**), (**goods**, **dogs**), (**train**, **tan**)
-
-3. Which of the following words are palindromes: **racecar**, **malayalam**, **study**, **civic**, **garnish**, **paternal**, **noon** 
+7. Which of the following words are palindromes: **racecar**, **malayalam**, **study**, **civic**, **garnish**, **paternal**, **noon** 
