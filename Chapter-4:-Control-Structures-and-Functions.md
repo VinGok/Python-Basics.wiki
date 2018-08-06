@@ -218,7 +218,7 @@ for i in range(x, y+1):
 
 **Programming Practice**
 1. Print all the prime numbers from 0 to 1000.
-2. 
+2. Generate Fibonacci series upto 1000: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987
 
 ** Exception Handling
 Python indicates errors and exceptional conditions by raising exceptions, although some third-party Python libraries use more old-fashioned techniques, such as “error” return values.
