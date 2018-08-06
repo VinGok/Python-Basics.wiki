@@ -564,6 +564,7 @@ print("The word '{0}' consists of maximum number of {1} characters".format(word,
 ```
 
 **Programming Practice**
+
 6. Find out which of these pairs form anagrams: (**mars**, **arms**), (**rite**, **tire**), (**goods**, **dogs**),
 (**tan**, **train**)
 
