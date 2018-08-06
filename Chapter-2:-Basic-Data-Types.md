@@ -510,6 +510,33 @@ True
 ['I', 'have', 'a', 'cat', 'her', 'name', 'is', 'Tit', 'and', 'on', 'the', 'mat', 'she', 'loves', 'to', 'sit']
 ```
 
+**Program Examples**
+1. Segregate upper case alphabets, lower case alphabets, and non-alphabets in a string.
+
+```diff
+name = "This is Python Basics course; it runs every Thursday."
+
+lower = ""
+upper = ""
+special = ""
+
+for i in name:
+    if (i.isupper()):
+        lower += i
+    elif (i.islower()):
+        upper += i
+    else:
+        special += i
+
+print ("""Upper case alphabets: {0}
+Lower case alphabets: {1}
+Special characters: {2}""".format(upper, lower, special))
+
+- >>> Upper case alphabets: hisisythonasicscourseitrunseveryhursday
+Lower case alphabets: TPBT
+Special characters:     ;    .
+```
+
 **Programming Practice**
 1. Count the number of occurrences of the characters **t**, **h**, and non-alphabetic characters in the following statement . **This is a very short paragraph which gives no useful information. The point of this statement is to only make the paragraph long. However, it's time to end it here!**
 2. Which of the following words are palindromes: **racecar**, **malayalam**, **study**, **civic**, **garnish**, **paternal**, **noon** 
