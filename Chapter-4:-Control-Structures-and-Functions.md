@@ -141,6 +141,10 @@ These statements are used to control execution inside a loop. There are three ty
 ## break statement
 It is used to abruptly break out of a loop
 
+```diff
+
+```
+
 ***
 
 ## continue statement
