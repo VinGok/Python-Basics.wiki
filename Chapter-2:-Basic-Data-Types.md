@@ -540,8 +540,6 @@ Special characters:     ;    .
 2. Print the word with the maximum length in a string.
 
 ```diff
-name = "This is a very short paragraph which gives no useful information. The point of this statement is to only make the paragraph long. However, it's time to end it here!"
-
 name = """This is a very short paragraph which gives no useful information.
 The point of this statement is to only make the paragraph long. However,
 it's time to end it here!"""
