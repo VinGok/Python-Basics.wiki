@@ -537,6 +537,37 @@ Lower case alphabets: TPBT
 Special characters:     ;    .
 ```
 
+2. Print the word with the maximum length in a string.
+
+```diff
+name = "This is a very short paragraph which gives no useful information. The point of this statement is to only make the paragraph long. However, it's time to end it here!"
+
+name = """This is a very short paragraph which gives no useful information.
+The point of this statement is to only make the paragraph long. However,
+it's time to end it here!"""
+
+higher = 0
+count = 0
+index = 0
+
+for i in name:
+    if (i.isupper() or i.islower()):
+        count = count + 1
+    else:
+        if (count > higher):
+            higher = count
+            word = name[index-count: index]
+        count = 0
+    index = index+1
+
+print("The word '{0}' consists of maximum number of {1} characters".format(word,higher))
+                 
+->>> The word 'information' consists of maximum number of 11 characters
+```
+
 **Programming Practice**
 1. Count the number of occurrences of the characters **t**, **h**, and non-alphabetic characters in the following statement . **This is a very short paragraph which gives no useful information. The point of this statement is to only make the paragraph long. However, it's time to end it here!**
-2. Which of the following words are palindromes: **racecar**, **malayalam**, **study**, **civic**, **garnish**, **paternal**, **noon** 
+
+2. Find out which of these pairs form anagrams: (**mars**, **arms**), (**rite**, **tire**), (**goods**, **dogs**), (**train**, **tan**)
+
+3. Which of the following words are palindromes: **racecar**, **malayalam**, **study**, **civic**, **garnish**, **paternal**, **noon** 
