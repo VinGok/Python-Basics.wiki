@@ -86,7 +86,7 @@ Grade: F
 ***
 
 
-## while Loop
+## while statement
 Useful when the number of times a certain task is to be executed is unknown, but the termination condition is predetermined
 ```diff
 while boolean_expression:
