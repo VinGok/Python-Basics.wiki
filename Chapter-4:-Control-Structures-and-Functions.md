@@ -1,17 +1,20 @@
 * Chapter 4: Control Structures and Functions
 ** Control Structures
 
-Python provides conditional branching with if statements and looping with while and for ... in statements. Python also has a conditional expression—this is a kind of if statement that is Python’s answer to the ternary operator (?:)
-used in C-style languages.
+Control structures are used for any deviation from conventional top-down style of executing commands. Python provides three types of control structures.
+- if-elif-else
+- for
+- while
 
+## if-elif-else statement
 ```diff
 if boolean_expression1:
-    suite1
+    block 1
 elif boolean_expression2:
-    suite2
+    block 2
 ...
 elif boolean_expressionN:
-    suiteN
+    block N
 else:
     else_suite
 ```
@@ -19,8 +22,7 @@ else:
 *Example*: Score to grade conversion
 
 ```diff
-print ("Enter the score: ")
-score = int (input())
+score = int(input("Enter the score: "))
 
 if (score > 90):
     print ("Grade: A")
@@ -34,9 +36,10 @@ else:
     print ("Grade: F")
 ```
 
-** Looping
+***
 
-*** for Loop
+## for statement
+Useful when the number of times a certain task is to be executed is predetermined
 ```diff
 for variable in iterable:
     for_suite
@@ -44,22 +47,48 @@ else:
     else_suite
 ```
 
-*Example*: Print first 15 Fibonacci numbers - 0, 1, 1, 2, 3, 5, 8, 13, 21, ...
+*Example*: Score to grade conversion for 6 courses
 
 ```diff
-fibonacci = [0, 1]
+count = 0
+while (count < 6):
+    score = int(input("Enter the score: "))
 
-for i in range (0, 13):
-    new = fibonacci[len(fibonacci)-1]+fibonacci[len(fibonacci)-2]
-    fibonacci.append(new)
-    
-print(fibonacci)
+    if (score > 90):
+        print ("Grade: A")
+    elif (score > 75):
+        print ("Grade: B")
+    elif (score > 60):
+        print ("Grade: C")
+    elif (score > 45):
+        print ("Grade: D")
+    else:
+        print ("Grade: F")
 
-->>> [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377]
+    count = count + 1
+
+print("End of the score to grade conversion")
+
+->>> Enter the score: 10
+Grade: F
+Enter the score: 30
+Grade: F
+Enter the score: 40
+Grade: F
+Enter the score: 68
+Grade: C
+Enter the score: 95
+Grade: A
+Enter the score: 34
+Grade: F
+
 ```
 
+***
 
-*** while Loop
+
+## while Loop
+Useful when the number of times a certain task is to be executed is unknown, but the termination condition is predetermined
 ```diff
 while boolean_expression:
     while_suite
@@ -68,21 +97,42 @@ else:
 ```
 
 
-*Example*: Print Fibonacci series until 1000
+*Example*: Convert the scores to grades until an invalid score (higher than 100) is entered
 
 ```diff
-fibonacci = [0, 1]
+score = int(input("Enter the score: "))
+while (score <= 100):
+    
+    if (score > 90):
+        print ("Grade: A")
+    elif (score > 75):
+        print ("Grade: B")
+    elif (score > 60):
+        print ("Grade: C")
+    elif (score > 45):
+        print ("Grade: D")
+    else:
+        print ("Grade: F")
 
-while (fibonacci[len(fibonacci)-1] < 1000):
-    new = fibonacci[len(fibonacci)-1]+fibonacci[len(fibonacci)-2]
-    fibonacci.append(new)
+    score = int(input("Enter the score: "))
+        
+print("Ending the conversion since an invalid score was entered")
 
-fibonacci.pop()
-print(fibonacci)
-
-
-->>> [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987]
+->>> Enter the score: 12
+Grade: F
+Enter the score: 34
+Grade: F
+Enter the score: 90
+Grade: B
+Enter the score: 100
+Grade: A
+Enter the score: 64
+Grade: C
+Enter the score: 122
+Ending the conversion since an invalid score was entered
 ```
+
+***
 
 
 ** Exception Handling
