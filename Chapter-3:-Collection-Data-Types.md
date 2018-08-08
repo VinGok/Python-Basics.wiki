@@ -6,7 +6,6 @@ Python provides four collection data types:
 - set 
 - dictionary
 
-
 ## Tuple
 Tuples are immutable data types which means once loaded no item can be replaced or deleted. Tuples preserve the order of the items.
 
@@ -32,67 +31,42 @@ python <class 'str'>
 23 <class 'int'>
 basics <class 'str'>
 
-+->>> t.count("Marta")
+->>> name[0] = name[0] + 10
+TypeError: 'tuple' object does not support item assignment
+
+->>> name.count("basics")
 1
-->>> t.index("Marta")
-2
 
-->>> t += ("Stefan",)
-->>> t
-(28.6, 3.141592653589793, 'Marta', 'Stefan')
-
-->>> t*3
-(28.6, 3.141592653589793, 'Marta', 28.6, 3.141592653589793, 'Marta', 28.6, 3.141592653589793, 'Marta')
-
-->>> a, b = (1, 2)
-->>> a
+->>> name.index("python")
 1
-->>> a,b, = 1,2
-->>> a
-1
-->>> a = (1,2)
-->>> a
-(1, 2)
-->>> a = 1,2
-->>> del a,b
 
-->>> for x, y, z in ((1, 1, "A"), (2, 4,"B"), (3, 9,"C")):
--	print(x,y,z)
+->>> name += ("Thursday",)
+->>> print(name)
+(28.6, "python", 23, 'basics', 'Thursday')
 
+->>> print(name*2)
+(28.6, "python", 23, 'basics', 'Thursday', 28.6, "python", 23, 'basics', 'Thursday')
+
+->>> for x, y, z in ((1, 1, "A"), (2, 4,"B")):
+	print(x,y,z)
 	
 1 1 A
 2 4 B
-3 9 C
 
 ->>> things = (1, -7.5, ("pea", (5, "Xyz"), "queue"))
 ->>> things[2][1][1][2]
 'z'
 
+->>> for i in things:
+         print(i)
+
+1
+-7.5
+('pea', (5, 'Xyz'), 'queue')
 ```
-** Named Tuples
-```diff
-->>> import collections
-->>> GoT = collections.namedtuple("noble_houses","house_name noble_name noble_surname,no_of_children")
-->>> houses= []
-->>> houses.append(GoT("Lanisters", "Tywin" , "Lanister", 3))
-->>> houses.append(GoT("Starks", "Eddard" , "Stark", 5))
-->>> houses
-[noble_houses(house_name='Lanisters', noble_name='Tywin', noble_surname='Lanister', no_of_children=3), noble_houses(house_name='Starks', noble_name='Eddard', noble_surname='Stark', no_of_children=5)]
 
-->>> for GoT in houses:
--	print("County {0} has ruler {1} {2} and has {3} children".format(GoT.house_name,GoT.noble_name,GoT.noble_surname, GoT.no_of_children))
+***
 
-	
-County Lanisters has ruler Tywin Lanister and has 3 children
-County Starks has ruler Eddard Stark and has 5 children
-
-->>> "County {0.house_name} has ruler {0.noble_name} {0.noble_surname} and has {0.no_of_children} children".format(GoT)
-'County Starks has ruler Eddard Stark and has 5 children'
-
-->>> "County {house_name} has ruler {noble_name} {noble_surname} and has {no_of_children} children".format(**GoT._asdict())
-'County Starks has ruler Eddard Stark and has 5 children'
-->>> 
-```
 ** Lists
 ```diff
 ->>> l=[]
