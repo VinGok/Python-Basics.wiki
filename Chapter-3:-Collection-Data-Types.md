@@ -1,47 +1,38 @@
-**Sequence Types**
-A sequence type is one that supports the membership operator ( in ), the size
-function ( len() ), slices ( [] ), and is iterable. 
-Python provides five built-in sequence types: 
+**Collection data type** - A data type that supports storage of heterogeneous data types, and is iterable. 
+Python provides four collection data types: 
 
-1. bytearray 
-1. bytes 
-1. list 
-1. str
-1. tuple
+- tuple
+- list 
+- set 
+- dictionary
 
-** Tuples
-Tuples are immutable, so we cannot replace or delete any of their items. 
-Two methods
-1. count()
-1. index()
+
+## Tuple
+Tuples are immutable data types which means once loaded no item can be replaced or deleted. Tuples preserve the order of the items.
 
 ```diff
-->>> import math
-->>> t="AB",
-->>> type(t)
-<class 'tuple'>
-->>> t=28.6,math.pi,"Marta"
-->>> type(t)
-<class 'tuple'>
-->>> t1=()
+->>> name= (28.6, "python", 23, 'basics')
+->>> print(name, type(name))
+(28.6, 'python', 23, 'basics') <class 'tuple'>
+
+->>> name = ()
 ->>> type(t1)
 <class 'tuple'>
-->>> t
-(28.6, 3.141592653589793, 'Marta')
-->>> for i in t:
-	print(i)
 
-	
-28.6
-3.141592653589793
-Marta
+->>> name = "python",
+->>> print(name, type(name))
+('python',) <class 'tuple'>
 
-->>> t[0]
-28.6
-->>> len(t)
-3
+->>> name= (28.6, "python", 23, 'basics')
+->>> for i in name:
+	print(i, type(i))
 
-->>> t.count("Marta")
+28.6 <class 'float'>
+python <class 'str'>
+23 <class 'int'>
+basics <class 'str'>
+
++->>> t.count("Marta")
 1
 ->>> t.index("Marta")
 2
