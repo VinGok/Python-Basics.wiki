@@ -47,8 +47,8 @@ TypeError: 'tuple' object does not support item assignment
 ->>> print(name*2)
 (28.6, "python", 23, 'basics', 'Thursday', 28.6, "python", 23, 'basics', 'Thursday')
 
-->>> for x, y, z in ((1, 1, "A"), (2, 4,"B")):
-	print(x,y,z)
+->>> for (x, y, z) in ((1, 1, "A"), (2, 4,"B")):
+->>>	print(x,y,z)
 	
 1 1 A
 2 4 B
