@@ -63,6 +63,12 @@ TypeError: 'tuple' object does not support item assignment
 1
 -7.5
 ('pea', (5, 'Xyz'), 'queue')
+
+->>> name1 = ('python', 'basics')
+->>> name2 = ('runs', 'every', 'Thursday')
+->>> name1 += name2
+->>> print(name1)
+('python', 'basics', 'runs', 'every', 'Thursday')
 ```
 
 ***
