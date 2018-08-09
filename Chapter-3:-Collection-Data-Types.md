@@ -58,8 +58,7 @@ TypeError: 'tuple' object does not support item assignment
 'z'
 
 ->>> for i in things:
-         print(i)
-
+->>>     print(i)
 1
 -7.5
 ('pea', (5, 'Xyz'), 'queue')
