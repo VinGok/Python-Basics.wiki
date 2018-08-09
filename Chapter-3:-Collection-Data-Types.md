@@ -72,7 +72,7 @@ TypeError: 'tuple' object does not support item assignment
 
 ***
 
-##Lists##
+## Lists
 Lists are collection of one or more object references. Lists are mutable. It means the items can be added, replaced or deleted. Tuples preserve the order of the items.
 ```diff
 ->>> l=[]
