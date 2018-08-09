@@ -7,7 +7,7 @@ Python provides four collection data types:
 - dictionary
 
 ## Tuple
-Tuples are immutable data types which means once loaded no item can be replaced or deleted. Tuples preserve the order of the items.
+Tuples are collection of one or more object references. Tuples are immutable. It means once loaded no item can be replaced or deleted. Tuples preserve the order of the items.
 
 ```diff
 ->>> name= (28.6, "python", 23, 'basics')
@@ -72,7 +72,8 @@ TypeError: 'tuple' object does not support item assignment
 
 ***
 
-** Lists
+##Lists
+Lists are collection of one or more object references. Lists are mutable. It means the items can be added, replaced or deleted. Tuples preserve the order of the items.
 ```diff
 ->>> l=[]
 ->>> type(l)
