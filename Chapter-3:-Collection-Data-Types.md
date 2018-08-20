@@ -193,7 +193,7 @@ Other examples:
 
 ## Programming practice
 
-1. In the list ['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'breadS'], group all items that start and end with the same alphabets. Specifically, display [['python', 'Penguin'], ['basics', 'breadS'], ['Thursday', 'tramway']].
+1. In the list ['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'breadS'], group all items that start and end with the same alphabets. Specifically, display [ ['python', 'Penguin'], ['basics', 'breadS'], ['Thursday', 'tramway'] ].
 
 2. Use list comprehensions - 
 
