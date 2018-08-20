@@ -81,15 +81,29 @@ TypeError: 'tuple' object does not support item assignment
 Lists are collection of one or more object references. Lists are mutable. It means items can be added, replaced, modified, and deleted. Tuples preserve the order of the items.
 
 ```diff
-->>> l = [1, 2, 'a', 'b']
-->>> type(l)
-<class 'list'>
+->>> things = [1, 2, 'a', 'b']
+->>> print(things, type(things))
+[1, 2, 'a', 'b'] <class 'list'>
 
 ->>> course = "Python basics"
 ->>> print(list(course))
 ['P', 'y', 't', 'h', 'o', 'n', ' ', 'b', 'a', 's', 'i', 'c', 's']
+```
+## List Operations
 
+|Syntax |Description|
+|----------------------|-------------------------------------------------------------------|
+|L.append(x) |Appends item **x** to the end of list **L**|
+|L.count(x) |Returns the number of times item **x** occurs in list **L**|
+|L.index(x,start,end) |Returns the index position of the leftmost occurrence of item **x** in list **L** (or in the start:end slice of **L** ); otherwise, raises a ValueError exception|
+|L.insert(i, x) |Inserts item **x** into list **L** at index position integer **i**|
+|L.pop() |Returns and removes the rightmost item of list **L**|
+|L.pop(i) |Returns and removes the item at index position integer **i** in **L**|
+|L.remove(x) |Removes the leftmost occurrence of item **x** from list **L** , or raises a ValueError exception if **x** is not found|
+|L.reverse() |Reverses list **L** in-place|
+|L.sort(...) |Sorts list **L** in-place; this method accepts the same key and reverse optional arguments as the built-in sorted()|
 
+```diff
 ->>> l.append(list(a))
 ->>> l
 [['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ',
@@ -97,6 +111,7 @@ Lists are collection of one or more object references. Lists are mutable. It mea
 'i', 't', ' ', 'a', 'n', 'd', ' ', 'o', 'n', ' ', 't', 'h', 'e',
 ' ', 'm', 'a', 't', ' ', 's', 'h', 'e', ' ', 'l', 'o', 'v', 'e',
 's', ' ', 't', 'o', ' ', 's', 'i', 't']]
+
 ->>> l.append(list(a))
 ->>> l
 [['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ',
@@ -132,17 +147,7 @@ Lists are collection of one or more object references. Lists are mutable. It mea
 ->>> l[0][60]
 'Tyrion Lanister'
 
-->>> l.append("County {0.house_name} has ruler {0.noble_name} {0.noble_surname} and has {0.no_of_children} children".format(GoT))
-->>> l
-[['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ', 'h', 'e', 'r',
-' ', 'n', 'a', 'm', 'e', ' ', 'i', 's', ' ', 'T', 'i', 't', ' ', 'a', 'n', 'd', ' ',
-'o', 'n', ' ', 't', 'h', 'e', ' ', 'm', 'a', 't', ' ', 's', 'h', 'e', ' ', 'l', 'o',
-'v', 'e', 's', ' ', 't', 'o', ' ', 's', 'i', 't', 'Tyrion Lanister'], ['I', ' ', 'h',
-'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ', 'h', 'e', 'r', ' ', 'n', 'a', 'm',
-'e', ' ', 'i', 's', ' ', 'T', 'i', 't', ' ', 'a', 'n', 'd', ' ', 'o', 'n', ' ', 't',
-'h', 'e', ' ', 'm', 'a', 't', ' ', 's', 'h', 'e', ' ', 'l', 'o', 'v', 'e', 's', ' ',
-'t', 'o', ' ', 's', 'i', 't'], 'County Starks has ruler Eddard Stark and has 5 children']
-->>> 
+
 ->>> a,*b=l[0]
 ->>> a
 'I'
@@ -168,20 +173,7 @@ Lists are collection of one or more object references. Lists are mutable. It mea
 ->>> len(l)
 3
 ```
-*** List methods
 
-|Syntax |Description|
-|----------------------|-------------------------------------------------------------------|
-|L.append(x) |Appends item x to the end of list L|
-|L.count(x) |Returns the number of times item x occurs in list L|
-|L.extend(m) |L += m Appends all of iterable m ’s items to the end of list L ; the operator += does the same thing|
-|L.index(x,start,end) |Returns the index position of the leftmost occurrence of item x in list L (or in the start:end slice of L ); otherwise, raises a ValueError exception|
-|L.insert(i, x) |Inserts item x into list L at index position int i|
-|L.pop() |Returns and removes the rightmost item of list L|
-|L.pop(i) |Returns and removes the item at index position int i in L|
-|L.remove(x) |Removes the leftmost occurrence of item x from list L , or raises a ValueError exception if x is not found|
-|L.reverse() |Reverses list L in-place|
-|L.sort(...) |Sorts list L in-place; this method accepts the same key and reverse optional arguments as the built-in sorted()|
 
 ```diff
 ->>> a.insert(1,"I have a cat")
