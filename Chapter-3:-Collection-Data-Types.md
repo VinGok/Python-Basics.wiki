@@ -188,111 +188,13 @@ Other examples:
 ['Z', 'Y', 'X', 'W', 'V', 'U', 'T', 'S', 'R', 'Q', 'P', 'O', 'N', 'M', 'L', 'K',
 'J', 'I', 'H', 'G', 'F', 'E', 'D', 'C', 'B', 'A']
 ```
-*** List deletion
-Be aware. For mutable collections such as lists, del can be applied to individual items or slices—in both cases using the slice operator, [] . Deletion always removes only the object reference.
 
-```diff
+***
 
-->>> l=["tiger","lion","cheeta","kuguar"]
-->>> l[2]="house cat"
-->>> l
-['tiger', 'lion', 'house cat', 'kuguar']
-->>> l[2:2]="wild cat"
-->>> l
-['tiger', 'lion', 'w', 'i', 'l', 'd', ' ', 'c', 'a', 't', 'house cat', 'kuguar']
-->>> l[2:2]=["wild cat"]
-->>> l
-['tiger', 'lion', 'wild cat', 'w', 'i', 'l', 'd', ' ', 'c', 'a', 't', 'house cat',
-'kuguar']
-->>> l.insert(2,"cheeta")
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'w', 'i', 'l', 'd', ' ', 'c', 'a', 't',
-'house cat', 'kuguar']
+## Programming practice
 
-Wrong approach
-->>> l=[(l.remove(l[i])) for i in range(len(l)) if len(l[i])==1]
-Traceback (most recent call last):
-  File "<pyshell#74>", line 1, in <module>
-    l=[(l.remove(l[i])) for i in range(len(l)) if len(l[i])==1]
-  File "<pyshell#74>", line 1, in <listcomp>
-    l=[(l.remove(l[i])) for i in range(len(l)) if len(l[i])==1]
-IndexError: list index out of range
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'l', ' ', 'a', 'house cat', 'kuguar']
+1. Using list comprehensions, write 
 
-Look at this
-
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'house cat', 'kuguar', 'e']
-->>> l += "cheeta"
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'house cat', 'kuguar', 'e', 'c', 'h', 'e', 'e', 't', 'a']
-->>> for i in l:
--	try:
--		if len(i) == 1:
--			l.remove(i)
--	except IndexError:
--		pass
-
-	
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'house cat', 'kuguar', 'c', 'e', 't']
-
-->>> del l[6:9]
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'house cat', 'kuguar']
-->>> 
-
-Again
-
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'house cat', 'kuguar', 'c', 'e', 't']
-->>> for i in l:
-	if len(i) == 1:
-		l.remove(i)
-
-odds remains
-		
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'house cat', 'kuguar', 'e']
-
-another approach
-
-->>> l=['tiger', 'lion', 'cheeta', 'wild cat', 'house cat', 'kuguar', 'c', 'e', 't']
-->>> toremove = []
-->>> for i in l:
--	if len(i) == 1:
--		toremove.append(i)
-
-		
-->>> for i in toremove:
--	l.remove(i)
-
-	
-->>> del toremove
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'house cat', 'kuguar']
-->>> 
-
-->>>test = list(range(15))
-
-->>>for entry in test:
-->>>  test.remove(entry)
-
-->>>print(test)
-
-Guess the output.
-
-```
-*** List Comprehensions
-Look at mighty Python
-```diff
-->>> codes = [g + s + c for g in "MF" for s in "SMLX" for c in "BGW" if not (g == "F" and s == "X")]
-->>> codes
-['MSB', 'MSG', 'MSW', 'MMB', 'MMG', 'MMW', 'MLB', 'MLG', 'MLW', 'MXB', 'MXG', 'MXW',
-'FSB', 'FSG', 'FSW', 'FMB', 'FMG', 'FMW', 'FLB', 'FLG', 'FLW']
-->>> 
-```
 
 **Set Types**
 
