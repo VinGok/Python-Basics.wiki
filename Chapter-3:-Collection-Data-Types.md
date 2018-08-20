@@ -193,7 +193,9 @@ Other examples:
 
 ## Programming practice
 
-1. Using list comprehensions, write 
+1. In the list ['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'breadS'], group all items that start and end with the same alphabets. Specifically, display [['python', 'Penguin'], ['basics', 'breadS'], ['Thursday', 'tramway']].
+
+2. Use list comprehensions - 
 
 
 **Set Types**
