@@ -104,7 +104,35 @@ Lists are collection of one or more object references. Lists are mutable. It mea
 |L.sort(...) |Sorts list **L** in-place; this method accepts the same key and reverse optional arguments as the built-in sorted()|
 
 ```diff
-->>> l.append(list(a))
+->>> course = ["Python basics"]
+->>> another_course = ["Python advanced"]
+->>> course.append(another_course)
+->>> print(course)
+['Python basics', ['Python advanced']]
+
+->>> course.count('P')
+0
+
+->>> course.count("Python Basics")
+ValueError: 'Python Basics' is not in list
+
+->>> course.count("Python basics")
+1
+
+->>> course.index("Python advanced")
+ValueError: 'Python advanced' is not in list
+
+->>> course.index(["Python advanced"])
+1
+
+->>> course.index(["Python advanced"],0,1)
+ValueError: ['Python advanced'] is not in list
+
+->>> course.insert(1, 'runs every Thursday')
+['Python basics', 'runs every Thursday', ['Python advanced']]
+
+
+
 ->>> l
 [['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ',
 'h', 'e', 'r', ' ', 'n', 'a', 'm', 'e', ' ', 'i', 's', ' ', 'T',
