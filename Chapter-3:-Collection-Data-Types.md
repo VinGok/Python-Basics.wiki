@@ -100,7 +100,7 @@ Lists are collection of one or more object references. Lists are mutable. It mea
 |L.pop() |Returns and removes the rightmost item of list **L**|
 |L.pop(i) |Returns and removes the item at index position integer **i** in **L**|
 |L.remove(x) |Removes the leftmost occurrence of item **x** from list **L** , or raises a ValueError exception if **x** is not found|
-|L.reverse() |Reverses list **L** in-place|
+|L.reverse() |Reverses list **L** in-place at the second level of hierarchy|
 |L.sort(...) |Sorts list **L** in-place; this method accepts the same key and reverse optional arguments as the built-in sorted()|
 
 ```diff
@@ -109,6 +109,10 @@ Lists are collection of one or more object references. Lists are mutable. It mea
 ->>> course.append(another_course)
 ->>> print(course)
 ['Python basics', ['Python advanced']]
+
+->>> course[1].append('runs every Friday')
+->>> print(course)
+['Python basics', ['Python advanced', 'runs every Friday']]
 
 ->>> course.count('P')
 0
@@ -131,97 +135,56 @@ ValueError: ['Python advanced'] is not in list
 ->>> course.insert(1, 'runs every Thursday')
 ['Python basics', 'runs every Thursday', ['Python advanced']]
 
-
-
-->>> l
-[['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ',
-'h', 'e', 'r', ' ', 'n', 'a', 'm', 'e', ' ', 'i', 's', ' ', 'T',
-'i', 't', ' ', 'a', 'n', 'd', ' ', 'o', 'n', ' ', 't', 'h', 'e',
-' ', 'm', 'a', 't', ' ', 's', 'h', 'e', ' ', 'l', 'o', 'v', 'e',
-'s', ' ', 't', 'o', ' ', 's', 'i', 't']]
-
-->>> l.append(list(a))
-->>> l
-[['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ',
-'h', 'e', 'r', ' ', 'n', 'a', 'm', 'e', ' ', 'i', 's', ' ', 'T',
-'i', 't', ' ', 'a', 'n', 'd', ' ', 'o', 'n', ' ', 't', 'h', 'e', ' ',
-'m', 'a', 't', ' ', 's', 'h', 'e', ' ', 'l', 'o', 'v', 'e', 's', ' ',
-'t', 'o', ' ', 's', 'i', 't'], ['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a',
-' ', 'c', 'a', 't', ' ', 'h', 'e', 'r', ' ', 'n', 'a', 'm', 'e', ' ',
-'i', 's', ' ', 'T', 'i', 't', ' ', 'a', 'n', 'd', ' ', 'o', 'n', ' ',
-'t', 'h', 'e', ' ', 'm', 'a', 't', ' ', 's', 'h', 'e', ' ', 'l', 'o',
-'v', 'e', 's', ' ', 't', 'o', ' ', 's', 'i', 't']]
-
-->>> len(l)
-2
-->>> l[0].append("Tyrion Lanister")
-->>> l
-[['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ', 'h',
-'e', 'r', ' ', 'n', 'a', 'm', 'e', ' ', 'i', 's', ' ', 'T', 'i', 't', ' ',
-'a', 'n', 'd', ' ', 'o', 'n', ' ', 't', 'h', 'e', ' ', 'm', 'a', 't', ' ',
-'s', 'h', 'e', ' ', 'l', 'o', 'v', 'e', 's', ' ', 't', 'o', ' ', 's', 'i',
-'t', 'Tyrion Lanister'], ['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c',
-'a', 't', ' ', 'h', 'e', 'r', ' ', 'n', 'a', 'm', 'e', ' ', 'i', 's', ' ',
-'T', 'i', 't', ' ', 'a', 'n', 'd', ' ', 'o', 'n', ' ', 't', 'h', 'e', ' ',
-'m', 'a', 't', ' ', 's', 'h', 'e', ' ', 'l', 'o', 'v', 'e', 's', ' ', 't',
-'o', ' ', 's', 'i', 't']]
-
-->>> len(l)
-2
-->>> len(l[0])
-61
-->>> len(l[1])
-60
-->>> l[0][60]
-'Tyrion Lanister'
-
-
-->>> a,*b=l[0]
-->>> a
-'I'
-->>> b
-[' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ', 'h', 'e', 'r', ' ', 'n',
-'a', 'm', 'e', ' ', 'i', 's', ' ', 'T', 'i', 't', ' ', 'a', 'n', 'd', ' ', 'o', 'n',
-' ', 't', 'h', 'e', ' ', 'm', 'a', 't', ' ', 's', 'h', 'e', ' ', 'l', 'o', 'v', 'e',
-'s', ' ', 't', 'o', ' ', 's', 'i', 't', 'Tyrion Lanister']
-
-->>> a, *b, c = "Charles Philip Arthur George Windsor".split(" ")
-->>> a
-'Charles'
-->>> b
-['Philip', 'Arthur', 'George']
-->>> c
-'Windsor'
-
-->>> l=[]
-->>> l.append(a),l.append(b),l.append(c)
-(None, None, None)
-->>> l
-['Charles', ['Philip', 'Arthur', 'George'], 'Windsor']
-->>> len(l)
+->>> len(course)
 3
+
+->>> len(course[0])
+13
+
+->>> len(course[2])
+1
+
+->>> len(course[2][0])
+15
+
+->>> course.reverse()
+->>> print(course)
+[['Python advanced'], 'runs every Thursday', 'Python basics']
 ```
 
+## List Comprehensions
+Lists allow us to convert programs with multiple lines into a brief single-line code!
+
+Example: Print all even integers from 1 to 20 
+```diff
+->>> i = []
+->>> for j in range(1, 21):
+->>>	 if (j%2 == 0):
+->>>		 i.append(j)
+->>> print(i)
+[2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+
+## Using list comprehensions
+->>> i = [j for j in range (1, 21) if (j%2==0)]
+->>> print(i)
+[2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+```
+
+Other examples:
 
 ```diff
-->>> a.insert(1,"I have a cat")
-->>> a
-['logo-jcu (1).png', 'I have a cat', 'pycharm-professional-2016.3.2 (1).tar.gz' ...etc]
-->>> a.pop()
-'skypeforlinux-64-alpha.deb'
-->>> a.pop(1)
-'I have a cat'
-
 ->>> b=[chr(i) for i in range(ord("A"),ord("Z"))]
-->>> b
+->>> print(b)
 ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y']
+
 ->>> b=[chr(i) for i in range(ord("A"),ord("Z")+1)]
-->>> b
+->>> print(b)
 ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+
 ->>> b.reverse()
-->>> b
+->>> print(b)
 ['Z', 'Y', 'X', 'W', 'V', 'U', 'T', 'S', 'R', 'Q', 'P', 'O', 'N', 'M', 'L', 'K',
 'J', 'I', 'H', 'G', 'F', 'E', 'D', 'C', 'B', 'A']
 ```
