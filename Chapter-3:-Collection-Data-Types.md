@@ -68,23 +68,27 @@ TypeError: 'tuple' object does not support item assignment
 ->>> name1 += name2
 ->>> print(name1)
 ('python', 'basics', 'runs', 'every', 'Thursday')
+
+->>> course = "Python basics"
+->>> print(tuple(course))
+('P', 'y', 't', 'h', 'o', 'n', ' ', 'b', 'a', 's', 'i', 'c', 's')
+
 ```
 
 ***
 
 ## Lists
-Lists are collection of one or more object references. Lists are mutable. It means the items can be added, replaced or deleted. Tuples preserve the order of the items.
+Lists are collection of one or more object references. Lists are mutable. It means items can be added, replaced, modified, and deleted. Tuples preserve the order of the items.
+
 ```diff
-->>> l=[]
+->>> l = [1, 2, 'a', 'b']
 ->>> type(l)
 <class 'list'>
-->>> a="I have a cat her name is Tit and on the mat she loves to sit"
-->>> list(a)
-['I', ' ', 'h', 'a', 'v', 'e', ' ', 'a', ' ', 'c', 'a', 't', ' ',
-'h', 'e', 'r', ' ', 'n', 'a', 'm', 'e', ' ', 'i', 's', ' ', 'T',
-'i', 't', ' ', 'a', 'n', 'd', ' ', 'o', 'n', ' ', 't', 'h', 'e',
-' ', 'm', 'a', 't', ' ', 's', 'h', 'e', ' ', 'l', 'o', 'v', 'e',
-'s', ' ', 't', 'o', ' ', 's', 'i', 't']
+
+->>> course = "Python basics"
+->>> print(list(course))
+['P', 'y', 't', 'h', 'o', 'n', ' ', 'b', 'a', 's', 'i', 'c', 's']
+
 
 ->>> l.append(list(a))
 ->>> l
