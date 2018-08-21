@@ -150,6 +150,12 @@ ValueError: ['Python advanced'] is not in list
 ->>> course.reverse()
 ->>> print(course)
 [['Python advanced'], 'runs every Thursday', 'Python basics']
+
+## delete list entries
+->>> course = [['Python advanced'], 'runs every Thursday', 'Python basics']
+->>> del course[1]
+->>> print(course)
+[['Python advanced'], 'Python basics']
 ```
 
 ## List Comprehensions
@@ -193,9 +199,9 @@ Other examples:
 
 ## Programming practice
 
-1. Convert the list [0, 1] to the list of Fibnacci series containing 100 elements [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... ]
+1. Convert the list [0, 1] to the list of Fibnacci series containing 20 elements [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... up to 20 entries].
 
-2. In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**.
+2. In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**. Do not use another list for modification/storage of entries.
 
 ***
 
