@@ -199,13 +199,13 @@ Other examples:
 
 ## Programming practice
 
-1. Convert the list [0, 1] to the list of Fibnacci series containing 20 elements [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... up to 20 entries].
+1. Convert the list **[0, 1]** to the list of Fibnacci series containing 20 elements **[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... up to 20 entries]**.
 
 2. In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**. Do not use another list for modification/storage of entries.
 
 ***
 
-## Set Types
+## Sets
 
 A set type is a collection data type that supports the membership operator /( in )/, the size function /( len() )/, and is iterable. In addition, set types at least provide a /set.isdisjoint()/ method, and support for comparisons, as well as support for the bitwise operators (which in the context of sets are used for union, intersection, etc.). Python provides two built-in set types: the mutable /*set*/ type
 and the immutable /*frozenset*/ .
