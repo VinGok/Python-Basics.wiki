@@ -199,9 +199,9 @@ Other examples:
 
 ## Programming practice
 
-1. Convert the list **[0, 1]** to the list of Fibnacci series containing 20 elements **[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... up to 20 entries]**.
+**1.** Convert the list **[0, 1]** to the list of Fibnacci series containing 20 elements **[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... up to 20 entries]**.
 
-2. In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**. Do not use additional collection data type for the said purpose.
+**2.** In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**. Do not use additional collection data type for the said purpose.
 
 ***
 
@@ -283,7 +283,8 @@ TypeError: unhashable type: 'list'
 ```
 
 **Programming Practice**
-3. List the common file extensions between two different locations in your computer. Also, list the file extensions present in first location but not in second.
+
+**3.** List the common file extensions between two different locations in your computer. Also, list the file extensions present in first location but not in second.
 
 ***
 
