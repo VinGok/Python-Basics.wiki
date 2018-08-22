@@ -207,31 +207,29 @@ Other examples:
 
 ## Sets
 
-A set type is a collection data type that is most useful while checking for the existence of items in the sequence. Python provides two built-in set types: the mutable /*set*/ type and the immutable /*frozenset*/ .
+A set type is an **unordered **collection data type that is most useful while checking for the existence of items in the sequence. Sets can contain only immutable data types.
 
 ```diff
-->>> s=set(l)
-->>> s
-{'house cat', 't', 'e', 'tiger', 'wild cat', 'cheeta', 'kuguar', 'c', 'lion'}
-->>> type(s)
+->>> names = {'python', 100, 29.906}
+->>> print(type(names))
 <class 'set'>
-->>> type(l)
-<class 'list'>
-->>> l
-['tiger', 'lion', 'cheeta', 'wild cat', 'house cat', 'kuguar', 'c', 'e', 't']
-->>> del s[1]
-Traceback (most recent call last):
-  File "<pyshell#161>", line 1, in <module>
-    del s[1]
-TypeError: 'set' object doesn't support item deletion
-->>> s.remove("t")
-->>> s.remove(s[2])
-Traceback (most recent call last):
-  File "<pyshell#163>", line 1, in <module>
-    s.remove(s[2])
+
+->>> print(names)
+{100, 'python', 29.906}
+
+->>> print(names[1])
 TypeError: 'set' object does not support indexing
-->>> l.remove(l[2])
-->>> 
+
+->>> names = {1, 2, [3, 4]}
+->>> print(names)
+TypeError: unhashable type: 'list'
+
+## unhashable broadly refers to mutable
+
+->>> names = {1, 2, (3, 4)}
+->>> print(names)
+{1, 2, (3, 4)}
+
 
 ```
 ** Sets
@@ -255,15 +253,8 @@ TypeError: 'set' object does not support indexing
 >>> 
 
 ```
-[[https://github.com/MartaVohnoutovaBukovec/IOS-655-Python-a-Bash/blob/master/sets-operationws.png][Set operations]]
-[[https://github.com/MartaVohnoutovaBukovec/IOS-655-Python-a-Bash/blob/master/sets-operationws.png]]
-
-```diff
-->>> if len(sys.argv) == 1 or sys.argv[1] in {"-h", "--help"}:
--	do something
 
 
-```
 **Set Methods and Operators**
 
 |Syntax | Description |
@@ -273,7 +264,6 @@ TypeError: 'set' object does not support indexing
 |s.copy() |Returns a shallow copy of set s|
 |s.difference(t) or s - t |Returns a new set that has every item that is in set s| 
 |s.difference_update(t) or s-=t |Removes every item that is in set t from set s|
-|s.discard(x)|Removes item x from set s if it is in s ; see also *set.remove()*|
 |s.intersection(t) or s & t|Returns a new set that has each item that is in both set s and set t|
 |s.intersection_update(t) or s &= t|Makes set s contain the intersection of itself and set t|
 |s.isdisjoint(t)|Returns True if set s s and t have no items in common|
@@ -281,10 +271,8 @@ TypeError: 'set' object does not support indexing
 |s.issuperset(t) or s >= t|Returns True if set s is equal to or a superset of set t ; use s > t to test whether s is a proper superset of t|
 |s.pop() |Returns and removes a random item from set s ,or raises a KeyError exception if s is empty|
 |s.remove(x) |Removes item x from set s , or raises a KeyError exception if x is not in s ; see also *set.discard()*|
-|s.symmetric_difference(t) or s ^ t |Returns a new set that has every item that is in set s and every item that is in set t , but excluding items that are in both sets|
-|s.symmetric_difference_update(t) or s ^= t|Makes set s contain the symmetric difference of itself and set t|
 |s.union(t) or s \| t |Returns a new set that has all the items in set s and all the items in set t that are not in set s|
-|s.update(t) or s \|= t| Adds every item in set t that is not in set s , to set s|
+
 
 Valid also for list...
 
