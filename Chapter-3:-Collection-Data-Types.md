@@ -207,10 +207,10 @@ Other examples:
 
 ## Sets
 
-A set type is an **unordered **collection data type that is most useful while checking for the existence of items in the sequence. Sets can contain only immutable data types.
+A set type is an **unordered **collection data type that is most useful while checking for the existence of items in the sequence. Sets can contain only immutable data types, and unique items.
 
 ```diff
-->>> names = {'python', 100, 29.906}
+->>> names = {'python', 100, 29.906, 100}
 ->>> print(type(names))
 <class 'set'>
 
@@ -230,28 +230,6 @@ TypeError: unhashable type: 'list'
 ->>> print(names)
 {1, 2, (3, 4)}
 
-
-```
-** Sets
-
-```diff
-
-->>> S
-{0, -29, 7, ('x', 11), 913, 'sun', frozenset({8, 4, 7}), 'lion', 'veil'}
-->>> s
-{'house cat', 'e', 'tiger', 'wild cat', 'cheeta', 'kuguar', 'c', 'lion'}
-->>> S|s  # union
-{0, 'house cat', -29, 7, ('x', 11), 'e', 'tiger', 913, 'sun', 'wild cat', frozenset({8, 4, 7}),
-'cheeta', 'kuguar', 'lion', 'c', 'veil'}
-->>> S&s # intersection
-{'lion'}
-->>> S-s # difference
-{0, -29, 7, ('x', 11), 913, 'sun', frozenset({8, 4, 7}), 'veil'}
-->>> S^s # symmetric difference
-{0, 'house cat', -29, 7, ('x', 11), 'e', 'tiger', 913, 'sun', 'wild cat', frozenset({8, 4, 7}),
-'cheeta', 'kuguar', 'c', 'veil'}
->>> 
-
 ```
 
 
@@ -263,18 +241,28 @@ TypeError: unhashable type: 'list'
 |s.clear() |Removes all the items from set s|
 |s.copy() |Returns a shallow copy of set s|
 |s.difference(t) or s - t |Returns a new set that has every item that is in set s| 
-|s.difference_update(t) or s-=t |Removes every item that is in set t from set s|
 |s.intersection(t) or s & t|Returns a new set that has each item that is in both set s and set t|
-|s.intersection_update(t) or s &= t|Makes set s contain the intersection of itself and set t|
+|s.union(t) or s \| t |Returns a new set that has all the items in set s and all the items in set t that are not in set s|
 |s.isdisjoint(t)|Returns True if set s s and t have no items in common|
 |s.issubset(t) or s <= t|Returns True if set s is equal to or a subset of set t ; use s < t to test whether s is a proper subset of t|
 |s.issuperset(t) or s >= t|Returns True if set s is equal to or a superset of set t ; use s > t to test whether s is a proper superset of t|
-|s.pop() |Returns and removes a random item from set s ,or raises a KeyError exception if s is empty|
 |s.remove(x) |Removes item x from set s , or raises a KeyError exception if x is not in s ; see also *set.discard()*|
-|s.union(t) or s \| t |Returns a new set that has all the items in set s and all the items in set t that are not in set s|
 
+```diff
 
-Valid also for list...
+->>> S = {0, -29, 7, ('x', 11), 913, 'sun', 'lion', 'veil'}
+->>> s = {'house cat', 'e', 'tiger', 'wild cat', 'cheeta', 'kuguar', 'c', 'lion'}
+
+->>> S|s  # union
+{0, 'house cat', -29, 7, ('x', 11), 'e', 'tiger', 913, 'sun', 'wild cat', 'cheeta', 'kuguar', 'lion', 'c', 'veil'}
+
+->>> S&s # intersection
+{'lion'}
+
+->>> S-s # difference
+{0, -29, 7, ('x', 11), 913, 'sun', 'veil'}
+
+```
 
 *** Set Comprehensions
 ```diff
@@ -286,18 +274,21 @@ Valid also for list...
 ->>> animals
 {'cat', 'dog', 'eagle'}
 
-->>> import os, sys
+->>> import os
 ->>> files = os.listdir("/home/marta/")
 ->>> type(files)
 <class 'list'>
 ->>> html = {x for x in files if x.lower().endswith((".htm", ".html"))}
 ->>> html
-{'Editing Chapter 2_ Data types · MartaVohnoutovaBukovec_IOS-655-Python-a-Bash Wiki.html'}
->>> type(html)
-<class 'set'>
 ```
 
-*** Frozen Sets
+**Programming Practice**
+3. List the common file extensions between two different locations in your computer. Also, list the file extensions present in first location but not in second.
+
+***
+
+
+## Frozen Sets
 A frozen set is a set that, once created, cannot be changed.
 frozen sets support 
 |frozenset.copy() |
