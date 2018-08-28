@@ -207,7 +207,10 @@ Other examples:
 
 ## Sets
 
-A set type is an **unordered **collection data type that is most useful while checking for the existence of items in the sequence. Sets can contain only immutable data types, and unique items.
+- **unordered **collection data type
+- contain only immutable data types
+- unique items
+- most useful while checking for the existence of items in a sequence
 
 ```diff
 ->>> names = {'python', 100, 29.906, 100}
@@ -232,8 +235,7 @@ TypeError: unhashable type: 'list'
 
 ```
 
-
-**Set Methods and Operators**
+## Set Methods and Operators
 
 |Syntax | Description |
 |-----------------|------------------------------------------------------------------|
@@ -266,13 +268,6 @@ TypeError: unhashable type: 'list'
 
 *** Set Comprehensions
 ```diff
-->>> plants = {"sunflowers","roses","maze"}
-->>> type(plants)
-<class 'set'>
-->>> live={"sunflowers","roses","cat","dog","eagle"}
-->>> animals = live - plants
-->>> animals
-{'cat', 'dog', 'eagle'}
 
 ->>> import os
 ->>> files = os.listdir("/home/marta/")
@@ -284,43 +279,23 @@ TypeError: unhashable type: 'list'
 
 **Programming Practice**
 
-**3.** List the common file extensions between two different locations in your computer. Also, list the file extensions present in first location but not in second.
+**3.** Create files with extensions like **jpg**, **JPG**, **pdf**, **PDF**, etc. List the common file extensions between two different locations in your computer.  Also, list the file extensions present in first location but not in second, and vice-versa.
 
 ***
 
+## Dictionaries
 
-## Frozen Sets
-A frozen set is a set that, once created, cannot be changed.
-frozen sets support 
-|frozenset.copy() |
-|frozenset.difference() ( - )|
-|frozenset.intersection() ( & )|
-|frozenset.isdisjoint()|
-|frozenset.issubset() ( <= ; also < for proper subsets)|
-|frozenset.issuperset() ( >= ; also > for proper supersets)|
-|frozenset.union() ( | )|
-|frozenset.symmetric_difference() ( ^ )|
+- unordered collection of key–value pairs
+- keys refer to hashable objects; must be unique
+- values are refer to objects of any type
+- mutable data type
 
-If a binary operator is used with a set and a frozen set, the data type of the result is the same as the left-hand operand’s data type. So if f is a frozen set and s is a set, f & s will produce a frozen set and s & f will produce a set.
 
-* Mapping Types
-A mapping type is one that supports the membership operator ( in ) and the size function ( len() ), and is iterable. Mappings are collections of key–value items and provide methods for accessing items and their keys and values.
-When iterated, unordered mapping types provide their items in an arbitrary order. Python 3.0 provides two unordered mapping types, the built-in dict type and the standard library’s collections.defaultdict type.
-
-Only hashable objects may be used as dictionary keys, so immutable data types such as float , frozenset , int , str , and tuple can be used as dictionary keys, but mutable types such as dict , list , and set cannot. On the other hand, each key’s associated value can be an object reference referring to an object of any type, including numbers, strings, lists, sets, dictionaries, functions, and so on.
-
-**Dictionaries**
-A dict is an unordered collection of zero or more key–value pairs whose keys are object references that refer to hashable objects, and whose values are object references referring to objects of any type. Dictionaries are mutable, so we can easily add or remove items, but since they are unordered they have no notion of index position and so cannot be sliced or strided.
-[[https://github.com/MartaVohnoutovaBukovec/IOS-655-Python-a-Bash/blob/master/dictionary.png]]
 ```diff
-->>> d1=dict({"id": 1948, "name": "Washer", "size": 3})
-->>> d2=dict(id=1948, name="Washer", size=3)
-->>> d3=dict([("id", 1948), ("name", "Washer"), ("size", 3)])
-->>> d4=dict(zip(("id", "name", "size"), (1948, "Washer", 3)))
+->>> dict1=dict({"id": 1948, "name": "Washer", "size": 3})
+->>> dict3=dict([("id", 1948), ("name", "Washer"), ("size", 3)])
 ->>> d5={"id": 1948, "name": "Washer", "size": 3}
 ->>> d6=dict([(1, 1948), (2, 1969), (3, 2017)])
-->>> d7=dict([(1, 1948), (2, [1988,"Washer",0xff]), (3, 3)])
-->>> d8=dict([(1, 1948), (2, [1988,"Washer",0xff]), (3, 3)],d5)
 
 ->>> for i in d3.items():
 -	print(i[0],i[1])
@@ -346,18 +321,19 @@ y corresponds to 2
 |d.clear()| Removes all items from dict d |
 |d.copy() |Returns a shallow copy of dict d 
 |d.fromkeys(s, v) |Returns a dict whose keys are the items in sequence s and whose values are None or v if v is given|
-|d.get(k) |Returns key k ’s associated value, or None if k isn’t in dict d ➤ 146|
+|d.get(k) |Returns key k ’s associated value, or None if k isn’t in dict d|
 |d.get(k, v) |Returns key k ’s associated value, or v if k isn’t in dict d |
-|d.items() |Returns a view of all the (key, value) pairs in dict d |
+|d.values() |Returns a view of all the values in dict d|
 |d.keys() |Returns a view of all the keys in dict d |
+|d.items() |Returns a view of all the (key, value) pairs in dict d |
 |d.pop(k) |Returns key k ’s associated value and removes the item whose key is k , or raises a KeyError exception if k isn’t in d |
 |d.pop(k, v)| Returns key k ’s associated value and removes the item whose key is k , or returns v if k isn’t in dict d |
 |d.popitem() |Returns and removes an arbitrary (key, value) pair from dict d , or raises a KeyError exception if d is empty |
 |d.setdefault(k, v) |The same as the /*dict.get()*/ method, except that if the key is not in dict d , a new item is inserted with the key k , and with a value of None or of v if v is given 
 |d.update(a) |Adds every (key, value) pair from a that isn’t in dict d to d , and for every key that is in both d and a , replaces the corresponding value in d with the one in a — a can be a dictionary, an iterable of (key, value) pairs, or keyword arguments| 
-|d.values() |Returns a view of all the values in dict d|
 
-**Dictionary functions** −
+
+**Dictionary functions**
 
 |S.No.	|Function  |Description|
 |--------|--------------------|-------------------------------------------------------------------------|
