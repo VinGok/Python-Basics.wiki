@@ -205,6 +205,33 @@ Other examples:
 
 ***
 
+## Copying Data Types
+Assigning a value to a variable is nothing but binding the variable to the reference. There are three different types of copying in Python.
+- **Assignment** - binds the copy to the same reference; mutation in any variable reflects in the other.
+- **Shallow copy** - binds the copy to the same reference; changes in parent variable do not reflect in child variable, but changes in child variable reflect in the parent variable. 
+- **Deep copy** - creates new copy of the data; changes in a variable have no influence on the other.
+
+```diff
+## assignment operation
+->>> old = [1, 2, 3]
+->>> new = old
+->>> print (old, id(old), id (new))
+[1, 2, 3] 47288072 47288072
+
+->>> new.append(4)
+->>> print (new, old, id(new), id(old))
+[1, 2, 3, 4] [1, 2, 3, 4] 47288072 47288072
+
+->>> old.append(5)
+->>> print (new, old, id(new), id(old))
+[1, 2, 3, 4, 5] [1, 2, 3, 4, 5] 47288072 47288072
+
+->>> del new
+->>> print (old, id(old))
+[1, 2, 3, 4, 5] 47288072
+```
+***
+
 ## Sets
 
 - **unordered **collection data type
