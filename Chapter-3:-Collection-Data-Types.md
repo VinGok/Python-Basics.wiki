@@ -212,20 +212,20 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 ## Assignment operation
 ->>> parent = [1, 2, 3]
 ->>> child = parent
-->>> print (parent, child, id(parent), id (child))
-[1, 2, 3] [1, 2, 3] 47288072 47288072
+->>> print (parent, child)
+[1, 2, 3] [1, 2, 3]
 
 ->>> child.append(4)
-->>> print (child, parent, id(child), id(parent))
-[1, 2, 3, 4] [1, 2, 3, 4] 47288072 47288072
+->>> print (child, parent)
+[1, 2, 3, 4] [1, 2, 3, 4] 
 
 ->>> parent.append(5)
-->>> print (child, parent, id(child), id(parent))
-[1, 2, 3, 4, 5] [1, 2, 3, 4, 5] 47288072 47288072
+->>> print (child, parent)
+[1, 2, 3, 4, 5] [1, 2, 3, 4, 5]
 
 ->>> del parent
-->>> print (child, id(child))
-[1, 2, 3, 4, 5] 47288072
+->>> print (child)
+[1, 2, 3, 4, 5] 
 ```
 
 - **Shallow copy** - binds the copy to the same reference; changes in parent variable do not reflect in child variable, but changes in child variable reflect in the parent variable. 
@@ -234,20 +234,20 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 ->>> import copy
 ->>> parent = [1, 2, 3]
 ->>> child = copy.copy(parent)
-->>> print (parent , child, id(parent), id (child))
-[1, 2, 3] [1, 2, 3] 47287672 47267032
+->>> print (parent , child)
+[1, 2, 3] [1, 2, 3]
 
 ->>> child.append(4)
-->>> print (child, parent, id(child), id(parent))
-[1, 2, 3, 4] [1, 2, 3] 47267032 47287672
+->>> print (child, parent)
+[1, 2, 3, 4] [1, 2, 3]
 
 ->>> parent.append(5)
-->>> print (child, parent, id(child), id(parent))
-[1, 2, 3, 4] [1, 2, 3, 5] 47267032 47287672
+->>> print (child, parent)
+[1, 2, 3, 4] [1, 2, 3, 5]
 
 ->>> del parent
-->>> print (child, id(child))
-[1, 2, 3, 4] 47267032
+->>> print (child)
+[1, 2, 3, 4] 
 ```
 
 - **Deep copy** - creates new copy of the data; changes in a variable have no influence on the other.
@@ -256,20 +256,20 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 ->>> import copy
 ->>> parent = [1, 2, 3]
 ->>> child = copy.deepcopy(parent)
-->>> print (parent , child, id(parent), id (child))
-[1, 2, 3] [1, 2, 3] 47255104 47288528
+->>> print (parent, child)
+[1, 2, 3] [1, 2, 3]
 
 ->>> child.append(4)
-->>> print (child, parent, id(child), id(parent))
-[1, 2, 3, 4] [1, 2, 3] 47288528 47255104
+->>> print (child, parent)
+[1, 2, 3, 4] [1, 2, 3]
 
 ->>> parent.append(5)
-->>> print (child, parent, id(child), id(parent))
-[1, 2, 3, 4] [1, 2, 3, 5] 47288528 47255104
+->>> print (child, parent)
+[1, 2, 3, 4] [1, 2, 3, 5]
 
 ->>> del parent
-->>> print (child, id(child))
-[1, 2, 3, 4] 47288528
+->>> print (child)
+[1, 2, 3, 4] 
 ```
 
 ***
