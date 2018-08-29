@@ -209,7 +209,7 @@ Other examples:
 Assigning a value to a variable is nothing but binding the variable to the reference. There are three different types of copying in Python.
 - **Assignment** - binds the copy to the same reference; mutation in any variable reflects in the other.
 ```diff
-## assignment operation
+## Assignment operation
 ->>> parent = [1, 2, 3]
 ->>> child = parent
 ->>> print (parent, child, id(parent), id (child))
@@ -230,7 +230,7 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 
 - **Shallow copy** - binds the copy to the same reference; changes in parent variable do not reflect in child variable, but changes in child variable reflect in the parent variable. 
 ```diff
-## shallow copy operation
+## Shallow copy operation
 ->>> import copy
 ->>> parent = [1, 2, 3]
 ->>> child = copy.copy(parent)
@@ -251,7 +251,26 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 ```
 
 - **Deep copy** - creates new copy of the data; changes in a variable have no influence on the other.
+```diff
+## Deep copy operation
+->>> import copy
+->>> parent = [1, 2, 3]
+->>> child = copy.deepcopy(parent)
+->>> print (parent , child, id(parent), id (child))
+[1, 2, 3] [1, 2, 3] 47255104 47288528
 
+->>> child.append(4)
+->>> print (child, parent, id(child), id(parent))
+[1, 2, 3, 4] [1, 2, 3] 47288528 47255104
+
+->>> parent.append(5)
+->>> print (child, parent, id(child), id(parent))
+[1, 2, 3, 4] [1, 2, 3, 5] 47288528 47255104
+
+->>> del parent
+->>> print (child, id(child))
+[1, 2, 3, 4] 47288528
+```
 
 ***
 
