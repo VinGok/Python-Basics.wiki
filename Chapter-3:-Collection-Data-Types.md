@@ -446,7 +446,9 @@ x corresponds to 1
 z corresponds to 3
 y corresponds to 2
 
-
+->>> dictionary = {'id': 1948, 'size': 3, 'name': "Washer"}
+->>> print(len(dictionary))
+3
 ```
 
 **Programming Practice**
@@ -471,176 +473,6 @@ y corresponds to 2
 ***
 
 
-**Dictionary functions**
-
-|S.No.	|Function  |Description|
-|--------|--------------------|-------------------------------------------------------------------------|
-|1	|len(dict)|Gives the total length of the dictionary. This would be equal to the number of items in the dictionary.|
-|2	|type(variable)|Returns the type of the passed variable. If passed variable is dictionary, then it would return a dictionary type.|
-
-** Dictionary, lists etc. example
-```diff
-# dirwalk - example dirwalk2.py in /home/marta/IOS 655 Python a Bash/pokusy
-
-import os
-import fnmatch
-import string as s
-import codecs
-
-words = {}
-without = s.whitespace + s.punctuation +s.digits +  "'" + '"' + " " + "-"
-
-for root, dir, files in os.walk("/home/marta/IOS 655 Python a Bash/pokusy"):
-    for file in files:
-        if file.endswith(".py"):
-            for line in open(file,'r', encoding="ascii", errors="surrogateescape"):               
-                for word in line.lower().split():
-                    word = word.strip(without)
-                    if len(word) > 2:
-                        words[word] = words.get(word,0) + 1
-
-for word in sorted(words):
-    if words[word] > 1:
-        print("'{0}' occurs {1}times".format(word, words[word]))
-
-....
-orig': 2, 'mkpasswd': 3, 'ocitnete': 3, 'w.close': 2, 'x00b': 60, 'str(hex(k': 1, 'minemenubar(self': 1, 'bearing=azimut).longitude': 12, 'm\udcc3\udcadst\udcc4\udc9b': 9}
-->>> type(words)
-<class 'dict'>
-->>> words['mkpasswd']
-3
-->>> 
-# prices values
-# example.py
-# /home/marta/IOS 655 Python a Bash/cookbook/python-cookbook-master/src/1/calculating_with_dictionaries
-# Example of calculating with dictionaries
-
-prices = {
-   'ACME': 45.23,
-   'AAPL': 612.78,
-   'IBM': 205.55,
-   'HPQ': 37.20,
-   'FB': 10.75
-}
-
-# Find min and max price
-
-min_price = min(zip(prices.values(), prices.keys()))
-max_price = max(zip(prices.values(), prices.keys()))
-
-print('min price:', min_price)
-print('max price:', max_price)
-
-print('sorted prices:')
-prices_sorted = sorted(zip(prices.values(), prices.keys()))
-for price, name in prices_sorted:
-    print('    ', name, price)
-
-Output is
-
-min price: (10.75, 'FB')
-max price: (612.78, 'AAPL')
-sorted prices:
-     FB 10.75
-     HPQ 37.2
-     ACME 45.23
-     IBM 205.55
-     AAPL 612.78
-
-->>> price = dict(zip(prices.values(), prices.keys()))
-->>> price
-{10.75: 'FB', 205.55: 'IBM', 612.78: 'AAPL', 45.23: 'ACME', 37.2: 'HPQ'}
-->>> prices.values()
-dict_values([612.78, 45.23, 37.2, 10.75, 205.55])
-->>> prices.items()
-dict_items([('AAPL', 612.78), ('ACME', 45.23), ('HPQ', 37.2), ('FB', 10.75), ('IBM', 205.55)])
-->>> prices.keys()
-dict_keys(['AAPL', 'ACME', 'HPQ', 'FB', 'IBM'])
-->>> 
-
-# csv2html
-# I made my own simple program csv2html_marta.py
-
-# Marta csv2html simple
-
-import sys
-import csv
-
-try:
-    
-    f_out = open("/home/marta/martacsv.html","w")
-
-    f_out.write('<table border="1" style="table-layout: fixed">')
-    f_out.write('<tr bgcolor="#00FF00">')
-    f_out.write('<th width="15%">Name</th><th width="15%">Occupation</th>')
-    f_out.write('<th width="15%">Phone</th><th width="15%">Opinion</th></tr>')
-    
-    for line in open("/home/marta/martacsv.csv",'r', encoding="ascii", errors="surrogateescape"): 
-        f_out.write('<tr>')
-        s = line.split(",")
-        
-        for i in s:
-            f_out.write('<td>{} </td>'.format(i))
-        f_out.write('</tr>')
-    f_out.write('</table>')
-    
-    f_out.close()                    
-    
-except OSError as err:
-    print("OS error: {0}".format(err))
-
-*** Files
-Files are opened using the built-in open() function, which returns a “file object” (of type io.TextIOWrapper for text files). The open() function takes one mandatory argument—the filename, which may include a path—and up to six optional arguments, two of which we briefly cover here. The second argument is the mode—this is used to specify whether the file is to be treated as a text file or as a binary file, and whether the file is to be opened for reading, writing, appending, or a combination of these.
-
-For text files, Python uses an encoding that is platform-dependent. Where possible it is best to specify the encoding using open() ’s encoding argument, so the syntaxes we normally use for opening files are these:
-
-```diff
-->>>fin = open(filename, encoding="utf8")        # for reading text
-->>>fout = open(filename, "w", encoding="utf8")  # for writing text
-```
-Once a file is opened for reading in text mode, we can read the whole file into a single string using the file object’s read() method, or into a list of strings using the file object’s readlines() method. A very common idiom for reading line by line is to treat the file object as an iterator:
-
-```diff
-->>>for line in open(filename, encoding="utf8"):
--      process(line)
-```
-After opening the file must be also closed. The opening and close is good to use with Try - except handling.
-
-See and explain the function 
-
-```diff
-import sys
-
-sites = {}
-for filename in sys.argv[1:]:
-    for line in open(filename):
-        i = 0
-        while True:
-            site = None
-            i = line.find("http://", i)
-            if i > -1:
-                i += len("http://")
-                for j in range(i, len(line)):
-                    if not (line[j].isalnum() or line[j] in ".-"):
-                        site = line[i:j].lower()
-                        break
-                if site and "." in site:
-                    sites.setdefault(site, set()).add(filename)
-                i = j
-            else:
-                break
-
-```
-
-
-We begin by creating an empty dictionary. Then we iterate over each file listed
-on the command line and each line within each file. We must account for the
-fact that each line may refer to any number of Web sites, which is why we keep
-calling str.find() until it fails. If we find the string “http://”, we increment i
-(our starting index position) by the length of “http://”, and then we look at each
-succeeding character until we reach one that isn’t valid for a Web site’s name.
-If we find a site (and as a simply sanity check, only if it contains a period), we
-add it to the dictionary.
 
 
 *** Dictionary Comprehensions
@@ -768,59 +600,7 @@ An iterable data type is one that can return each of its items one at a time. An
 exception when there are no more items.
 Exception in iteration is /StopIteration exception/.
 
-*all() , any() , len() , min() , max() , and sum()*
 
-```diff
-->>> x.append("Marta")
-->>> all(x)
-True
-->>> x
-[-2, 9, 7, -4, 3, 'Marta']
-
-->>> x.append(0)
-->>> all(x)
-False
-->>> 
-
-```
-enumetarate() - very useful. I used it here
-
-```diff
-def trans_cipher(string,keyword,en):
-
-    k = list(enumerate(keyword.upper()))    
-    k = sorted(k, key=itemgetter(1))
-    keys = [(i,k[i][0]) for i in range(len(k))]
-    string_en=""
-
-    if en:           
-        for i in range(0,len(string),len(keys)):
-            for j in keys:
-                try:
-                    string_en += string[i+j[1]]
-                except IndexError:
-                    pass
-    else:
-      
-        keys = sorted(keys,key=getKey)        
-        for i in range(0,len(string),len(keys)):
-            for j in keys:
-                try:
-                    string_en += string[i+j[0]]
-                except IndexError:
-                    pass       
-    
-    return string_en                           
-
-see
-
-->>> keyword = "Python"
-->>> k = list(enumerate(keyword.upper()))
-->>> k
-[(0, 'P'), (1, 'Y'), (2, 'T'), (3, 'H'), (4, 'O'), (5, 'N')]
-->>> 
-
-```
 ** Common Iterable Operators and Functions
 
 |Syntax |Description|
@@ -840,7 +620,70 @@ see
 |sum(i,start)|Returns the sum of the items in iterable **i** plus **start** (which defaults to 0); i may not contain strings|
 |zip(i1,..., iN)|Returns an iterator of tuples using the iterators **i1** to **iN**|
 
-** Copying Collections
+
+
+# prices values
+# example.py
+# Example of calculating with dictionaries
+```diff
+prices = {
+   'ACME': 45.23,
+   'AAPL': 612.78,
+   'IBM': 205.55,
+   'HPQ': 37.20,
+   'FB': 10.75
+}
+```diff
+# Find min and max price
+
+min_price = min(zip(prices.values(), prices.keys()))
+max_price = max(zip(prices.values(), prices.keys()))
+
+print('min price:', min_price)
+print('max price:', max_price)
+
+print('sorted prices:')
+prices_sorted = sorted(zip(prices.values(), prices.keys()))
+for price, name in prices_sorted:
+    print('    ', name, price)
+
+Output is
+
+min price: (10.75, 'FB')
+max price: (612.78, 'AAPL')
+sorted prices:
+     FB 10.75
+     HPQ 37.2
+     ACME 45.23
+     IBM 205.55
+     AAPL 612.78
+
+->>> price = dict(zip(prices.values(), prices.keys()))
+->>> price
+{10.75: 'FB', 205.55: 'IBM', 612.78: 'AAPL', 45.23: 'ACME', 37.2: 'HPQ'}
+->>> prices.values()
+dict_values([612.78, 45.23, 37.2, 10.75, 205.55])
+->>> prices.items()
+dict_items([('AAPL', 612.78), ('ACME', 45.23), ('HPQ', 37.2), ('FB', 10.75), ('IBM', 205.55)])
+->>> prices.keys()
+dict_keys(['AAPL', 'ACME', 'HPQ', 'FB', 'IBM'])
+
+
+->>> keyword = "Python"
+->>> k = list(enumerate(keyword.upper()))
+->>> k
+[(0, 'P'), (1, 'Y'), (2, 'T'), (3, 'H'), (4, 'O'), (5, 'N')]
+
+->>> x.append("Marta")
+->>> all(x)
+True
+->>> x
+[-2, 9, 7, -4, 3, 'Marta']
+
+->>> x.append(0)
+->>> all(x)
+False
+```
 
 
 
