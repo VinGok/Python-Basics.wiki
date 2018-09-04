@@ -456,7 +456,7 @@ y corresponds to 2
 
 **books** = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}
 
-**4.** Below are two dictionaries: **companies_2010** containing the list of companies existing in 2010 along with their current value in million Euros, and **companies_2012** containing the list of companies existing in 2012 along with their current value in million Euros. Assume that all companies that existed in 2012 but not in 2010 were all established in 2011, and all companies present in **companies_2010** but not in **companies_2012** have been either shut down due to loss. Write a Python program for the following tasks.
+**5.** Below are two dictionaries: **companies_2010** containing the list of companies existing in 2010 along with their current value in million Euros, and **companies_2012** containing the list of companies existing in 2012 along with their current value in million Euros. Assume that all companies that existed in 2012 but not in 2010 were all established in 2011, and all companies present in **companies_2010** but not in **companies_2012** have been either shut down due to loss. Write a Python program for the following tasks.
 1. Create a dictionary **companies_profit** that consists of companies (keys) that have generated profits and their average profits per year (value).
 2. Create a dictionary **companies_loss** that consists of companies (keys) that have faced losses and their total loss (value), assuming that a company shuts down as soon as the profit reached zero.
 
