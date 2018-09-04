@@ -315,7 +315,9 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 [[1, 2, 3], [4, 5, 6], 7, 8] 
 ```
 
-**Note**: Shallow and deep copies give different outcomes only in case of compound objects like list of lists. For simple lists they generate the same outcome.
+**Note**:
+- Shallow and deep copies give different outcomes only in case of compound objects like list of lists. For simple lists they generate the same outcome.
+- For simple objects (like lists), use assignment when you need the change in one to reflect on the other; otherwise use shallow copy. For compound objects, use shallow copy when you need change in one to reflect on the other; otherwise use deep copy.
 ***
 
 ## Sets
