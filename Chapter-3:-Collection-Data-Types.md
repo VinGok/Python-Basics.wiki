@@ -207,9 +207,11 @@ Other examples:
 
 ## Copying Data Types
 Assigning a value to a variable is nothing but binding the variable to the reference. There are three different types of copying in Python.
-- **Assignment** - binds the copy to the same reference; mutation in any variable reflects in the other.
+**Assignment** 
+- binds the copy to the same reference
+- the reference may or may not change depending on the operation
 ```diff
-## Assignment operation
+## Assignment operation without change of reference
 ->>> parent = [1, 2, 3]
 ->>> child = parent
 ->>> print (parent, child)
@@ -226,52 +228,94 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 ->>> del parent
 ->>> print (child)
 [1, 2, 3, 4, 5] 
+
+## Assignment operation with change of reference
+->>> a = 5
+->>> b = a
+->>> a = a + 3
+->>> print(a, b)
+8  5
 ```
 
-- **Shallow copy** - binds the copy to the same reference; changes in parent variable do not reflect in child variable, but changes in child variable reflect in the parent variable. 
+**Shallow copy** 
+- one level deeper copying than assignment
+- copies the reference for child objects
+- slicing is nothing but shallow copying
 ```diff
-## Shallow copy operation
+## Modifying a list of lists
 ->>> import copy
-->>> parent = [1, 2, 3]
-->>> child = copy.copy(parent)
-->>> print (parent , child)
-[1, 2, 3] [1, 2, 3]
+->>> a = [[1,2,3],[4,5,6],7,8]
+->>> b = copy.copy(a)
+->>> print(a)
+[[1, 2, 3], [4, 5, 6], 7, 8]
 
-->>> child.append(4)
-->>> print (child, parent)
-[1, 2, 3, 4] [1, 2, 3]
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8]
 
-->>> parent.append(5)
-->>> print (child, parent)
-[1, 2, 3, 4] [1, 2, 3, 5]
+->>> a[0].append(9)
+->>> print(a)
+[[1, 2, 3, 9], [4, 5, 6], 7, 8]
 
-->>> del parent
-->>> print (child)
-[1, 2, 3, 4] 
+->>> print(b)
+[[1, 2, 3, 9], [4, 5, 6], 7, 8]
+
+
+## Append an item to a list
+->>> a = [[1,2,3],[4,5,6],7,8]
+->>> b = copy.copy(a)
+->>> print(a)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+->>> a.append(9)
+->>> print(a)
+[[1, 2, 3], [4, 5, 6], 7, 8, 9]
+
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+## Append tuple
+->>> a = [(1,2,3),[4,5,6],7,8]
+->>> b = copy.copy(a)
+->>> print(a)
+[(1, 2, 3), [4, 5, 6], 7, 8]
+
+->>> print(b)
+[(1, 2, 3), [4, 5, 6], 7, 8]
+
+->>> a[0] = a[0] + (9,10)
+->>> print(a)
+[(1, 2, 3, 9, 10), [4, 5, 6], 7, 8]
+
+->>> print(b)
+[(1, 2, 3), [4, 5, 6], 7, 8]
 ```
 
-- **Deep copy** - creates new copy of the data; changes in a variable have no influence on the other.
+**Deep copy** 
+- one level deeper copying than shallow copy
+- creates new copy of the data; changes in a variable have no influence on the other
 ```diff
 ## Deep copy operation
 ->>> import copy
-->>> parent = [1, 2, 3]
-->>> child = copy.deepcopy(parent)
-->>> print (parent, child)
-[1, 2, 3] [1, 2, 3]
+->>> a = [[1,2,3],[4,5,6],7,8]
+->>> b = copy.deepcopy(a)
+->>> print(a)
+[[1, 2, 3], [4, 5, 6], 7, 8]
 
-->>> child.append(4)
-->>> print (child, parent)
-[1, 2, 3, 4] [1, 2, 3]
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8]
 
-->>> parent.append(5)
-->>> print (child, parent)
-[1, 2, 3, 4] [1, 2, 3, 5]
+->>> a[0].append(9)
+->>> print(a)
+[[1, 2, 3, 9], [4, 5, 6], 7, 8]
 
-->>> del parent
-->>> print (child)
-[1, 2, 3, 4] 
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8] 
 ```
 
+**Note**: Shallow and deep copies give different outcomes only in case of compound objects like list of lists. For simple lists they generate the same outcome.
 ***
 
 ## Sets
