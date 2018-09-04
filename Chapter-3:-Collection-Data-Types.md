@@ -399,16 +399,19 @@ TypeError: unhashable type: 'list'
 ## Dictionaries
 
 - unordered collection of key–value pairs
-- keys refer to hashable objects; must be unique
-- values are refer to objects of any type
-- mutable data type
+- keys must be immutable objects and unique to the dictionary
+- values may be objects of any type i.e. mutable or immutable; can be non-unique
+- mutable data type - can add, modify, replace items
 
 
 ```diff
-->>> dict1=dict({"id": 1948, "name": "Washer", "size": 3})
-->>> dict3=dict([("id", 1948), ("name", "Washer"), ("size", 3)])
-->>> d5={"id": 1948, "name": "Washer", "size": 3}
-->>> d6=dict([(1, 1948), (2, 1969), (3, 2017)])
+->>> dictionary = {'size': 3, 'id': 1948, 'name': "Washer"}
+->>> print(dictionary)
+{'size': 3, 'id': 1948, 'name': 'Washer'}
+
+->>> dictionary = {1: 3, 3: 1948, 'name': "Washer", 'name' : 'Washing'}
+->>> print(dictionary)
+{1: 3, 3: 1948, 'name': 'Washing'}
 
 ->>> for i in d3.items():
 -	print(i[0],i[1])
