@@ -464,6 +464,8 @@ y corresponds to 2
 
 **companies_2012** = {"DuckDuckGo": 0.45, "Amazon": 4.89, "Google": 6.99, "Apple": 6.4, "Nokia": 1.99, "Invento": 2.13, "Quora": 0.25}
 
+***
+
 
 **Dictionary functions**
 
