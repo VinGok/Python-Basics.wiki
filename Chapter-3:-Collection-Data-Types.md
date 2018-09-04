@@ -452,9 +452,17 @@ y corresponds to 2
 
 **4.** Below are two dictionaries: **name** containing the mapping between registration numbers and names of authors, and **books** containing the mapping between registration numbers and number of published articles. Write a python program to list the registration number, name, and number of published books of all students whose first and/or second names begin with 'S'.
 
-**name = {1140 : "Sally Floyd", 1156 : "Steven Low", 1157: "Hari Balakrishnan", 1136: "Subhasis Chaudhuri", 1142: "Keith Ross", 1190 : "Mark Handley", 1185: "Ben Shneiderman", 1179: "Alex Smola", 1165: "Henning Schulzrinne", 1197: "Jim Kurose"}**
+**name** = {1140 : "Sally Floyd", 1156 : "Steven Low", 1157: "Hari Balakrishnan", 1136: "Subhasis Chaudhuri", 1142: "Keith Ross", 1190 : "Mark Handley", 1185: "Ben Shneiderman", 1179: "Alex Smola", 1165: "Henning Schulzrinne", 1197: "Jim Kurose"}
 
-**books = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}**
+**books** = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}
+
+**4.** Below are two dictionaries: **companies_2010** containing the list of companies existing in 2010 along with their current value in million Euros, and **companies_2012** containing the list of companies existing in 2012 along with their current value in million Euros. Assume that all companies that existed in 2012 but not in 2010 were all established in 2011, and all companies present in **companies_2010** but not in **companies_2012** have been either shut down due to loss. Write a Python program for the following tasks.
+1. Create a dictionary **companies_profit** that consists of companies (keys) that have generated profits and their average profits per year (value).
+2. Create a dictionary **companies_loss** that consists of companies (keys) that have faced losses and their total loss (value), assuming that a company shuts down as soon as the profit reached zero.
+
+**companies_2010** = {"Amazon": 2.39, "Google": 3.56, "JawBone":0.22, "Apple": 3.4, "Nokia": 1.67, "Invento": 0.3, "Virtualado": "0.21", "Quixey": 1.11}
+
+**companies_2012** = {"DuckDuckGo": 0.45, "Amazon": 4.89, "Google": 6.99, "Apple": 6.4, "Nokia": 1.99, "Invento": 2.13, "Quora": 0.25}
 
 
 **Dictionary functions**
