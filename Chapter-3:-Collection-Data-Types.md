@@ -451,7 +451,8 @@ y corresponds to 2
 3
 ```
 
-**Programming Practice**
+## Programming Practice
+
 **4.** Below are two dictionaries: **companies_2010** containing the list of companies that existed in 2010 along with their corresponding worth in million Euros, and **companies_2012** containing the list of companies that existed in 2012 along with their corresponding worth in million Euros. Assume that all companies that existed in 2012 but not in 2010 were all established in 2011, and all companies present in **companies_2010** but not in **companies_2012** were shut down due to loss. Write a Python program for the following tasks.
 1. Create a dictionary **companies_profit** that consists of companies (keys) that have generated profits along with their total profits (value).
 2. Create a dictionary **companies_loss** that consists of companies (keys) that have faced losses and their total loss (value), assuming that a company shuts down as soon as the profit reached zero.
@@ -468,134 +469,10 @@ y corresponds to 2
 
 **books** = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}
 
-
-
 ***
 
+**Iterators and Iterable Operations and Functions**
 
-
-
-*** Dictionary Comprehensions
-A dictionary comprehension is an expression and a loop with an optional condition enclosed in braces, very 
- similar to a set comprehension. Like list and set comprehensions, two syntaxes are supported:
-
-{keyexpression: valueexpression for key, value in iterable}
-{keyexpression: valueexpression for key, value in iterable if condition}
-
-```diff
-->>>file_sizes = {name: os.path.getsize(name) for name in os.listdir(".")}
-->>> file_sizes
-{'METS_Archivematica.py': 7777, '327_zmena_pixelu3.py': 920, 'GC5JDGNo.txt': 4072, 'GC5TB1W_imaginarni_sendmail_ssl465_pokus2.py': 2301, 'image_change_format_and_resolution_pokus2_and_make_watermark.py': 1519
-->>> type(file_sizes)
-<class 'dict'>
-
-->>> s = [(k, file_sizes[k]) for k in sorted(file_sizes, key=file_sizes.get, reverse=True)]
-->>> s
-[('Diary0002_watermark.tif', 43779222), ('Dopis Hindenburg.tif', 27879198), ('01-KfN1400010001_watermark.jpg', 6614857), ('Dopis Hindenburg_watermark.jpg', 2346677), ('6.zip', 1544925), ('tibia.jpg', 1245268),
-
-->>> file_sizes = {name: os.path.getsize(name) for name in os.listdir(".")
-if name.endswith(".tif") or name.endswith(".jpg")}
-->>> file_sizes
-{'Dopis Hindenburg_small.jpg': 42387, 'arcsight.jpg': 9294, '01-KfN1400010001_watermark.tif': 528000, '3.jpg': 4722, 'Dopis Hindenburg.tif': 27879198, '01-KfN1400010001_watermark.jpg': 6614857, 'tibia-watermarked.jpg': 339213, 'kdo2_watermark.jpg': 17844, 'Dopis Hindenburg_watermark.jpg': 2346677, 'baby_labut.jpg': 8678, '01-KfN1400010001-watermarked.tif': 8, 'brvnatka.jpg': 88393, 'Dopis Hindenburg.tif_small.jpg': 107001, 'logo_ju2_small.jpg': 79456, 'accept.jpg': 841, '5125a665-780a-4630-9e1a-0e06985ebb16_l.jpg': 123645, '01-KfN1400010001.tif': 535516, 'Diary0002_watermark.tif': 43779222, 'tibia.jpg': 1245268}
-
-->>> inverted_file_sizes = {v: k for k, v in file_sizes.items()}
-->>> inverted_file_sizes
-{528000: '01-KfN1400010001_watermark.tif', 79456: 'logo_ju2_small.jpg', 8678: 'baby_labut.jpg', 841: 'accept.jpg', 8: '01-KfN1400010001-watermarked.tif', 6614857: '01-KfN1400010001_watermark.jpg', 1245268: 'tibia.jpg', 339213: 'tibia-watermarked.jpg', 9294: 'arcsight.jpg', 4722: '3.jpg', 42387: 'Dopis Hindenburg_small.jpg', 17844: 'kdo2_watermark.jpg', 2346677: 'Dopis Hindenburg_watermark.jpg', 43779222: 'Diary0002_watermark.tif', 88393: 'brvnatka.jpg', 107001: 'Dopis Hindenburg.tif_small.jpg', 535516: '01-KfN1400010001.tif', 123645: '5125a665-780a-4630-9e1a-0e06985ebb16_l.jpg', 27879198: 'Dopis Hindenburg.tif'}
-
-```
-
-**Default Dictionaries**
-Default dictionaries are dictionaries—they have all the operators and methods that dictionaries provide. What makes default dictionaries different from plain dictionaries is the way they handle missing keys; in all other respects they behave identically to dictionaries. (In object-oriented terms, defaultdict is a subclass of dict).
-
-```diff
-->>> import collections
-->>> words = collections.defaultdict(int)
-
-->>> type(words)
-<class 'collections.defaultdict'>
-->>> 
-
-# program uniquewords2.py
-import string
-import sys
-
-words = {}
-strip = string.whitespace + string.punctuation + string.digits + "\"'"
-for filename in sys.argv[1:]:
-    with open(filename) as file:
-        for line in file:
-            for word in line.lower().split():
-                word = word.strip(strip)
-                if len(word) > 2:
-                    words[word] = words.get(word, 0) + 1
-for word in sorted(words):
-    print("'{0}' occurs {1} times".format(word, words[word]))
-
-
-result
--marta@marta-ubuntu:~$ python3 /home/marta/IOS\ 655\ Python\ a\ -Bash/python3_summerfield/home/mark/books/programming-in-python/py30eg/uniquewords1.py -/home/marta/martacsv.csv
-'accounts,(555)791-3471,"not' occurs 1 times
-'again' occurs 1 times
-'call' occurs 1 times
-'director,(555)218-3981,said' occurs 1 times
-'gave' occurs 1 times
-'grayson,senior' occurs 1 times
-'he's' occurs 1 times
-'interested' occurs 2 times
-'jim' occurs 1 times
-'manager,(555)761-2385,"spoke' occurs 1 times
-'melissa' occurs 1 times
-'next' occurs 1 times
-'potter,head' occurs 1 times
-'prescilla' occurs 1 times
-'referral' occurs 1 times
-'tuesday' occurs 1 times
-'week' occurs 1 times
-'winston,development' occurs 1 times
-
-```
-The words default dictionary will never raise a KeyError . If we were to write x = words["xyz"] and there was no item with key "xyz" , when the access is attempted and the key isn’t found, the default dictionary will immediately create a new item with key "xyz" and value 0 (by calling int() ), and this value is what will be assigned to x.
-
-**Ordered Dictionaries**
-
-The ordered dictionaries type— collections.OrderedDict —was introduced with Python 3.1 in fulfillment of PEP 372. Ordered dictionaries can be used as drop-in replacements for unordered dict s because they provide the same API. The difference between the two is that ordered dictionaries store their items in
-the order in which they were inserted—a feature that can be very convenient.
-
-```dict
-->>> import collections
-->>> d = collections.OrderedDict([('z', -4), ('e', 19), ('k', 7)])
-
-->>> d
-OrderedDict([('z', -4), ('e', 19), ('k', 7)])
-->>> type(d)
-<class 'collections.OrderedDict'>
-->>> 
-
-```
-tasks = collections.OrderedDict()
-tasks[8031] = "Backup"
-tasks[4027] = "Scan Email"
-tasks[5733] = "Build System"
-
-It reminds e.g. registries...
-
-Another type is Sorted Ordered Dictionary
-
-Given a dictionary, d , we can convert it into a sorted
-dictionary like this: d = collections.OrderedDict(sorted(d.items())) .
-
-```diff
-->>> d
-OrderedDict([('z', -4), ('e', 19), ('k', 7)])
-
-->>> d = collections.OrderedDict(sorted(d.items()))
-->>> d
-OrderedDict([('e', 19), ('k', 7), ('z', -4)])
-->>> 
-
-```
-
-* Iterators and Iterable Operations and Functions
 An iterable data type is one that can return each of its items one at a time. Any object that has an /__iter__() method/, or any sequence (i.e., an object that has a /__getitem__() method/ taking integer arguments starting from 0) is an iterable and can provide an iterator. An iterator is an object that provides a __next__() method which returns each successive item in turn, and raises a StopIteration
 exception when there are no more items.
 Exception in iteration is /StopIteration exception/.
