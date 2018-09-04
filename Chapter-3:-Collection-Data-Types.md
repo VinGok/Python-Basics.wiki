@@ -412,23 +412,6 @@ TypeError: unhashable type: 'list'
 ->>> dictionary = {1: 3, 3: 1948, 'name': "Washer", 'name' : 'Washing'}
 ->>> print(dictionary)
 {1: 3, 3: 1948, 'name': 'Washing'}
-
-->>> for i in d3.items():
--	print(i[0],i[1])
-
-	
-name Washer
-size 3
-id 1948
-
-->>> d = {'x': 1, 'y': 2, 'z': 3}
-->>> for key in d:
--	print( key, 'corresponds to', d[key])
-
-	
-x corresponds to 1
-z corresponds to 3
-y corresponds to 2
 ```
 **Built-in Dictionary Functions and Methods**
 
@@ -439,24 +422,47 @@ y corresponds to 2
 |d.values() |Returns an iterable of all the values in dict **d** |
 |d.keys() |Returns an iterable of all the keys in dict **d**|
 |d.items() |Returns an iterable all the *(key, value)* pairs in dict **d**|
-|d.get(k) |Returns key **k**'s associated value, or None if **k** isn’t in dict **d**|
-|d.get(k, v) |Returns key **k**'s associated value, or v if **k** isn’t in dict **d** |
+|d.get(k) |Returns key **k**'s associated value, or None if **k** is not in dict **d**|
+|d.get(k, v) |Returns key **k**'s associated value, or v if **k** is not in dict **d** |
 |d.fromkeys(s, v) |Returns a dict whose keys are the items in sequence s and whose values are None or v if v is given|
 |d.pop(k) |Returns key **k**'s associated value and removes the item whose key is **k**, or raises a KeyError exception if **k** isn’t in **d** |
-|d.pop(k, v)| Returns key **k**'s associated value and removes the item whose key is **k**, or returns v if **k** isn’t in dict **d**|
-|d.popitem() |Returns and removes an arbitrary *(key, value)* pair from dict **d**, or raises a KeyError exception if **d** is empty |
-|d.setdefault(k, v) |The same as the /*dict.get()*/ method, except that if the key is not in dict **d**, a new item is inserted with the key **k**, and with a value of None or of **v** if **v** is given 
-|d.update(a) |Adds every (key, value) pair from a that isn’t in dict **d** to , and for every key that is in both **d** and **a**, replaces the corresponding value in **d** with the one in a — a can be a dictionary, an iterable of *(key, value)* pairs, or keyword arguments| 
+|d.setdefault(k, v) |The same as the /*dict.get()*/ method, except that if the key is not in dict **d**, a new item is inserted with the key **k**, and with a value of None or of **v** if **v** is given
+
+```diff
+->>> dictionary = {'id': 1948, 'size': 3, 'name': "Washer"}
+->>> for i in dictionary.items():
+->>>	print(i[0],i[1])
+	
+id 1948
+size 3
+name Washer
+
+->>> dictionary = {'x': 1, 'y': 2, 'z': 3}
+->>> for key in dictionary.keys():
+->>>	print( key, 'corresponds to', dictionary [key])
+	
+x corresponds to 1
+z corresponds to 3
+y corresponds to 2
+
+
+```
+
+**Programming Practice**
+
+**4.** Below are two dictionaries: **name** containing the mapping between registration numbers and names of authors, and **books** containing the mapping between registration numbers and number of published articles. Write a python program to list the registration number, name, and number of published books of all students whose first and/or second names begin with 'S'.
+
+**name = {1140 : "Sally Floyd", 1156 : "Steven Low", 1157: "Hari Balakrishnan", 1136: "Subhasis Chaudhuri", 1142: "Keith Ross", 1190 : "Mark Handley", 1185: "Ben Shneiderman", 1179: "Alex Smola", 1165: "Henning Schulzrinne", 1197: "Jim Kurose"}**
+
+**books = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}**
 
 
 **Dictionary functions**
 
 |S.No.	|Function  |Description|
 |--------|--------------------|-------------------------------------------------------------------------|
-|1	|cmp(dict1, dict2)|No longer available in Python 3.|
-|2	|len(dict)|Gives the total length of the dictionary. This would be equal to the number of items in the dictionary.|
-|3	|str(dict)|Produces a printable string representation of a dictionary|
-|4	|type(variable)|Returns the type of the passed variable. If passed variable is dictionary, then it would return a dictionary type.|
+|1	|len(dict)|Gives the total length of the dictionary. This would be equal to the number of items in the dictionary.|
+|2	|type(variable)|Returns the type of the passed variable. If passed variable is dictionary, then it would return a dictionary type.|
 
 ** Dictionary, lists etc. example
 ```diff
