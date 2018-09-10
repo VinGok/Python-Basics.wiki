@@ -491,15 +491,15 @@ An **iterator** is an object that provides a **next()** method which returns eac
 |max(i, key) |Returns the biggest item in iterable **i** or the item with the biggest **key** value if a key function is given|
 |min(i, key) |Returns the smallest item in iterable **i** or the item with the smallest key(item) value if a **key** function is given|
 |range(start,stop,step)| Returns an integer iterator. With one argument (**stop**), the iterator goes from 0 to **stop**-1; with two arguments (**start**, **stop**) the iterator goes from **start** to **stop**-1; with three arguments it goes from start to **stop**-1 in steps of **step** |
-|reversed(i)|Returns an iterator that returns the items from iterator **i** in reverse order|
+|reversed(i)|Returns an iterator that returns the items from iteratable **i** in reverse order|
 |sorted(i,key,reverse)|Returns a list of the items from iterator **i** in sorted order; **key** is used to provide sorting mechanism.If **reverse** is True the sorting is done in reverse order.|
 |sum(i,start)|Returns the sum of the items in iterable **i** plus **start** (which defaults to 0); i may not contain strings|
 |zip(i1,..., iN)|Returns an iterator of tuples using the iterators **i1** to **iN**|
 
 
 ```diff
-->>> numbers_1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 55, 56, 57, 58, 59, 60]
-->>> numbers_2 = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82]
+->>> numbers_1 = [1, 2, 3, 4, 5, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 46, 47, 48, 49, 55, 56, 57, 58, 59, 60]
+->>> numbers_2 = [2, 4, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 76, 78, 80, 82]
 ->>> print((31 in numbers_1) and (35 in numbers_2))
 False
 
@@ -508,8 +508,44 @@ True
 
 ->>> languages = ['Python', 'C++', 'Java', 'Perl']
 ->>> list1 = list(enumerate(languages))
-->>> print(list1)
-[(0, 'Python'), (1, 'C++'), (2, 'Java'), (3, 'Perl')]
+->>> for num, lang in list1:
+->>>     print ("{0} is at index {1}".format(lang, num))
+Python is at index 0
+C++ is at index 1
+Java is at index 2
+Perl is at index 3
+
+## Find the maximum number
+->>> numbers = [16, 29, 35, 90, 65, 167, 98]
+->>> print(max(numbers))
+167
+
+## Find the number with highest last digit
+->>> numbers = [16, 29, 35, 90, 65, 167, 98]
+->>> def last(num):
+->>>     return num%10
+->>> print (max(numbers, key=last))
+
+## Find the longest item
+->>> languages = ['Python', 'C++', 'Java', 'Perl']
+->>> def length(lang):
+->>>     return len(lang)
+->>> print (max(languages, key=length))
+Python
+
+## Find longest item; in case of conflict find the one with highest first character
+->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
+->>> def largest(lang):
+->>>     return len(lang), lang[0]
+->>> print (max(languages, key=largest))
+Python
+
+## Reversing list
+->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
+->>> print(list(reversed(languages)))
+['George', 'Perl', 'Java', 'C++', 'Python']
+
+
 
 ->>> prices = {
 ->>>    'ACME': 45.23,
