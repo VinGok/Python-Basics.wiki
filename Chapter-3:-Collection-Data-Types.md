@@ -607,6 +607,16 @@ sorted prices:
 {10.75: 'FB', 205.55: 'IBM', 612.78: 'AAPL', 45.23: 'ACME', 37.2: 'HPQ'}
 ```
 
+***
+## Programming Practice:
+
+The below dictionary consists of a list of IP addresses along with their number of access to a particular website.
+**ip_access** = {"48.21.210.112": 9, "110.48.210.54": 5, "180.237.190.30": 5}
+
+Sort the items on the basis of (i) IP addresses, (ii) number of attempts (if there is conflict use IP addresses as the tie breaker)
+
+***
+
 
 
  
