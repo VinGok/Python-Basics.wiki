@@ -493,7 +493,7 @@ An **iterator** is an object that provides a **next()** method which returns eac
 |range(start,stop,step)| Returns an integer iterator. With one argument (**stop**), the iterator goes from 0 to **stop**-1; with two arguments (**start**, **stop**) the iterator goes from **start** to **stop**-1; with three arguments it goes from start to **stop**-1 in steps of **step** |
 |reversed(i)|Returns an iterator that returns the items from iteratable **i** in reverse order|
 |sorted(i,key,reverse)|Returns a list of the items from iterator **i** in sorted order; **key** is used to provide sorting mechanism.If **reverse** is True the sorting is done in reverse order.|
-|sum(i,start)|Returns the sum of the items in iterable **i** plus **start** (which defaults to 0); i may not contain strings|
+|sum(i,start)|Returns the sum of the items in iterable **i** plus **start** (which defaults to 0); **i** may not contain strings|
 |zip(i1,..., iN)|Returns an iterator of tuples using the iterators **i1** to **iN**|
 
 
@@ -540,12 +540,39 @@ Python
 ->>> print (max(languages, key=largest))
 Python
 
-## Reversing list
+## Reversing a list
 ->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
 ->>> print(list(reversed(languages)))
 ['George', 'Perl', 'Java', 'C++', 'Python']
 
+## Sorting a list
+->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
+->>> print(sorted(languages))
+['C++', 'George', 'Java', 'Perl', 'Python']
 
+## Reverse sorting a list
+->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
+->>> print(sorted(languages, reverse = True))
+['Python', 'Perl', 'Java', 'George', 'C++']
+
+## Sort a list based on the length of each item
+->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
+->>> def length(item):
+->>>     return len(item)
+->>> print(sorted(languages, key = length))
+['C++', 'Java', 'Perl', 'Python', 'George']
+
+->>> print(sorted(languages, key = length, reverse = True))
+['Python', 'George', 'Java', 'Perl', 'C++']
+
+->>> sortedList = sorted(languages, key = length)
+->>> print(list(reversed(sortedList)))
+['George', 'Python', 'Perl', 'Java', 'C++']
+
+->>> names = ['d', 'b', 'a', 'c']
+->>> marks = [10, 30, 20, 19]
+->>> print(list(zip(names, marks)))
+[('d', 10), ('b', 30), ('a', 20), ('c', 19)]
 
 ->>> prices = {
 ->>>    'ACME': 45.23,
@@ -555,23 +582,19 @@ Python
 ->>>    'FB': 10.75
 ->>> }
 
-# Find min and max price
-
-min_price = min(zip(prices.values(), prices.keys()))
-max_price = max(zip(prices.values(), prices.keys()))
-
-print('min price:', min_price)
-print('max price:', max_price)
-
-print('sorted prices:')
-prices_sorted = sorted(zip(prices.values(), prices.keys()))
-for price, name in prices_sorted:
-    print('    ', name, price)
-
-Output is
-
+## Find min and max price
+->>> min_price = min(zip(prices.values(), prices.keys()))
+->>> print('min price:', min_price)
 min price: (10.75, 'FB')
+
+->>> max_price = max(zip(prices.values(), prices.keys()))
+->>> print('max price:', max_price)
 max price: (612.78, 'AAPL')
+
+->>> print('sorted prices:')
+->>> prices_sorted = sorted(zip(prices.values(), prices.keys()))
+->>> for price, name in prices_sorted:
+->>>     print('    ', name, price)
 sorted prices:
      FB 10.75
      HPQ 37.2
@@ -582,28 +605,6 @@ sorted prices:
 ->>> price = dict(zip(prices.values(), prices.keys()))
 ->>> price
 {10.75: 'FB', 205.55: 'IBM', 612.78: 'AAPL', 45.23: 'ACME', 37.2: 'HPQ'}
-->>> prices.values()
-dict_values([612.78, 45.23, 37.2, 10.75, 205.55])
-->>> prices.items()
-dict_items([('AAPL', 612.78), ('ACME', 45.23), ('HPQ', 37.2), ('FB', 10.75), ('IBM', 205.55)])
-->>> prices.keys()
-dict_keys(['AAPL', 'ACME', 'HPQ', 'FB', 'IBM'])
-
-
-->>> keyword = "Python"
-->>> k = list(enumerate(keyword.upper()))
-->>> k
-[(0, 'P'), (1, 'Y'), (2, 'T'), (3, 'H'), (4, 'O'), (5, 'N')]
-
-->>> x.append("Marta")
-->>> all(x)
-True
-->>> x
-[-2, 9, 7, -4, 3, 'Marta']
-
-->>> x.append(0)
-->>> all(x)
-False
 ```
 
 
