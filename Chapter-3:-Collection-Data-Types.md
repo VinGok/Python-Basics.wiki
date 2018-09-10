@@ -471,20 +471,19 @@ y corresponds to 2
 
 ***
 
-**Iterators and Iterable Operations and Functions**
+**Iterables and Iterators**
 
-An iterable data type is one that can return each of its items one at a time. Any object that has an /__iter__() method/, or any sequence (i.e., an object that has a /__getitem__() method/ taking integer arguments starting from 0) is an iterable and can provide an iterator. An iterator is an object that provides a __next__() method which returns each successive item in turn, and raises a StopIteration
-exception when there are no more items.
-Exception in iteration is /StopIteration exception/.
+An **iterable** data type is one that can return each of its items one at a time. For example, string, list, tuples, dictionary, etc.
+An **iterator** is an object that provides a **next()** method which returns each successive item in turn in an iterable.
 
 
-** Common Iterable Operators and Functions
+**Common Iterable Operators and Functions**
 
 |Syntax |Description|
 |--------------------|---------------------------------------------------------------------------|
 |s + t |Returns a sequence that is the concatenation of sequences **s** and **t**| 
-|s * n| Returns a sequence that is int n concatenations of sequence **s**|
-|x in i|Returns True if item **x** is in iterable **i** ; use not in to reverse the test|
+|s * n| Returns a sequence that is int **n** concatenations of sequence **s**|
+|x in i|Returns True if item **x** is present in iterable **i** ; use **not in** to reverse the test|
 |all(i)| Returns True if every item in iterable **i** evaluates to **True**|
 |any(i) |Returns True if any item in iterable **i** evaluates to **True**|
 |enumerate(i,start)|Normally used in **for** ... **in** loops to provide a sequence of (index, item) tuples with indexes starting at 0 or **start** ; see text|
@@ -498,19 +497,28 @@ Exception in iteration is /StopIteration exception/.
 |zip(i1,..., iN)|Returns an iterator of tuples using the iterators **i1** to **iN**|
 
 
+```diff
+->>> numbers_1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 55, 56, 57, 58, 59, 60]
+->>> numbers_2 = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82]
+->>> print((31 in numbers_1) and (35 in numbers_2))
+False
 
-# prices values
-# example.py
-# Example of calculating with dictionaries
-```diff
-prices = {
-   'ACME': 45.23,
-   'AAPL': 612.78,
-   'IBM': 205.55,
-   'HPQ': 37.20,
-   'FB': 10.75
-}
-```diff
+->>> print(pow(8, 2) not in numbers_2)
+True
+
+->>> languages = ['Python', 'C++', 'Java', 'Perl']
+->>> list1 = list(enumerate(languages))
+->>> print(list1)
+[(0, 'Python'), (1, 'C++'), (2, 'Java'), (3, 'Perl')]
+
+->>> prices = {
+->>>    'ACME': 45.23,
+->>>    'AAPL': 612.78,
+->>>    'IBM': 205.55,
+->>>    'HPQ': 37.20,
+->>>    'FB': 10.75
+->>> }
+
 # Find min and max price
 
 min_price = min(zip(prices.values(), prices.keys()))
