@@ -469,6 +469,10 @@ y corresponds to 2
 
 **books** = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}
 
+
+**6.** Output the dictionary entries whose _values_ are prime numbers.
+
+**items** = {'1': 163, '2': 7, '3': 19, '4': 23, '5': 33, '6': 20, '7': 101, '8': 92} 
 ***
 
 **Iterables and Iterators**
@@ -610,10 +614,15 @@ sorted prices:
 ***
 ## Programming Practice:
 
-**6.** The below dictionary **ip_access** consists of a list of IP addresses along with their number of access to a particular website.
+**7.** The below dictionary **ip_access** consists of a list of IP addresses along with their number of access to a particular website.
 **ip_access** = {"48.21.210.112": 9, "110.48.210.54": 5, "180.237.190.30": 5}
 
 Sort the items on the basis of (i) IP addresses, (ii) number of attempts (if there is conflict use IP addresses as the tie breaker)
+
+**8.** In the below dictionary, sort the _values_ in descending order, and display _keys_ and _values_ in the sorted order.
+**items** = {'a': 34, 'cd': 68, 'gf': 25, 'me': 2.4, 'abc': -2.25, 'fg': -0.23}
+
+Expected output: [('cd', 68), ('a', 34), ('gf', 25), ('me', 2.4), ('fg', -0.23), ('abc', -2.25)]
 ***
 
 
