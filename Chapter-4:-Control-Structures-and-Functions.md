@@ -236,6 +236,33 @@ for i in range(x, y+1):
 ***
 
 
+## Functions
+Function is a block of code that can be reused any number of times in the program. We have already used functions in case of _key_ parameter specification for methods like max(), sorted(), etc.
+
+Functions example:
+
+```diff
+def check_divisibility(dividend, divisor):
+    if (dividend%divisor == 0):
+        print ('Divisible')
+    else:
+        print ('Non-divisible')
+    return None
+
+check_divisibility (100, 34)
+check_divisibility (1296, 54)
+``` 
+
+**General Syntax**
+
+```diff
+## function definition
+def function_name(parameters):
+    function_suite 
+    _return_ return_value
+
+function_name (arguments)
+``` 
 
 ** Custom functions
 Four kinds of functions can be created in Python: 
