@@ -198,9 +198,9 @@ for i in range(0,101):
     print(i, end = "  ")
 
 ->>> 1  2  3  4  6  7  8  9  11  12  13  14  16  17  18  19  21  22  23  24  26  27  28  29
-31  32  33  34  36  37  38  39  41  42  43  44  46  47  48  49  51  52  53  54  56  57  58
-59  61  62  63  64  66  67  68  69  71  72  73  74  76  77  78  79  81  82  83  84  86  87
-88  89  91  92  93  94  96  97  98  99
+->>> 31  32  33  34  36  37  38  39  41  42  43  44  46  47  48  49  51  52  53  54  56  57  58
+->>> 59  61  62  63  64  66  67  68  69  71  72  73  74  76  77  78  79  81  82  83  84  86  87
+->>> 88  89  91  92  93  94  96  97  98  99
 ```
 ***
 
@@ -286,9 +286,9 @@ Non-divisible
 
 ``` 
 
-## Scope of variables
+**Scope of variables** 
 
-**Local** variables are those variables whose validity is only inside a function. On the other hand, **global** variables have life outside a function too.
+**Local** variables are those variables whose validity is only inside a function. On the other hand, **global** variables have life both inside and outside a function.
 
 ```diff
 ## demonstrating localness of variables
@@ -323,18 +323,32 @@ Non-divisible
 200
 ```
 
+**Default parameters**
+In many scenarios, it is convenient to provide default values to parameters in a function. If no arguments are passed for default parameters, then the default value is taken. Otherwise, the passed argument overwrites the default value. 
+
+_key_ and _reverse_ arguments in _sorted( )_ have default values _None_.
 
 ```diff
-->>> def check_divisibility(dividend, divisor):
+->>> def odd_even(dividend, divisor=2):
 ->>>     if (dividend%divisor == 0):
-->>>         print ('Divisible')
+->>>         print ('Even')
 ->>>     else:
-->>>         print ('Non-divisible')
-->>>     return None
+->>>         print ('Odd')
 
-->>> check_divisibility (100, 34)
-->>> check_divisibility (1296, 54)
+->>> odd_even (100)
+Even
+
+->>> def func(item1, item2 = 10):
+->>>     return item1 - item2
+
+->>> print(func(20))
+10
+
+->>> print(func(20, 20))
+0
 ```
+
+**Default parameters**
 
 ** Custom functions
 Four kinds of functions can be created in Python: 
