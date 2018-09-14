@@ -469,10 +469,19 @@ y corresponds to 2
 
 **books** = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}
 
-
 **6.** Output the dictionary entries whose _values_ are prime numbers.
 
 **items** = {'1': 163, '2': 7, '3': 19, '4': 23, '5': 33, '6': 20, '7': 101, '8': 92} 
+
+**7.** The below lists contain items located in various storehouses of a retail company and their corresponding price. Write a Python code to display all available items along with their total prices across storehouses.
+
+**store_1** = [{'Apple': 3900, 'Orange': 1875, 'Mango': 2500}, {'Carrot': 1100, 'Cucumber': 900}]
+
+**store_2** = [{'Grape': 1350, 'Orange': 3619, 'Pear': 1250, 'Watermelon': 1659}, {'Cucumber': 1100, 'Peas': 1200, 'Potato': 1678}]
+
+**store_3** = [{'Apple': 1200, 'Pear': 1187, 'Peach': 600}, {'Potato': 1100, 'Tomato': 4200}]
+
+
 ***
 
 **Iterables and Iterators**
