@@ -242,28 +242,99 @@ Function is a block of code that can be reused any number of times in the progra
 Functions example:
 
 ```diff
-def check_divisibility(dividend, divisor):
-    if (dividend%divisor == 0):
-        print ('Divisible')
-    else:
-        print ('Non-divisible')
-    return None
+->>> def check_divisibility(dividend, divisor):
+->>>     if (dividend%divisor == 0):
+->>>         print ('Divisible')
+->>>     else:
+->>>         print ('Non-divisible')
+->>>     return None
 
-check_divisibility (100, 34)
-check_divisibility (1296, 54)
+->>> check_divisibility (100, 34)
+Non-divisible
+
+->>> check_divisibility (1296, 54)
+Divisible
+
+->>> x = 100
+->>> y = 34
+->>> check_divisibility (x, y)
+Non-divisible
 ``` 
-
-**General Syntax**
 
 ```diff
+## General syntax
+
 ## function definition
-def function_name(parameters):
-    function_suite 
-    _return_ return_value
+->>> def function_name(parameters):
+->>>     function_suite 
+->>>     _return_ return_value
 
 ## function calling
-function_name (arguments)
+->>> function_name (arguments)
+
+## determine the entry with highest total of constituent digits
+->>> def maximum (num):
+->>>     total = 0
+->>>     num_str = str(num)
+->>>     for i in num_str:
+->>>         total += int(i)
+->>>     return total
+
+## the iterable before key is taken as the default argument
+->>> print(max([19, 29, 87, 39, 51], key = maximum))
+
+
 ``` 
+
+## Scope of variables
+
+**Local** variables are those variables whose validity is only inside a function. On the other hand, **global** variables have life outside a function too.
+
+```diff
+## demonstrating localness of variables
+->>> total = 100
+->>> print('Value before function {0}'.format(total))
+
+->>> def func():
+->>>     total = 200
+->>>     return total
+
+->>> print ('Value inside function is {0}'.format(func()))
+->>> print ('Value outside function is {0}'.format(total))
+
+100
+200
+100
+
+## demonstrating globalness of variables
+->>> total = 100
+->>> print('Value before function {0}'.format(total))
+
+->>> def func():
+->>>     global total
+->>>     total = 200
+->>>     return total
+
+->>> print('Value inside function {0}'.format(func()))
+->>> print('Value outside function {0}'.format(total))
+
+100
+200
+200
+```
+
+
+```diff
+->>> def check_divisibility(dividend, divisor):
+->>>     if (dividend%divisor == 0):
+->>>         print ('Divisible')
+->>>     else:
+->>>         print ('Non-divisible')
+->>>     return None
+
+->>> check_divisibility (100, 34)
+->>> check_divisibility (1296, 54)
+```
 
 ** Custom functions
 Four kinds of functions can be created in Python: 
