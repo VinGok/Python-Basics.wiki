@@ -485,12 +485,8 @@ If the inputted value of **m** does not match any of the values in the table, di
 **5.** Write a function to print the Pascal triangle, where the number of rows in inputted from user (from 1 to 5). Below is the Pascal triangle with 5 rows. Please do not mess up with the shape of triangle :-) 
 ```diff
     1
-
    1 1
-
   1 2 1
-
  1 3 3 1
-
 1 4 6 4 1
 ```
