@@ -434,8 +434,38 @@ TypeError: func() missing 1 required keyword-only argument: 'b'
 ->>> var = [1, 2, 3]
 ->>> func (*var)
 6
-    
+```
+**Lambda functions** - Quite often, simple (for example, without loops) operations can be implemented inline without using separate functions using lambda functions.
 
+**General syntax**
+## definition
+func = lambda _parameter_: _operation_
+
+## calling
+func(_argument_)
+
+```diff
+## find square of a number
+## using standard function
+->>> def func (num):
+->>>     return pow(num, 2)
+->>> print(func(3))
+9
+
+## using lambda function
+->>> func = lambda num: pow(num, 2)
+->>> print(func(3))
+9
+
+## sort a list of strings in increasing order based on last character 
+## using standard function
+->>> def func (item):
+->>>     return item[-1]
+->>> print(sorted(['basics', 'of', 'python', 'lecture'], key = func))
+
+## using lambda function
+->>> print(sorted(['basics', 'of', 'python', 'lecture'], key = lambda e: e[-1]))
+['lecture', 'of', 'python', 'basics']
 ```
 
 ## Programming Practice
@@ -453,6 +483,7 @@ If the inputted value of **m** does not match any of the values in the table, di
 **Example function calling**: _function_name_ (n = 15, m = 'P')
 
 **5.** 
+
 
 ** Custom functions
 Four kinds of functions can be created in Python: 
