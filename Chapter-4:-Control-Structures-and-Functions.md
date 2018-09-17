@@ -385,9 +385,48 @@ SyntaxError: positional argument follows keyword argument
 200
 ```
 
+**Variable length arguments/parameters**
+At times, one would need to have a variable length arguments/parameters in which case the asterisk operator * can be utilized. For example, *variable as a parameter refers to all arguments from the start (subjective) to end of arguments list. Similarly, *variable as an argument refers to all parameters from the start (subjective) to end of parameters list.
 
+```diff
+## Using variable length arguments 
+->>> def func (a, *b):
+->>> 	for i in b:
+->>> 		print (i)
 
+->>> func (1, 2, 3, [4, 5, 'a', 'b'])
+2
+3
+[4, 5, 'a', 'b']
 
+->>> def func (*a, *b):
+->>> 	for i in b:
+->>> 		print (i)
+SyntaxError: invalid syntax
+
+def func (*a, b):
+->>> 	for i in b:
+->>> 		print (i)
+
+->>> func (1, 2, 3, [4, 5, 'a', 'b'])
+TypeError: func() missing 1 required keyword-only argument: 'b'
+
+->>> func (1, 2, 3, [4, 5, 'a', 'b'], b=36)
+1
+2
+3
+[4, 5, 'a', 'b']
+
+## Using * operator while calling a function
+->>> def func(arg1, arg2, arg3):
+->>>     return arg1+arg2+arg3
+
+->>> var = [1, 2, 3]
+->>> func (*var)
+6
+    
+
+```
 
 
 ** Custom functions
