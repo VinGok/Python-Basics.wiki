@@ -239,7 +239,7 @@ for i in range(x, y+1):
 ## Functions
 Function is a block of code that can be reused any number of times in the program. We have already used functions in case of _key_ parameter specification for methods like max(), sorted(), etc.
 
-Functions example:
+Functions examples:
 
 ```diff
 ->>> def check_divisibility(dividend, divisor):
@@ -285,6 +285,68 @@ Non-divisible
 
 
 ``` 
+**Positional arguments** are passed based on positions of parameters in function definition.
+```diff
+->>> def func(a, b, c, d):
+->>> 	return a+b+c+d
+
+->>> func (1,2,3,4)
+10
+``` 
+
+**Keyword arguments** In certain scenarios, the arguments can be passed using the _same variable names_ as parameters during function calling. By doing so, one need not bother about the order of arguments. The function can also have default parameters.
+
+```diff
+->>> def func(a, b, c, d):
+->>> 	return a+b+c+d
+
+->>> func (b=1, d=2, a=3, c=4)
+10
+``` 
+
+**Default parameters**
+In many scenarios, it is convenient to provide default values to parameters in a function. If no arguments are passed for default parameters, then the default value is taken. Otherwise, the passed argument overwrites the default value. 
+
+```diff
+->>> def odd_even(dividend, divisor=2):
+->>>     if (dividend%divisor == 0):
+->>>         print ('Even')
+->>>     else:
+->>>         print ('Odd')
+
+->>> odd_even (100)
+Even
+
+->>> def func(item1, item2 = 10):
+->>>     return item1 - item2
+
+->>> print(func(20))
+10
+
+->>> print(func(20, 20))
+0
+```
+_key_ and _reverse_ arguments in _sorted( )_ have default values _None_.
+
+When a mix of default and non-default parameters are used, the non-default parameters should always precede the default ones. As a consequence, the positional arguments should always precede the keyword arguments.
+
+```diff
+->>> def odd_even(divisor=2, dividend):
+->>>     if (dividend%divisor == 0):
+->>>         print ('Even')
+->>>     else:
+->>>         print ('Odd')
+SyntaxError: non-default argument follows default argument
+
+->>> def odd_even(dividend, divisor=2):
+->>>     if (dividend%divisor == 0):
+->>>         print ('Even')
+->>>     else:
+->>>         print ('Odd')
+
+->>> odd_even(divisor=3, 5)
+SyntaxError: positional argument follows keyword argument
+```
 
 **Scope of variables** 
 
@@ -323,32 +385,10 @@ Non-divisible
 200
 ```
 
-**Default parameters**
-In many scenarios, it is convenient to provide default values to parameters in a function. If no arguments are passed for default parameters, then the default value is taken. Otherwise, the passed argument overwrites the default value. 
 
-_key_ and _reverse_ arguments in _sorted( )_ have default values _None_.
 
-```diff
-->>> def odd_even(dividend, divisor=2):
-->>>     if (dividend%divisor == 0):
-->>>         print ('Even')
-->>>     else:
-->>>         print ('Odd')
 
-->>> odd_even (100)
-Even
 
-->>> def func(item1, item2 = 10):
-->>>     return item1 - item2
-
-->>> print(func(20))
-10
-
-->>> print(func(20, 20))
-0
-```
-
-**Default parameters**
 
 ** Custom functions
 Four kinds of functions can be created in Python: 
