@@ -482,4 +482,10 @@ If the inputted value of **m** does not match any of the values in the table, di
 
 **Example function calling**: _function_name_ (n = 15, m = 'P')
 
-**5.** 
+**5.** Write a function to print the row-wise elements of Pascal triangle, where the number of rows in inputted from user. Below is the Pascal triangle with 5 rows.
+
+             1
+           1   1
+         1   2   1
+       1   3   3   1
+     1   4   6   4   1
