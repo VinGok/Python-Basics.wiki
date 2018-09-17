@@ -471,7 +471,7 @@ func(_argument_)
 ## Programming Practice
 **4.** Write a function that generates **n** integers based on the following values of **m**.
 
-|m |Pattern|
+|Code |Pattern|
 |-------|---------------------------------------------------------------------------------------|
 |'P' |first **n** positive prime numbers|
 |'O' |first **n** negative odd numbers|
