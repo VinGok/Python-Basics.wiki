@@ -438,6 +438,21 @@ TypeError: func() missing 1 required keyword-only argument: 'b'
 
 ```
 
+## Programming Practice
+**4.** Write a function that generates **n** integers based on the following values of **m**.
+
+|m |Pattern|
+|-------|---------------------------------------------------------------------------------------|
+|'P' |first **n** positive prime numbers|
+|'O' |first **n** negative odd numbers|
+|'E' |first **n** positive even numbers|
+|'I' |first **n** negative integers|
+
+If the inputted value of **m** does not match any of the values in the table, display appropriate message to the user.
+
+**Example function calling**: _function_name_ (n = 15, m = 'P')
+
+**5.** 
 
 ** Custom functions
 Four kinds of functions can be created in Python: 
