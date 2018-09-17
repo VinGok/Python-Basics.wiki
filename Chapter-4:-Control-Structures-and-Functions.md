@@ -385,11 +385,21 @@ SyntaxError: positional argument follows keyword argument
 200
 ```
 
-**Variable length arguments/parameters**
-At times, one would need to have a variable length arguments/parameters in which case the asterisk operator * can be utilized. For example, *variable as a parameter refers to all arguments from the start (subjective) to end of arguments list. Similarly, *variable as an argument refers to all parameters from the start (subjective) to end of parameters list.
+**Variable length arguments**
+At times, one would need to have a variable length arguments in which case the asterisk operator * can be utilized. For example, *variable as a parameter refers to all arguments from the start (subjective) to end of arguments list.
 
 ```diff
 ## Using variable length arguments 
+->>> def func (*a):
+->>> 	for i in a:
+->>> 		print (i)
+
+->>> func (1, 2, 3, [4, 5, 'a', 'b'])
+1
+2
+3
+[4, 5, 'a', 'b']
+
 ->>> def func (a, *b):
 ->>> 	for i in b:
 ->>> 		print (i)
