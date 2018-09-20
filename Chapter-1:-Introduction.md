@@ -40,17 +40,21 @@
 
 Python is a dominantly used *interpreted language* that has
 - user-friendly, English-like syntax
+> Command to display a **Hello World** in\
+C++: &nbsp; &nbsp; &nbsp; &nbsp;   **std::cout << "Hello World" << endl;**\
+Java:  &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; **System.out.println("Hello World!");**\
+Python: &nbsp; &nbsp; **print("Hello World")**
 - powerful syntax allowing the programmer to focus more on logic and less on optimization
 - object-oriented programming capability
 - rich, extensive set of libraries
 - easy portability across operating systems
 
-Applications using Python - YouTube, Google search engine, Quora, Dropbox, Instagram, among others.
+Modern day applications using Python - YouTube, Google search engine, Quora, Dropbox, Instagram, among others.
 
 
 ***
 
 ### Python installation 
-Installed **Python 3.x**; **PyCharm** editor.
+Installed **Python 3.x**; **IDLE** editor.
 ***
 
