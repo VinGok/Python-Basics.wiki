@@ -26,7 +26,19 @@ Example:
 ->>> from math import *
 ->>> print(factorial(5))
 120
+
+## import multiple modules
+->>> import math, sys
+
+## module aliasing
+->>> import math as m
+->>> m.floor(16.59)
+16
+
+## import multiple modules with aliasing
+->>> import math as m, sys as s
 ```
+
 
 **Important note**: Import the entire module not specific objects to avoid name clashes.
 
