@@ -50,5 +50,8 @@ Example:
 ***
 
 ## Programming Practice
-**1.** Create a custom module named _prime_ that consists of a function to generate **n** prime numbers where n is the function parameter. From another program, generate prime numbers by importing _prime_ module.
-**2.** Create a custom module for matrix multiplication, and display the resultant matrix from the importing program.
+**1.** Create a module named _prime_ that consists of a function to generate **n** prime numbers where n is the function parameter. From another program, generate prime numbers by importing _prime_ module.
+**2.** Create a module for matrix multiplication, and display the resultant matrix from the importing program.
+**3.** Create a module containing functions for
+- finding whether a string is palindrome
+- finding whether two strings are anagrams
