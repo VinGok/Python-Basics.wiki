@@ -1,0 +1,238 @@
+## Control Structures
+
+Control structures are used for any deviation from conventional top-down style of executing commands. Python provides three types of control structures.
+- if-elif-else
+- for
+- while
+
+## if-elif-else statement
+```diff
+if boolean_expression1:
+    block 1
+elif boolean_expression2:
+    block 2
+...
+elif boolean_expressionN:
+    block N
+else:
+    else_suite
+```
+
+*Example*: Score to grade conversion
+
+```diff
+score = int(input("Enter the score: "))
+
+if (score > 90):
+    print ("Grade: A")
+elif (score > 75):
+    print ("Grade: B")
+elif (score > 60):
+    print ("Grade: C")
+elif (score > 45):
+    print ("Grade: D")
+else:
+    print ("Grade: F")
+```
+
+***
+
+## for statement
+Useful when the number of times a certain task is to be executed is predetermined
+```diff
+for variable in iterable:
+    for_suite
+else:
+    else_suite
+```
+
+*Example*: Score to grade conversion for 6 courses
+
+```diff
+for i in range(1,7):
+    score = int(input("Enter the score: "))
+
+    if (score > 90):
+        print ("Grade: A")
+    elif (score > 75):
+        print ("Grade: B")
+    elif (score > 60):
+        print ("Grade: C")
+    elif (score > 45):
+        print ("Grade: D")
+    else:
+        print ("Grade: F")
+
+print("End of the score to grade conversion")
+
+->>> Enter the score: 10
+Grade: F
+Enter the score: 30
+Grade: F
+Enter the score: 40
+Grade: F
+Enter the score: 68
+Grade: C
+Enter the score: 95
+Grade: A
+Enter the score: 34
+Grade: F
+
+```
+
+**Nested for loop**: Print multiplication tables for 1 and 2
+```diff
+for i in range (1, 3):
+    for j in range (1, 11):
+        print ("{0} X {1} = {2}".format( i, j, i*j))
+    print ("\n")
+
+->>> 1 X 1 = 1
+1 X 2 = 2
+1 X 3 = 3
+1 X 4 = 4
+1 X 5 = 5
+1 X 6 = 6
+1 X 7 = 7
+1 X 8 = 8
+1 X 9 = 9
+1 X 10 = 10
+
+
+2 X 1 = 2
+2 X 2 = 4
+2 X 3 = 6
+2 X 4 = 8
+2 X 5 = 10
+2 X 6 = 12
+2 X 7 = 14
+2 X 8 = 16
+2 X 9 = 18
+2 X 10 = 20
+```
+***
+
+
+## while statement
+Useful when the number of times a certain task is to be executed is unknown, but the termination condition is predetermined
+```diff
+while boolean_expression:
+    while_suite
+else:
+    else_suite
+```
+
+
+*Example*: Convert the scores to grades until an invalid score (higher than 100) is entered
+
+```diff
+score = int(input("Enter the score: "))
+while (score <= 100):
+    
+    if (score > 90):
+        print ("Grade: A")
+    elif (score > 75):
+        print ("Grade: B")
+    elif (score > 60):
+        print ("Grade: C")
+    elif (score > 45):
+        print ("Grade: D")
+    else:
+        print ("Grade: F")
+
+    score = int(input("Enter the score: "))
+        
+print("Ending the conversion since an invalid score was entered")
+
+->>> Enter the score: 12
+Grade: F
+Enter the score: 34
+Grade: F
+Enter the score: 90
+Grade: B
+Enter the score: 100
+Grade: A
+Enter the score: 64
+Grade: C
+Enter the score: 122
+Ending the conversion since an invalid score was entered
+```
+
+***
+
+## In-loop control statements
+These statements are used to control execution inside a loop. There are three types:
+- break
+- continue
+- pass
+
+***
+
+## break statement
+It is used to abruptly break out of a loop
+
+Print all integers between two entered numbers until the first number divisible by 10 is encountered
+```diff
+x = int(input("Enter first number "))
+y = int(input("Enter second number "))
+
+for i in range(x, y+1):
+    if (i%10 == 0):
+        break
+    print(i, end = " ")
+
+
+->>> 12 13 14 15 16 17 18 19 
+```
+
+***
+
+## continue statement
+It is used to skip a block of statements
+
+Print all integers from 0 to 100 which are not divisible by 5
+```diff
+for i in range(0,101):
+    if (i%5 == 0):
+        continue
+    print(i, end = "  ")
+
+->>> 1  2  3  4  6  7  8  9  11  12  13  14  16  17  18  19  21  22  23  24  26  27  28  29
+->>> 31  32  33  34  36  37  38  39  41  42  43  44  46  47  48  49  51  52  53  54  56  57  58
+->>> 59  61  62  63  64  66  67  68  69  71  72  73  74  76  77  78  79  81  82  83  84  86  87
+->>> 88  89  91  92  93  94  96  97  98  99
+```
+***
+
+## pass statement
+It is used as a filler to be replaced by a functionality at a later point in time
+
+```diff
+x = int(input("Enter first number "))
+y = int(input("Enter second number "))
+
+for i in range(x, y+1):
+   pass
+```
+***
+
+## Programming Practice
+
+**1.** Print all the prime numbers from 0 to 1000.
+
+**2.** Generate Fibonacci series upto 1000: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987
+
+**3.** Input an integer **m** from the user. Print a matrix consisting of **m** rows as shown below. For example, if m = 5 print the following.
+
+```diff
+1
+12
+123
+1234
+12345
+```
+
+
+***
+
+
