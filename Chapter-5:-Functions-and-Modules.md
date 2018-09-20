@@ -1,4 +1,259 @@
-**Modules**
+## Functions
+Function is a block of code that can be reused any number of times in the program. We have already used functions in case of _key_ parameter specification for methods like max(), sorted(), etc.
+
+Functions examples:
+
+```diff
+->>> def check_divisibility(dividend, divisor):
+->>>     if (dividend%divisor == 0):
+->>>         print ('Divisible')
+->>>     else:
+->>>         print ('Non-divisible')
+->>>     return None
+
+->>> check_divisibility (100, 34)
+Non-divisible
+
+->>> check_divisibility (1296, 54)
+Divisible
+
+->>> x = 100
+->>> y = 34
+->>> check_divisibility (x, y)
+Non-divisible
+``` 
+
+```diff
+## General syntax
+
+## function definition
+->>> def function_name(parameters):
+->>>     function_suite 
+->>>     _return_ return_value
+
+## function calling
+->>> function_name (arguments)
+
+## determine the entry with highest total of constituent digits
+->>> def maximum (num):
+->>>     total = 0
+->>>     num_str = str(num)
+->>>     for i in num_str:
+->>>         total += int(i)
+->>>     return total
+
+## the iterable before key is taken as the default argument
+->>> print(max([19, 29, 87, 39, 51], key = maximum))
+
+
+``` 
+**Positional arguments** are passed based on positions of parameters in function definition.
+```diff
+->>> def func(a, b, c, d):
+->>> 	return a+b+c+d
+
+->>> func (1,2,3,4)
+10
+``` 
+
+**Keyword arguments** In certain scenarios, the arguments can be passed using the _same variable names_ as parameters during function calling. By doing so, one need not bother about the order of arguments. The function can also have default parameters.
+
+```diff
+->>> def func(a, b, c, d):
+->>> 	return a+b+c+d
+
+->>> func (b=1, d=2, a=3, c=4)
+10
+``` 
+
+**Default parameters**
+In many scenarios, it is convenient to provide default values to parameters in a function. If no arguments are passed for default parameters, then the default value is taken. Otherwise, the passed argument overwrites the default value. 
+
+```diff
+->>> def odd_even(dividend, divisor=2):
+->>>     if (dividend%divisor == 0):
+->>>         print ('Even')
+->>>     else:
+->>>         print ('Odd')
+
+->>> odd_even (100)
+Even
+
+->>> def func(item1, item2 = 10):
+->>>     return item1 - item2
+
+->>> print(func(20))
+10
+
+->>> print(func(20, 20))
+0
+```
+_key_ and _reverse_ arguments in _sorted( )_ have default values _None_.
+
+When a mix of default and non-default parameters are used, the non-default parameters should always precede the default ones. As a consequence, the positional arguments should always precede the keyword arguments.
+
+```diff
+->>> def odd_even(divisor=2, dividend):
+->>>     if (dividend%divisor == 0):
+->>>         print ('Even')
+->>>     else:
+->>>         print ('Odd')
+SyntaxError: non-default argument follows default argument
+
+->>> def odd_even(dividend, divisor=2):
+->>>     if (dividend%divisor == 0):
+->>>         print ('Even')
+->>>     else:
+->>>         print ('Odd')
+
+->>> odd_even(divisor=3, 5)
+SyntaxError: positional argument follows keyword argument
+```
+
+**Scope of variables** 
+
+**Local** variables are those variables whose validity is only inside a function. On the other hand, **global** variables have life both inside and outside a function.
+
+```diff
+## demonstrating localness of variables
+->>> total = 100
+->>> print('Value before function {0}'.format(total))
+
+->>> def func():
+->>>     total = 200
+->>>     return total
+
+->>> print ('Value inside function is {0}'.format(func()))
+->>> print ('Value outside function is {0}'.format(total))
+
+100
+200
+100
+
+## demonstrating globalness of variables
+->>> total = 100
+->>> print('Value before function {0}'.format(total))
+
+->>> def func():
+->>>     global total
+->>>     total = 200
+->>>     return total
+
+->>> print('Value inside function {0}'.format(func()))
+->>> print('Value outside function {0}'.format(total))
+
+100
+200
+200
+```
+
+**Variable length arguments**
+At times, one would need to have a variable length arguments in which case the asterisk operator * can be utilized. For example, *variable as a parameter refers to all arguments from the start (subjective) to end of arguments list.
+
+```diff
+## Using variable length arguments 
+->>> def func (*a):
+->>> 	for i in a:
+->>> 		print (i)
+
+->>> func (1, 2, 3, [4, 5, 'a', 'b'])
+1
+2
+3
+[4, 5, 'a', 'b']
+
+->>> def func (a, *b):
+->>> 	for i in b:
+->>> 		print (i)
+
+->>> func (1, 2, 3, [4, 5, 'a', 'b'])
+2
+3
+[4, 5, 'a', 'b']
+
+->>> def func (*a, *b):
+->>> 	for i in b:
+->>> 		print (i)
+SyntaxError: invalid syntax
+
+def func (*a, b):
+->>> 	for i in b:
+->>> 		print (i)
+
+->>> func (1, 2, 3, [4, 5, 'a', 'b'])
+TypeError: func() missing 1 required keyword-only argument: 'b'
+
+->>> func (1, 2, 3, [4, 5, 'a', 'b'], b=36)
+1
+2
+3
+[4, 5, 'a', 'b']
+
+## Using * operator while calling a function
+->>> def func(arg1, arg2, arg3):
+->>>     return arg1+arg2+arg3
+
+->>> var = [1, 2, 3]
+->>> func (*var)
+6
+```
+**Lambda functions** - Quite often, simple (for example, without loops) operations can be implemented inline without using separate functions using lambda functions.
+
+**General syntax**
+## definition
+func = lambda _parameter_: _operation_
+
+## calling
+func(_argument_)
+
+```diff
+## find square of a number
+## using standard function
+->>> def func (num):
+->>>     return pow(num, 2)
+->>> print(func(3))
+9
+
+## using lambda function
+->>> func = lambda num: pow(num, 2)
+->>> print(func(3))
+9
+
+## sort a list of strings in increasing order based on last character 
+## using standard function
+->>> def func (item):
+->>>     return item[-1]
+->>> print(sorted(['basics', 'of', 'python', 'lecture'], key = func))
+
+## using lambda function
+->>> print(sorted(['basics', 'of', 'python', 'lecture'], key = lambda e: e[-1]))
+['lecture', 'of', 'python', 'basics']
+```
+
+## Programming Practice
+**4.** Write a function that generates **n** integers based on the following values of **m**.
+
+|Code |Pattern|
+|-------|---------------------------------------------------------------------------------------|
+|'P' |first **n** positive prime numbers|
+|'O' |first **n** negative odd numbers|
+|'E' |first **n** positive even numbers|
+|'I' |first **n** negative integers|
+
+If the inputted value of **m** does not match any of the values in the table, display appropriate message to the user.
+
+**Example function calling**: _function_name_ (n = 15, m = 'P')
+
+**5.** Write a function to print the Pascal triangle, where the number of rows in inputted from user (from 1 to 5). Below is the Pascal triangle with 5 rows. Please do not mess up with the shape of triangle :-) 
+```diff
+    1
+   1 1
+  1 2 1
+ 1 3 3 1
+1 4 6 4 1
+```
+
+## Modules
 - Chunks of code that can be used by any Python program
 - They can be thought of as being similar to functions except for their scope. While functions can be used anywhere in the program it is defined in, modules can be used by any program.
 - Already used built-in modules like _math_ and _decimal_ for mathematical operations with _float_ and _decimal_ data types, respectively.
