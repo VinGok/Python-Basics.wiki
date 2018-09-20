@@ -35,28 +35,20 @@ Example:
 - Module name = file name (without the extension)
 
  ```diff
-## file name sum_digits.py
-->>> def sum_of_dig (num):
-->>>     
-->>> print(sys.path)
+## file name sum_digits.py saved in system path
+->>> def sum_of_digits(num):
+->>>     total = 0
+->>>     for i in str(num):
+->>>         total += int(i)
+->>>     return total
 
-
-->>> import math
-->>> print(math.floor(3.45))
-3
-
-## importing a specific function
-->>> from math import floor
-->>> print(floor(3.45))
-3
-
-## importing all objects 
-->>> from math import *
-->>> print(factorial(5))
-120
+## another file
+->>> import sum_digits
+->>> print(sum_digits.sum_of_digits(1345))
+13
 ```
 ***
 
 ## Programming Practice
 **1.** Create a custom module named _prime_ that consists of a function to generate **n** prime numbers where n is the function parameter. From another program, generate prime numbers by importing _prime_ module.
-**2.** Create a custom module for matrix multiplication, and display the resultant matrix from an importing program.
+**2.** Create a custom module for matrix multiplication, and display the resultant matrix from the importing program.
