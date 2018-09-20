@@ -231,7 +231,7 @@ func(_argument_)
 ```
 
 ## Programming Practice
-**4.** Write a function that generates **n** integers based on the following values of **m**.
+**1.** Write a function that generates **n** integers based on the following values of **m**.
 
 |Code |Pattern|
 |-------|---------------------------------------------------------------------------------------|
@@ -244,7 +244,7 @@ If the inputted value of **m** does not match any of the values in the table, di
 
 **Example function calling**: _function_name_ (n = 15, m = 'P')
 
-**5.** Write a function to print the Pascal triangle, where the number of rows in inputted from user (from 1 to 5). Below is the Pascal triangle with 5 rows. Please do not mess up with the shape of triangle :-) 
+**2.** Write a function to print the Pascal triangle, where the number of rows in inputted from user (from 1 to 5). Below is the Pascal triangle with 5 rows. Please do not mess up with the shape of triangle :-) 
 ```diff
     1
    1 1
@@ -252,6 +252,8 @@ If the inputted value of **m** does not match any of the values in the table, di
  1 3 3 1
 1 4 6 4 1
 ```
+
+***
 
 ## Modules
 - Chunks of code that can be used by any Python program
@@ -318,11 +320,11 @@ Example:
 
 ## Programming Practice
 
-**1.** Create a module named _prime_ that consists of a function to generate **n** prime numbers where n is the function parameter. From another program, generate prime numbers by importing _prime_ module.
+**3.** Create a module named _prime_ that consists of a function to generate **n** prime numbers where n is the function parameter. From another program, generate prime numbers by importing _prime_ module.
 
-**2.** Create a module for matrix multiplication, and display the resultant matrix from the importing program.
+**4.** Create a module for matrix multiplication, and display the resultant matrix from the importing program.
 
-**3.** Create a module containing a functions for each of the below operations.
+**5.** Create a module containing a functions for each of the below operations.
 - Finding whether a string is palindrome,
 - Finding whether two strings are anagrams,
 - Finding all non-alphabetic characters in a string.
