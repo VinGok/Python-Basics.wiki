@@ -55,6 +55,7 @@ Example:
 
 **2.** Create a module for matrix multiplication, and display the resultant matrix from the importing program.
 
-**3.** Create a module containing functions for
-- finding whether a string is palindrome
-- finding whether two strings are anagrams
+**3.** Create a module containing a functions for each of the below operations.
+- Finding whether a string is palindrome,
+- Finding whether two strings are anagrams,
+- Finding all non-alphabetic characters in a string.
