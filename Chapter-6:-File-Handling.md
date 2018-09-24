@@ -86,6 +86,11 @@ What if we have to keep alternating between read and write operations? We need t
 ->>> print(file_write.read())
 We are currently studying file handling.
 This is an example to demonstrate file read/write. 
+
+## reading from 60th position
+->>> file_write.seek(60,0)
+->>> print(file_write.read())
+ to demonstrate file read/write. 
 ```
 
 |Mode |Description|
@@ -97,4 +102,14 @@ This is an example to demonstrate file read/write.
 |w+|Read and write mode; pointer at the start|
 |a+|Append and read mode; pointer at the end|
 
+## Programming Practice
+**1.** Write multiplication tables from 1 to 4 into a file such that consecutive tables are placed side-by-side as follows.
+```diff
+1x1=1     2x1=2              5x1=5
+1x2=2     2x2=4              5x2=10
+1x3=3     2x3=6     . . . .  5x3=15
+  .         .                  .
+  .         .                  .
+1x10=10   2x10=20            5x10=50 
+```
 
