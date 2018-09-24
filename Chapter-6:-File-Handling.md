@@ -13,7 +13,7 @@ It is pretty common in any programming to transact with data files. Python provi
 ->>> file_write.write(text_write)
 ->>> file_write.close()
 
-## reading from 'sample.txt' file
+## reading all contents from 'sample.txt' file
 ->>> file_read = open('sample.txt')
 ->>> text_read = file_read.read()
 ->>> print(text_read)
@@ -36,4 +36,19 @@ This is an example to demonstrate file read/write.
 We are currently studying file handling.
 This is an example to demonstrate file read/write.
 Appending a new line to the existing file.
+
+## reading a file line-by-line
+->>> file_read = open('sample.txt')
+->>> while True:
+->>>     text_read = file_read.readline()
+->>>     if (text_read):
+->>>         print("new line: {0}".format(text_read))
+->>>     else:
+->>>         break
+
+new line: We are currently studying file handling.
+
+new line: This is an example to demonstrate file read/write.
+
+new line: Appending a new line to the existing file.
 ```
