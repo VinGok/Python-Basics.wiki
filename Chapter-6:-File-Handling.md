@@ -113,5 +113,5 @@ This is an example to demonstrate file read/write.
 1x10=10   2x10=20            5x10=50 
 ```
 
-Subsequently, read each table into a dictionary as follows, where the keys are integer multipliers separated by comma (,) and the values are the corresponding results. 
+Subsequently, read each table into a dictionary as follows, where the keys are integer multipliers separated by comma (,) and the values are the corresponding results.\
 **dict_table** = {'1,1':1, '1,2':2, '1,3':3, ..., '2,1':2, '2,2':4, ... '5,1':5, '5,2':10, ...., '5,10':50,}
