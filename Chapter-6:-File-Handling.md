@@ -52,3 +52,39 @@ new line: This is an example to demonstrate file read/write.
 
 new line: Appending a new line to the existing file.
 ```
+**Note**: _read ()_ points to the start of the file, whereas _write ()_ points to end of the file.
+
+How to write and read a file?
+```diff
+->>> file_write = open('sample.txt','w')
+->>> text_write = "We are currently studying file handling.\nThis is an example to demonstrate file read/write."
+->>> file_write.close()
+->>> file_read = open('sample.txt')
+->>> text_read = file_read.read()
+->>> print(text_read)
+->>> file_read.close()
+We are currently studying file handling.
+This is an example to demonstrate file read/write.
+```
+
+What if we have to keep alternating between read and write operations? We need to repeatedly change pointer locations.
+- file_name._tell_() - gives the current position of the pointer
+- file_name._seek_(_offset_, _reference_) - move the pointer by _offset_ positions based on optional _reference_. If reference = 0, pointer set to start of file; if reference = 1, pointer set to current position; if reference = 2, pointer set to end of file.  
+
+```diff
+## open a file in read-write mode
+->>> file_write = open('sample.txt','r+')
+->>> text_write = "We are currently studying file handling.\nThis is an example to demonstrate file read/write."
+->>> file_write.write(text_write)
+
+## where exactly is the pointer?
+->>> print (file_write.tell())
+92
+
+## reading from the start
+->>> file_write.seek(0,0)
+->>> print(file_write.read())
+We are currently studying file handling.
+This is an example to demonstrate file read/write. 
+```
+
