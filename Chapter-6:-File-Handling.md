@@ -88,3 +88,13 @@ We are currently studying file handling.
 This is an example to demonstrate file read/write. 
 ```
 
+|Mode |Description|
+|------------------------|----------------------------------------------------------------------------------|
+|r |Read mode; pointer at the start|
+|w |Write mode; pointer at the start|
+|a |Append mode; pointer at the end|
+|r+|Read and write mode; pointer at the start|
+|w+|Read and write mode; pointer at the start|
+|a+|Append and read mode; pointer at the end|
+
+
