@@ -36,6 +36,22 @@
 - Password:
 
 ***
+
+**Programming language**: A tool developed for ordering/guiding a computer (desktop, laptop, or smartphone) to perform a specific task.\
+**Program**: Set of instructions used to express the task.\
+
+Programming languages can be either **compilation-based** or **interpretation-based**.
+- Compilation-based programs: Program --> Assembly language --> Binary code --> Execution.\
+Entire program is compiled at once before execution.\
+Specific to operating system, architecture, etc.\
+Overall program execution is fast.\
+C based languages, Java, etc. 
+- Interpretation-based programs: Program --> Execution\
+Carried out command-by-command.\
+Independent of operating system, architecture, etc.\
+Overall program execution is slow.\
+Python, Javascript, etc.
+
 ### What is Python and why learn it?
 
 Python is a dominantly used programming language that has
