@@ -6,7 +6,7 @@ Variable names given for data type values. Identifiers point to the memory locat
 - Avoid using Python’s keywords, function names, data types (int, float, string, etc).
 - Identifiers are *case-sensitive*.
 
-|Python’s |keywords ||||||
+|Python’s keywords ||||||
 | -----|------|------|-----|---- |------|------|
 | and |continue| except |global |lambda |pass |while|
 |as |def |False| if |None |raise| with|
