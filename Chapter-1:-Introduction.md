@@ -39,8 +39,8 @@
 ### What is Python and why learn it?
 
 Python is a dominantly used *interpreted language* that has
-- user-friendly, English-like syntax
-> Command to display a **Hello World** in\
+- user-friendly syntax, English-like commands
+> Command to display the text **Hello World** in\
 C++: &nbsp; &nbsp; &nbsp; &nbsp;   **std::cout << "Hello World" << endl;**\
 Java:  &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; **System.out.println("Hello World!");**\
 Python: &nbsp; &nbsp; **print("Hello World")**
