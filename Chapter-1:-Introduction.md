@@ -38,7 +38,7 @@
 ***
 ### What is Python and why learn it?
 
-Python is a dominantly used *interpreted language* that has
+Python is a dominantly used programming language that has
 - user-friendly syntax, English-like commands
 > Command to display the text **Hello World** in\
 C++: &nbsp; &nbsp; &nbsp; &nbsp;   **std::cout << "Hello World" << endl;**\
@@ -46,10 +46,12 @@ Java:  &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; **System.out.println("Hello World!");**
 Python: &nbsp; &nbsp; **print("Hello World")**
 - powerful syntax allowing the programmer to focus more on logic and less on optimization
 - object-oriented programming capability
-- rich, extensive set of libraries
-- easy portability across operating systems
+- rich, extensive set of libraries for networking, multimedia, scientific visualizations
+- robust to operating systems
+- free and open source
 
-Modern day applications using Python - YouTube, Google search engine, Quora, Dropbox, Instagram, among others.
+One of the most widely used tool in modern day technology. 
+Applications using Python include YouTube, Google search engine, Quora, Dropbox, Instagram, among others.
 
 
 ***
