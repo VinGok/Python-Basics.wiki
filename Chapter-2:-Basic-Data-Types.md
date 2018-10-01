@@ -76,11 +76,18 @@ Enter a number 12
 ->>> print(a)
 12
 ```
+
 **Indentations have strict meaning. Do not use them unnecessarily!**
 
+***
 **Programming Practice**
+
 **1.** Find out the sum of individual digits in a 6-digit integer.
+
 **2.** Take four integers as inputs from keyboard: **integer1**, **integer2**, **integer3**, and **integer4**. Print the quotient and remainder when **integer1** raised to **integer2** is the dividend, and **integer4** raised to **integer3** is the divisor.
+
+***
+
 
 ##
 **Integer Conversion Functions**
