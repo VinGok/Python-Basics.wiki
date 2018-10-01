@@ -56,7 +56,8 @@ Applications using Python include YouTube, Google search engine, Quora, Dropbox,
 
 ***
 
-### Python installation 
-Installed **Python 3.x**; **IDLE** editor.
+### Requirements for Python programming  
+- Interpreter - **Python 3.x**
+- Editor = **IDLE**
 ***
 
