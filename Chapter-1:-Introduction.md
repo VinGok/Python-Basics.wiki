@@ -58,10 +58,10 @@ Python, Javascript, etc.
 
 Python is a dominantly used programming language that has
 - user-friendly syntax, English-like commands
-> Command to display the text **Hello World** in\
-C++: &nbsp; &nbsp; &nbsp; &nbsp;   **std::cout << "Hello World" << endl;**\
-Java:  &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; **System.out.println("Hello World!");**\
-Python: &nbsp; &nbsp; **print("Hello World")**
+> Command to display the text **Hello World** in different programming languages:\
+**C++**: &nbsp; &nbsp; &nbsp; &nbsp;   **std::cout << "Hello World" << endl;**\
+**Java**:  &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; **System.out.println("Hello World!");**\
+**Python**: &nbsp; &nbsp; **print("Hello World")**
 - powerful syntax allowing the programmer to focus more on logic and less on optimization
 - object-oriented programming capability
 - rich, extensive set of libraries for networking, multimedia, scientific visualizations
