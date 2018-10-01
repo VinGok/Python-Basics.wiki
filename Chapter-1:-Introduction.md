@@ -48,7 +48,7 @@ Entire program is compiled at once before execution.\
 Specific to operating system, architecture, etc.\
 Overall program execution is fast.\
 C based languages, Java, etc. 
-- Interpretation-based programs: Program --> Execution\
+- Interpretation-based programs: Program --> Binary code --> Execution\
 Carried out command-by-command.\
 Independent of operating system, architecture, etc.\
 Overall program execution is slow.\
