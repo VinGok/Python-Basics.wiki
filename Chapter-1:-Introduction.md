@@ -76,7 +76,7 @@ Applications using Python include YouTube, Google search engine, Quora, Dropbox,
 
 ### Requirements for Python programming  
 - Interpreter - **Python 3.5**
-- Editor = **IDLE**
+- Editor - **IDLE**
 
 Interactive mode: **Application**--> **Programming** --> **IDLE**. To execute a command, type it and press **enter**.
 Script mode: **File**--> **New File** --> Save it with **.py** extension. To execute a command, type it and press **F5**.
