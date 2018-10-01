@@ -31,9 +31,9 @@
 - Password: _your_password_
 
 **Virtual Machine**:
-- IP address: 160.217.213.147
+- IP address: **160.217.213.147**
 - Username: _your_email_id_pre@_
-- Password: 123456
+- Password: **123456**
 
 Changing password - After first login, open **Application **--> **System Tools** --> **MATE Terminal**; type **passwd** then feed current and new passwords.
 
@@ -75,7 +75,10 @@ Applications using Python include YouTube, Google search engine, Quora, Dropbox,
 ***
 
 ### Requirements for Python programming  
-- Interpreter - **Python 3.x**
+- Interpreter - **Python 3.5**
 - Editor = **IDLE**
+
+Interactive mode: **Application**--> **Programming** --> **IDLE**. To execute a command, type it and press **enter**.
+Script mode: **File**--> **New File** --> Save it with **.py** extension. To execute a command, type it and press **F5**.
 ***
 
