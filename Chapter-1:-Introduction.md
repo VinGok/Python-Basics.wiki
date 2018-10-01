@@ -27,13 +27,15 @@
 ### Login Credentials
 
 **Desktop Machine**:
-- Username:
-- Password:
+- Username: _your_email_id_pre@_
+- Password: _your_password_
 
 **Virtual Machine**:
-- IP address: 160.217.213.xxx
-- Username: 
-- Password:
+- IP address: 160.217.213.147
+- Username: _your_email_id_pre@_
+- Password: 123456
+
+Changing password - After first login, open **Application **--> **System Tools** --> **MATE Terminal**; type **passwd** then feed current and new passwords.
 
 ***
 
