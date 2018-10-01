@@ -9,12 +9,12 @@
 - 80% attendance for gaining eligibility to take up examination (with an exception though)
 
 **2.** **Homework**: 
-- 2-3 programming tasks per week; 3 weeks of deadline for each week's tasks
-- All tasks are mandatory, and will be graded on a scale of 10; a minimum of 5 is necessary for acceptance
-- Homework submissions carry credits, and count significantly towards final grade (at least 25%)
-- Discussions allowed, but we are intolerant towards malpractice
-- Submissions through [elearning.jcu.cz](https://elearning.jcu.cz)
-- **Challenge Assignment** - To be attempted individually; successful candidates will get exemption from attending classes and other homework; and can appear directly for the examination!
+- 2-3 programming homeworks per week; 3 weeks of deadline for each week's tasks
+- All homeworks (except challenge) should be mandatorily submitted. 
+- Homework submissions carry credits, and count significantly towards final grade (at least 25%). Each will be graded on a scale of 10; a minimum of 5 on 10 is necessary for acceptance.
+- Discussions allowed, but we are intolerant towards malpractice.
+- Submissions through [elearning.jcu.cz](https://elearning.jcu.cz).
+- **Challenge Assignment** - To be attempted individually; successful candidates will get an exemption from attending classes and submitting other homeworks; can appear directly for the examination!
 
 **3.** **Examination**: 
 - Spread over 2 parts - *objective* and *programming*
