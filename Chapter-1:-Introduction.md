@@ -37,8 +37,8 @@
 
 ***
 
-**Programming language**: A tool developed for ordering/guiding a computer (desktop, laptop, or smartphone) to perform a specific task.\
-**Program**: Set of instructions used to express the task.\
+**Programming language**: A tool developed for interacting with a computer (desktop, laptop, or smartphone) for performing specific tasks.\
+**Program**: Set of commands used to perform the task. It is made up of configuration (setup) and logic (action).\
 
 Programming languages can be either **compilation-based** or **interpretation-based**.
 - Compilation-based programs: Program --> Assembly language --> Binary code --> Execution.\
