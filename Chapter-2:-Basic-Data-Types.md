@@ -69,11 +69,18 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 ->>> b = 50
 ->>> print("{0} plus {1} equals {2}".format(a, b, a+b))
 30 plus 50 equals 80
+
+## Accept integer input from keyboard 
+->>> a = int(input("Enter a number "))
+Enter a number 12
+->>> print(a)
+12
 ```
 **Indentations have strict meaning. Do not use them unnecessarily!**
 
 **Programming Practice**
-1. Find out if a number is even or odd.
+**1.** Find out the sum of individual digits in a 6-digit integer.
+**2.** Take four integers as inputs from keyboard: **integer1**, **integer2**, **integer3**, and **integer4**. Print the quotient and remainder when **integer1** raised to **integer2** is the dividend, and **integer4** raised to **integer3** is the divisor.
 
 ##
 **Integer Conversion Functions**
@@ -83,7 +90,7 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 |bin(i)| Returns the binary representation of int i as a string|
 |hex(i)|Returns the hexadecimal representation of i as a string |
 |int(x)| Converts object x to an integer; raises ValueError on failure—or TypeError if x ’s data type does not support integer conversion. If x is a floating-point number it is truncated.|
-|int(s, base)      | Converts str s to an integer; raises ValueError on failure. If the optional base argument is given it should be an integer between 2 and 36 inclusive. Returns the octal representation of i as a string|
+|int(s, base)| Converts str s to an integer; raises ValueError on failure. If the optional base argument is given it should be an integer between 2 and 36 inclusive. Returns the octal representation of i as a string|
 
 **Base conversion**
 
