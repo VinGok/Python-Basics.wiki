@@ -5,7 +5,6 @@
 ### Course Structure
 
 **1.** **Class**:
-- Prescribed textbook - **Programming in Python 3** by Mark Summerfield
 - 1.5 hours of teaching + 0.5 hours of practice + 10 minutes' break
 - 80% attendance for gaining eligibility to take up examination (with an exception though)
 
@@ -18,7 +17,9 @@
 - **Challenge Assignment** - To be attempted individually; successful candidates will get an exemption from attending classes and submitting other homeworks; can appear directly for the examination!
 - No exceptions concerning extensions of deadlines shall be entertained.
 
-**3.** **Examination**: 
+**3.** - Reference material - **Programming in Python 3** by Mark Summerfield
+
+**4.** **Examination**: 
 - Spread over 2 parts - *objective* and *programming*
 - Objective - no access to books and internet; Programming - access to notes, textbooks, but not internet
 - More details as we approach the exam dates
