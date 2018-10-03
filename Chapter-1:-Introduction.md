@@ -38,7 +38,7 @@
 - Username: _your_email_id_pre@_
 - Password: **123456**
 
-Changing password - After first login, open **Application **--> **System Tools** --> **MATE Terminal**; type **passwd** then feed current and new passwords.
+Changing password - After first login, open **Application**--> **System Tools** --> **MATE Terminal**; type **passwd** then feed current and new passwords.
 
 ***
 
