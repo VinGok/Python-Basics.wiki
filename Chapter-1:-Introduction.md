@@ -16,7 +16,7 @@
 - Discussions allowed, but we are intolerant towards malpractice.
 - Submissions through [elearning.jcu.cz](https://elearning.jcu.cz).
 - **Challenge Assignment** - To be attempted individually; successful candidates will get an exemption from attending classes and submitting other homeworks; can appear directly for the examination!
-
+- No exceptions concerning extensions of deadlines shall be entertained.
 **3.** **Examination**: 
 - Spread over 2 parts - *objective* and *programming*
 - Objective - no access to books and internet; Programming - access to notes, textbooks, but not internet
