@@ -57,21 +57,21 @@ No need to declare the data type of a identifier.
 - int: 10, 35, -499
 - boolean: True, False
 
-**Numeric Operators and Functions**
+**Integer Operators and Functions**
 
 |Syntax |Description|
 |------------------------|----------------------------------------------------------------------------------|
-|x + y |Adds number x and number y|
-|x - y |Subtracts y from x|
-|x * y |Multiplies x by y|
-|x / y |Divides x by y ; always produces a float (or a complex if x or y is complex )|
-|x // y| Divides x by y ; truncates any fractional part so always produces an int result; see also the round() function|
-|x % y| Produces the modulus (remainder) of dividing x by y|
-|x ** y| Raises x to the power of y ; see also the pow() functions|
-|-x| Negates x ; changes x ’s sign if nonzero, does nothing if zero|
-|abs(x)| Returns the absolute value of x|
-|divmod(x, y)     |Returns the quotient and remainder of dividing x by y as a tuple of two integers|
-|pow(x, y)  | Raises x to the power of y ; the same as the ** operator|
+|**x** + **y** |Adds number **x** and number **y**|
+|**x** - **y** |Subtracts **y** from **x**|
+|**x** * **y**|Multiplies **x** by **y**|
+|**x** / **y**|Divides **x** by **y**; always produces a fractional quotient|
+|**x** // **y**| Divides **x** by **y**; truncates any fractional part so always produces an integer result; see also the **round()** function|
+|**x** % **y**| Produces the modulus (remainder) of dividing **x** by **y**|
+|**x** ** **y**| Raises **x** to the power of **y**; see also the **pow()** functions|
+|-**x**| Negates **x**; changes **x**'s sign if nonzero, does nothing if zero|
+|abs(**x**)| Returns the absolute value of **x**|
+|divmod(**x**, **y**)|Returns the quotient and remainder of dividing **x** by **y** as a tuple of two integers|
+|pow(**x**, **y**)  | Raises **x** to the power of **y** ; the same as the ** operator|
 
 
 ```diff
