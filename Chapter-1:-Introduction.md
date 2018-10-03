@@ -9,7 +9,7 @@
 - 80% attendance for gaining eligibility to take up examination (with an exception though)
 
 **2.** **Homework**: 
-- 2-3 programming homeworks per week; 3 weeks of deadline for each week's tasks
+- 2-3 programming homeworks per week; 2 weeks of deadline for each week's tasks
 - All homeworks (except challenge) should be mandatorily submitted. 
 - Homework submissions carry credits, and count significantly towards final grade (at least 25%). Each will be graded on a scale of 10; a minimum of 5 on 10 is necessary for acceptance. Three attempts for submission; subsequent submissions will be graded on a lower scale.
 - Discussions allowed, but we are intolerant towards malpractice.
