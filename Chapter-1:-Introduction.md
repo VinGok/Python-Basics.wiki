@@ -5,7 +5,7 @@
 ### Course Structure
 
 **1.** **Class**:
-- 1.5 hours of teaching + 0.5 hours of practice + 10 minutes' break
+- 1.5 hours of teaching + 0.5 hours of coding + 10 minutes' break
 - 80% attendance for gaining eligibility to take up examination (with an exception though)
 
 **2.** **Homework**: 
