@@ -11,6 +11,29 @@ Variable names given for data type values. Identifiers point to the memory locat
 
 **Important**: Identifiers are *case-sensitive*.
 
+```diff
+## data pointed by the identifier
+->>> a=120
+->>> print(a)
+120
+
+## address of the memory location
+->>> print(id(a))
+1346189584
+
+## input data from keyboard
+->>> x = input ('Enter an integer: ')
+Enter an integer: 135
+
+->>> print(x)
+135
+
+
+## using function name as identifier
+->>> input = 200
+->>> print(input)
+TypeError: 'int' object is not callable
+```
 ***
 ## Data types
 
