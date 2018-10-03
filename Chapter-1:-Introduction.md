@@ -43,7 +43,7 @@ Changing password - After first login, open **Application**--> **System Tools** 
 ***
 
 **Programming language**: A tool developed for interacting with a computer (desktop, laptop, or smartphone) for performing specific tasks.
-**Program**: Set of commands used to perform the task. It is made up of configuration (setup) and logic (action).\
+**Program**: Set of commands used to perform the task. It is made up of configuration (setup) and logic (action).
 
 Programming languages can be either **compilation-based** or **interpretation-based**.
 - Compilation-based programs: Program --> Assembly language --> Binary code --> Execution.\
