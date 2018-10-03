@@ -109,9 +109,6 @@ Enter a number 12
 
 **2.** Take four integers as inputs from keyboard: **integer1**, **integer2**, **integer3**, and **integer4**. Print the quotient and remainder when **integer1** raised to **integer2** is the dividend, and **integer4** raised to **integer3** is the divisor.
 
-**3.** Write a program which will find all such numbers which are **divisible by 7 but are not a multiple of 5,between 2000 and 3200 (both included)**.
-The numbers obtained should be printed in a comma-separated sequence on a single line.
-
 ***
 
 
@@ -286,7 +283,8 @@ Decimal('10.36036036036035944846546472')
 |math.trunc(x) |Returns the whole part of x as an int ; same as int(x)|
 
 **Programming Practice**
-3. Find out which of these has larger area: (i) circle with radius 10 units, (ii) square with side of 18 units.
+3. Find out which of these has larger area: (i) circle with radius 10 units, (ii) square with side of 18 units
+
 
 ## Complex Numbers
 ```diff
