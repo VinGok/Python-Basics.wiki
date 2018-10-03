@@ -17,7 +17,7 @@
 - **Challenge Assignment** - To be attempted individually; successful candidates will get an exemption from attending classes and submitting other homeworks; can appear directly for the examination!
 - No exceptions concerning extensions of deadlines shall be entertained.
 
-**3.** - Reference material - **Programming in Python 3** by Mark Summerfield
+**3.** Reference material - **Programming in Python 3** by Mark Summerfield
 
 **4.** **Examination**: 
 - Spread over 2 parts - *objective* and *programming*
