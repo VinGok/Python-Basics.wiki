@@ -70,7 +70,7 @@ No need to declare the data type of a identifier.
 |**x** ** **y**| Raises **x** to the power of **y**; see also the **pow()** functions|
 |-**x**| Negates **x**; changes **x**'s sign if nonzero, does nothing if zero|
 |abs(**x**)| Returns the absolute value of **x**|
-|divmod(**x**, **y**)     |Returns the quotient and remainder of dividing **x** by **y** as a tuple of two integers|
+|divmod(**x**, **y**)        |Returns the quotient and remainder of dividing **x** by **y** as a tuple of two integers|
 |pow(**x**, **y**)  | Raises **x** to the power of **y** ; the same as the ** operator|
 
 
