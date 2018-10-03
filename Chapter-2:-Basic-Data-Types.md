@@ -9,7 +9,7 @@ Variable names given for data type values. Identifiers point to the memory locat
 **assert, del, finally, import, nonlocal, return, yield,**\
 **break, elif, for, in, not, True, class, else, from, is, or, try**
 
-- Identifiers are *case-sensitive*.
+**Important**: Identifiers are *case-sensitive*.
 
 ***
 ## Data types
