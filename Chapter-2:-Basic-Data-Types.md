@@ -28,7 +28,8 @@ Data type deals with the form of data. Example: integer, floating, boolean, etc.
 
 ***
 
-No need to declare the data type of a identifier/variable.\
+No need to declare the data type of a identifier.\
+
 ## Integer
 - int: 10, 35, -499
 - boolean: True, False
