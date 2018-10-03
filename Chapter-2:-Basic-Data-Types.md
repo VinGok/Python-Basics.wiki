@@ -86,6 +86,9 @@ Enter a number 12
 
 **2.** Take four integers as inputs from keyboard: **integer1**, **integer2**, **integer3**, and **integer4**. Print the quotient and remainder when **integer1** raised to **integer2** is the dividend, and **integer4** raised to **integer3** is the divisor.
 
+**3.** Write a program which will find all such numbers which are **divisible by 7 but are not a multiple of 5,between 2000 and 3200 (both included)**.
+The numbers obtained should be printed in a comma-separated sequence on a single line.
+
 ***
 
 
@@ -180,7 +183,8 @@ False
 ```
 
 **Programming Practice**
-2. Find out if a number is even or odd by extracting the unit digit.
+4. Find out if a number is even or odd by extracting the unit digit.
+5. 
 ***
 
 ## Floating point
@@ -583,3 +587,18 @@ print("The word '{0}' consists of maximum number of {1} characters".format(word,
 (**tan**, **train**)
 
 7. Which of the following words are palindromes: **racecar**, **malayalam**, **study**, **civic**, **garnish**, **paternal**, **noon** 
+
+8. ### two teams
+
+You have to divide all your crew members into 2 teams with the next rules: those who are elder than 40 y.o. or younger than 20, should be on the first ship and all the others - on the second. It will helps the young sailors gain the experience of the elder colleagues. The input data will be the dictionary where keys will be the surnames of the sailors and the values will be their ages. After the crew formatting, you should sort all of the sailors in the alphabetical order in the each list of surnames.
+Input: Dictionary with the sailors and their ages.
+Output: List of the lists with 2 teams.
+
+Example:
+```diff
+two_teams({
+    'Smith': 34,
+    'Wesson': 22,
+    'Coleman': 45,
+    'Abrahams': 19}) 
+```
