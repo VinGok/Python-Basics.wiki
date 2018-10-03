@@ -2,7 +2,7 @@
 Variable names given for data type values. Identifiers point to the memory location that hold the data.
 
 **Rules to follow while naming identifiers**
-- The start character can be any alphabet ("a", "b", ..., "z", "A", "B", ..., "Z"), the underscore ("_"), as well as the letters from most non-English languages. Identifiers are **case-sensitive**.
+- The start character can be any alphabet ("a", "b", ..., "z", "A", "B", ..., "Z"), the underscore ("_"), as well as the alphabets from most non-English languages.
 - Avoid using Python’s keywords, function names, data types (int, float, string, etc).
 >**and, continue, except, global, lambda, pass, while,**\
 **as, def, False, if, None, raise, with,**\
