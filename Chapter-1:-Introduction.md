@@ -72,7 +72,7 @@ Python is a dominantly used programming language that has
 - free and open source
 
 One of the most widely used tool in modern day technology. 
-Applications using Python include YouTube, Google search engine, Quora, Dropbox, Instagram, among others.
+Applications using Python include **YouTube**, **Google**, **Quora**, **Dropbox**, **Instagram**, among others.
 
 
 ***
