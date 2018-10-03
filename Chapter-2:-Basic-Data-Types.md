@@ -65,7 +65,7 @@ No need to declare the data type of a identifier.
 |**x** - **y** |Subtracts **y** from **x**|
 |**x** * **y**|Multiplies **x** by **y**|
 |**x** / **y**|Divides **x** by **y**; always produces a fractional quotient|
-|**x** // **y**| Divides **x** by **y**; truncates any fractional part so always produces an integer result; see also the **round()** function|
+|**x** // **y**| Divides **x** by **y**; truncates any fractional part so always produces an integer result|
 |**x** % **y**| Produces the modulus (remainder) of dividing **x** by **y**|
 |**x** ** **y**| Raises **x** to the power of **y**; see also the **pow()** functions|
 |-**x**| Negates **x**; changes **x**'s sign if nonzero, does nothing if zero|
