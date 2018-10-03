@@ -126,8 +126,8 @@ Enter a number 12
 
 1. Decimal to binary 
 - Go on **dividing** decimal number **d** by 2 until it is no more divisible
-- After each division, note down the reminders (1 or 0)
-- At the end, write the reminders in reverse chronological order to get the binary equivalent of **d** </br></br>
+- After each division, note down the remainders (1 or 0)
+- At the end, write the remainders in reverse chronological order to get the binary equivalent of **d** </br></br>
 
 
 2. Binary to decimal
@@ -141,7 +141,7 @@ Enter a number 12
 4. Any to decimal
 - Replace 2 in (2) by the current base
 
-5. ANY (non-decimal) to any (non-decimal)
+5. ANY to any
 - Convert ANY to decimal
 - Convert decimal to any
 
