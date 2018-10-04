@@ -85,3 +85,5 @@ Interactive mode: **Application**--> **Programming** --> **IDLE**. To execute, t
 Script mode: **Application**--> **Programming** --> **IDLE** --> **File**--> **New File** --> Save it with **.py** extension. To execute, type a command and press **F5**.
 ***
 
+Feel free to contact us for anything related to the course at **vgokhale@prf.jcu.cz**, **mvohnoutova@prf.jcu.cz**
+
