@@ -23,11 +23,11 @@ else:
 
 |Score |Grade |
 |------------------------|----------------------------------------------------------------------------------|
-|91-100 | **A**|
-|76-90|**B**|
-|61-75|**C**|
-|46-60|**D**|
-|0-45| **F**|
+|91-100 | A|
+|76-90|B|
+|61-75|C|
+|46-60|D|
+|0-45| F|
  
 ```diff
 score = int(input("Enter the score: "))
@@ -42,10 +42,10 @@ elif (score > 45):
     print ("Grade: D")
 else:
     print ("Grade: F")
+```
 
-
-Output:
-
+**Output:**
+```diff
 Enter the score: 30
 Grade: F
 
@@ -57,7 +57,7 @@ Grade: C
 ***
 
 ## for statement
-Useful when the number of times a certain task is to be executed is predetermined
+Useful when a certain task is to be executed repeatedly with a  predetermined number of executions.
 ```diff
 for variable in iterable:
     for_suite
@@ -65,7 +65,7 @@ else:
     else_suite
 ```
 
-*Example*: Score to grade conversion for 6 courses
+**Example**: Score to grade conversion for 6 courses
 
 ```diff
 for i in range(1,7):
@@ -83,9 +83,10 @@ for i in range(1,7):
         print ("Grade: F")
 
 print("End of the score to grade conversion")
+```
 
-Output:
-
+**Output:**
+```diff
 Enter the score: 10
 Grade: F
 
@@ -105,6 +106,8 @@ Enter the score: 34
 Grade: F
 
 ```
+
+***
 
 ## Programming Practice
 
