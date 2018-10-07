@@ -5,21 +5,30 @@ Control structures are used for any deviation from conventional top-down style o
 - for
 - while
 
-## if-elif-else statement
+## if-elif-else 
+To be used for conditional execution of block of codes
 ```diff
-if _boolean_expression1_:
+if boolean_expression1:
     block 1
-elif _boolean_expression2_:
+elif boolean_expression2:
     block 2
 ...
-elif _boolean_expressionN_:
+elif boolean_expressionN:
     block N
 else:
-    else_suite
+    block last
 ```
 
-*Example*: Score to grade conversion
+**Example**: Convert a user-input examination score to corresponding grade as per the following table.
 
+|Score |Grade |
+|------------------------|----------------------------------------------------------------------------------|
+|91-100 | **A**|
+|76-90|**B**|
+|61-75|**C**|
+|46-60|**D**|
+|0-45| **F**|
+ 
 ```diff
 score = int(input("Enter the score: "))
 
@@ -103,7 +112,7 @@ Grade: F
 
 **Nested for loop**: for loop inside a for loop.
 
-**Example:** Print multiplication tables for 1 and 2
+**Example:** Print multiplication tables for 1 and 2 one below the other.
 ```diff
 for i in range (1, 3):
     for j in range (1, 11):
