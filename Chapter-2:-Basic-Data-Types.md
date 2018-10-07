@@ -147,7 +147,7 @@ False
 ->>> num1 > num2
 False
 
-->>> num1 < num2
+->>> num1 <= num2
 True
 
 
@@ -168,7 +168,7 @@ True
 
 ## Programming Practice
 
-**3.** Try boolean operations between integers and justify your observation. 
+**3.** Perform boolean operations between 4 integers, and justify your observation. 
 
 ***
 
