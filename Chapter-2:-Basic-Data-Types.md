@@ -114,7 +114,7 @@ Enter a number 12
 
 ***
 
-**Jump to control functions and return to this point** 
+**Jump to [Control Structures](https://github.com/VinGok/Python-Basics/wiki/Chapter-4:-Control-Structures) and return to this point** 
 
 **Base Conversion Functions**
 
