@@ -114,6 +114,65 @@ Enter a number 12
 
 ***
 
+## Boolean
+- Generates a truth value - *True* or *False*
+- Examples: 1 > 2 - False, 10 > 5 - True.
+
+**Boolean Operators**
+- and - True only if all operands are True; else False
+- or - False only if all operands are False; else True
+- not - invert the operand's value
+
+**Important**: Every data type is associated with a boolean value.
+False - 0, 0.0, '', [], {}, (); True - all others
+
+```diff
+->>> a=True
+->>> type(a)
+<class 'bool'>
+
+->>> a == 1
+True
+
+->>> b = 0.0
+->>> not b
+True
+
+->>> b = 0.00000000000001
+->>> not b
+False
+
+->>> num1 = 13
+->>> num2 = 25
+->>> num1 > num2
+False
+
+->>> num1 < num2
+True
+
+
+## Checking for equality
+->>> num1 = -25
+->>> num2 = num1
+->>> num1 == num2
+True
+
+->>> not (num1+num2 <= 0)
+False
+
+## Not equal to condition
+->>> 26.55 != 26.555
+True 
+```
+***
+
+## Programming Practice
+
+**3.** Try boolean operations between integers and justify your observation. 
+
+***
+
+
 **Jump to [Control Structures](https://github.com/VinGok/Python-Basics/wiki/Chapter-4:-Control-Structures) and return to this point** 
 
 **Base Conversion Functions**
@@ -165,40 +224,7 @@ ValueError: invalid literal for int() with base 20: 'giraffe'
 
 ##Programming Practice 
 3. Convert 120 in octal to hexadecimal number system.
-
-
-## Boolean
-- Generates a truth value - *True* or *False*
-- Examples: 1 > 2 - False, 10 > 5 - True.
-
-**Boolean Operators**
-- and - True only if all operands are True; else False
-- or - False only if all operands are False; else True
-- not - invert the operand's value
-
-**Important**: Every data type is associated with a boolean value.
-False - 0, 0.0, '', [], {}, (); True - all others
-
-```diff
-->>> a=True
-->>> type(a)
-<class 'bool'>
-
-->>> a == 1
-True
-
-->>> b = 0.0
-->>> not b
-True
-
-->>> b = 0.00000000000001
-->>> not b
-False
-```
-
-##Programming Practice
-4. Find out if a number is even or odd by extracting the unit digit.
-5. 
+ 
 ***
 
 ## Floating point
