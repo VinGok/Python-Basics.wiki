@@ -75,16 +75,23 @@ for i in range(1,7):
 
 print("End of the score to grade conversion")
 
-->>> Enter the score: 10
+Output:
+
+Enter the score: 10
 Grade: F
+
 Enter the score: 30
 Grade: F
+
 Enter the score: 40
 Grade: F
+
 Enter the score: 68
 Grade: C
+
 Enter the score: 95
 Grade: A
+
 Enter the score: 34
 Grade: F
 
