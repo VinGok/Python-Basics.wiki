@@ -35,7 +35,7 @@ else:
     print ("Grade: F")
 
 
-**Output:**
+Output:
 
 Enter the score: 30
 Grade: F
@@ -94,7 +94,9 @@ Grade: F
 
 **1.** Print all the integers between two user-input integers (both inclusive) that are divisible by 5 but not by 7.
 
-**Nested for loop**: Print multiplication tables for 1 and 2
+**Nested for loop**: for loop inside a for loop.
+
+**Example:** Print multiplication tables for 1 and 2
 ```diff
 for i in range (1, 3):
     for j in range (1, 11):
