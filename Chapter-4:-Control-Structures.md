@@ -33,11 +33,19 @@ elif (score > 45):
     print ("Grade: D")
 else:
     print ("Grade: F")
+
+
+**Output:**
+
+Enter the score: 30
+Grade: F
+
+Enter the score: 65
+Grade: C
 ```
 
-**Example 2**: Determine whether an integer is an even or odd number.
+**Example 2**: Determine whether a user-input integer is an even or odd number. 
 ***
-
 
 ## for statement
 Useful when the number of times a certain task is to be executed is predetermined
@@ -84,7 +92,7 @@ Grade: F
 
 ## Programming Practice
 
-**1.** Print all the integers between two user-input integers that are divisible by 5 but not by 7.
+**1.** Print all the integers between two user-input integers (both inclusive) that are divisible by 5 but not by 7.
 
 **Nested for loop**: Print multiplication tables for 1 and 2
 ```diff
@@ -119,7 +127,6 @@ for i in range (1, 3):
 2 X 10 = 20
 ```
 ***
-
 
 ## while statement
 Useful when the number of times a certain task is to be executed is unknown, but the termination condition is predetermined
