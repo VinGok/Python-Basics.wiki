@@ -114,6 +114,7 @@ Enter a number 12
 
 ***
 
+**Jump to control functions and return to this point** 
 
 **Base Conversion Functions**
 
@@ -311,8 +312,6 @@ Decimal('21.9047619047619047619047619047619047619047619047619047619047619048')
 Decimal('7.3688738651547538438535411842167377471923828125')
 ```
 ***
-
-**Start control functions and then continue from here**
 
 ## Strings
 String is enclosed within single quote (**' '**) or double quote (**" "**) or triple quotes (**""" """**).
