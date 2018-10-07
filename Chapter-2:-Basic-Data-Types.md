@@ -34,10 +34,13 @@ Enter an integer: 135
 ->>> print(input)
 TypeError: 'int' object is not callable
 ```
+
+**Indentations have strict meaning. Do not use them unnecessarily!**
+
 ***
 ## Data types
 
-Data type deals with the form of data. Example: integer, floating, boolean, etc.
+Data type specifies the form of data. Examples: integer, floating, boolean, etc.
 
 1. Basic
 - **Integer**: integral values; Examples: 2, 100, -1000, etc.
@@ -90,8 +93,8 @@ No need to declare the data type of a identifier.
 
 ->>> a = 30
 ->>> b = 50
-->>> print("{0} plus {1} equals {2}".format(a, b, a+b))
-30 plus 50 equals 80
+->>> print(a, "plus", b, "equals to", a+b)
+30 plus 50 equals to 80
 
 ## Accept integer input from keyboard 
 ->>> a = int(input("Enter a number "))
@@ -100,7 +103,7 @@ Enter a number 12
 12
 ```
 
-**Indentations have strict meaning. Do not use them unnecessarily!**
+**Program Example**: Write a Python program to add the two digits of a 2-digit integer that is inputted by the user (keyboard).
 
 ***
 **Programming Practice**
@@ -112,17 +115,17 @@ Enter a number 12
 ***
 
 
-##
-**Integer Conversion Functions**
+**Base Conversion Functions**
 
 |Syntax |Description|
 |-------------------|---------------------------------------------------------------------------------------|
-|bin(i)| Returns the binary representation of int i as a string|
-|hex(i)|Returns the hexadecimal representation of i as a string |
-|int(x)| Converts object x to an integer; raises ValueError on failure—or TypeError if x ’s data type does not support integer conversion. If x is a floating-point number it is truncated.|
-|int(s, base)| Converts str s to an integer; raises ValueError on failure. If the optional base argument is given it should be an integer between 2 and 36 inclusive. Returns the octal representation of i as a string|
+|bin(i)| Returns the binary representation of int **i** as a string|
+|hex(i)|Returns the hexadecimal representation of **i** as a string |
+|oct(i)|Returns the octal representation of **i** as a string |
+|int(i)| Converts object **i** to an integer; raises ValueError on failure—or TypeError if **i**'s data type does not support integer conversion. If **i** is a floating-point number, the fractional part it is truncated.|
+|int(i, base)         | Converts string **i** to an integer; raises ValueError on failure. The base argument should be an integer between 2 and 36 inclusive.|
 
-**Base conversion**
+**Steps for base conversion**
 
 1. Decimal to binary 
 - Go on **dividing** decimal number **d** by 2 until it is no more divisible
@@ -141,10 +144,6 @@ Enter a number 12
 4. Any to decimal
 - Replace 2 in (2) by the current base
 
-5. ANY to any
-- Convert ANY to decimal
-- Convert decimal to any
-
 
 ```diff
 ->>> bin(10)
@@ -156,24 +155,18 @@ Enter a number 12
 ->>> int('1010')
 1010
 
-->>> hex(14600926)
-'0XDECADE'
+->>> int('giraffe',20)
+ValueError: invalid literal for int() with base 20: 'giraffe'
 
+->>> int('giraffe',28)
+8036858914
 ```
-##
 
-**Integer Bitwise Operators**
+##Programming Practice 
+3. Convert 120 in octal to hexadecimal number system.
 
-|Syntax |Description|
-|-------------------|---------------------------------------------------------------------------------------|
-|i \| j | Bitwise OR of int i and int j ; negative numbers are assumed to be represented using 2’s complement|
-|i ^ j| Bitwise XOR (exclusive or) of i and j|
-|i & j| Bitwise AND of i and j|
-|i << j| Shifts i left by j bits; like i * (2 <sup>j</sup>)|
-|i >> j| Shifts i right by j bits; like i // (2<sup>j</sup>)|
-##
 
-**Boolean**
+## Boolean
 - Generates a truth value - *True* or *False*
 - Examples: 1 > 2 - False, 10 > 5 - True.
 
@@ -202,7 +195,7 @@ True
 False
 ```
 
-**Programming Practice**
+##Programming Practice
 4. Find out if a number is even or odd by extracting the unit digit.
 5. 
 ***
