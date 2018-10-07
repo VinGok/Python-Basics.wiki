@@ -7,12 +7,12 @@ Control structures are used for any deviation from conventional top-down style o
 
 ## if-elif-else statement
 ```diff
-if boolean_expression1:
+if _boolean_expression1_:
     block 1
-elif boolean_expression2:
+elif _boolean_expression2_:
     block 2
 ...
-elif boolean_expressionN:
+elif _boolean_expressionN_:
     block N
 else:
     else_suite
@@ -35,7 +35,9 @@ else:
     print ("Grade: F")
 ```
 
+**Example 2**: Determine whether an integer is an even or odd number.
 ***
+
 
 ## for statement
 Useful when the number of times a certain task is to be executed is predetermined
@@ -80,14 +82,20 @@ Grade: F
 
 ```
 
+## Programming Practice
+
+**1.** Print all the integers between two user-input integers that are divisible by 5 but not by 7.
+
 **Nested for loop**: Print multiplication tables for 1 and 2
 ```diff
 for i in range (1, 3):
     for j in range (1, 11):
-        print ("{0} X {1} = {2}".format( i, j, i*j))
+        print (i, "X", j, "=" i*j)
     print ("\n")
 
-->>> 1 X 1 = 1
+**Output:**
+
+1 X 1 = 1
 1 X 2 = 2
 1 X 3 = 3
 1 X 4 = 4
