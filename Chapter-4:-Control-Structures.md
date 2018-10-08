@@ -349,14 +349,13 @@ Ending the conversion since an invalid score was entered
 These statements are used to control execution inside a loop. There are three types:
 - break
 - continue
-- pass
 
 ***
 
 ## break statement
-It is used to abruptly break out of a loop
+It is used to abruptly break out of a loop. In case of nested loops, the break statement forces the execution out of the loop which carries it, and the execution continues with next iteration in the immediately outer loop.  
 
-Print all integers between two user-input integers until the first number divisible by 10 occurs.
+**Example:** Print all integers between two user-input integers until the first number divisible by 10 occurs.
 ```diff
 x = int(input("Enter first number "))
 y = int(input("Enter second number "))
@@ -365,15 +364,17 @@ for i in range(x, y+1):
     if (i%10 == 0):
         break
     print(i, end = " ")
+```
 
-
-->>> 12 13 14 15 16 17 18 19 
+Output:
+```diff
+12 13 14 15 16 17 18 19 
 ```
 
 ***
 
 ## continue statement
-It is used to skip a block of statements
+It is used to skip a block of statements for that iteration. In nested loops, the code after the continue statement is skipped and the execution continues with next iteration in that loop.
 
 Print all integers from 0 to 100 which are not divisible by 5
 ```diff
@@ -387,22 +388,10 @@ for i in range(0,101):
 ->>> 59  61  62  63  64  66  67  68  69  71  72  73  74  76  77  78  79  81  82  83  84  86  87
 ->>> 88  89  91  92  93  94  96  97  98  99
 ```
-***
 
-## pass statement
-It is used as a filler to be replaced by a functionality at a later point in time
+## Programming Practice
 
-```diff
-x = int(input("Enter first number "))
-y = int(input("Enter second number "))
-
-for i in range(x, y+1):
-   pass
-```
-***
-
-
-
+**6.** Write a program to check if a user-input number is prime or not.
 
 ***
 
