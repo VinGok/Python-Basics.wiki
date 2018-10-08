@@ -184,7 +184,7 @@ End of the score to grade conversion!
 
 ## Programming Practice
 
-**1.** Print all the integers between two user-input integers (both inclusive) that are divisible by 5 but not by 7.
+**2.** Print all the integers between two user-input integers (both inclusive) that are divisible by 5 but not by 7.
 
 ***
 
@@ -246,7 +246,7 @@ for i in range (1, 3):
 ***
 
 ## Programming Practice
-**2.** Input an integer **m** from the user. Print a **m X m** grid with asterisk symbol (*). For example, if m = 5 display the following.
+**3.** Input an integer **m** from the user. Print a **m X m** grid with asterisk symbol (*). For example, if m = 5 display the following.
 
 ```diff
 * * * * *
@@ -285,9 +285,10 @@ Output:
 35
 45
 55
-End of program!```
+End of program!
+```
 
-*Example*: Convert the scores to grades until an invalid score (higher than 100) is entered
+**Example**: Convert the scores to grades until an invalid score (higher than 100) is entered
 
 |Score |Grade |
 |------------------------|----------------------------------------------------------------------------------|
@@ -336,31 +337,12 @@ Ending the conversion since an invalid score was entered
 ```
 
 **Example**: Score to grade conversion for 6 courses with range feasibility check
-
-```diff
-for i in range(1,7):
-    score = int(input("Enter the score: "))
-
-    if (score > 90):
-        print ("Grade: A")
-    elif (score > 75):
-        print ("Grade: B")
-    elif (score > 60):
-        print ("Grade: C")
-    elif (score > 45):
-        print ("Grade: D")
-    else:
-        print ("Grade: F")
-
-print("End of the score to grade conversion")
-```
-
 ***
 
  ## Programming Practice
-**3.** Generate Fibonacci series upto 1000: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987
+**4.** Generate Fibonacci series upto 1000: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987
 
-Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100) is being input.
+**5.** Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100) is being input.
 ***
 
 ## In-loop control statements
