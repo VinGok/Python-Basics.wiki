@@ -19,6 +19,21 @@ else:
     block last
 ```
 
+**Example**: Input a number and check if it is positive or negative or zero.
+
+```diff
+number = int(input("Enter a number: "))
+
+if (number > 0):
+    print("You entered a positive number!")
+elif (number < 0):
+    print("You entered a negative number!")
+else:
+    print("You entered a zero!")
+
+```
+
+
 **Example**: Convert a user-input examination score to corresponding grade as per the following table.
 
 |Score |Grade |
