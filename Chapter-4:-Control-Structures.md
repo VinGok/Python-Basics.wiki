@@ -121,9 +121,10 @@ for i in range (1, 3):
     for j in range (1, 11):
         print (i, "X", j, "=" i*j)
     print ("\n")
+```
 
 **Output:**
-
+```diff
 1 X 1 = 1
 1 X 2 = 2
 1 X 3 = 3
@@ -179,17 +180,22 @@ while (score <= 100):
     score = int(input("Enter the score: "))
         
 print("Ending the conversion since an invalid score was entered")
+```
 
-->>> Enter the score: 12
+Output: 
+```diff
+Enter the score: 12
 Grade: F
+
 Enter the score: 34
 Grade: F
+
 Enter the score: 90
 Grade: B
-Enter the score: 100
-Grade: A
+
 Enter the score: 64
 Grade: C
+
 Enter the score: 122
 Ending the conversion since an invalid score was entered
 ```
@@ -207,7 +213,7 @@ These statements are used to control execution inside a loop. There are three ty
 ## break statement
 It is used to abruptly break out of a loop
 
-Print all integers between two entered numbers until the first number divisible by 10 is encountered
+Print all integers between two user-input integers until the first number divisible by 10 occurs.
 ```diff
 x = int(input("Enter first number "))
 y = int(input("Enter second number "))
@@ -253,20 +259,18 @@ for i in range(x, y+1):
 ***
 
 ## Programming Practice
-
-**1.** Print all the prime numbers from 0 to 1000.
-
-**2.** Generate Fibonacci series upto 1000: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987
-
-**3.** Input an integer **m** from the user. Print a matrix consisting of **m** rows as shown below. For example, if m = 5 print the following.
+**2.** Input an integer **m** from the user. Print a **m X m** matrix with asterisk as shown below. For example, if m = 5 print the following.
 
 ```diff
-1
-12
-123
-1234
-12345
+* * * * *
+* * * * *
+* * * * *
+* * * * *
+* * * * *
 ```
+
+**3.** Generate Fibonacci series upto 1000: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987
+
 
 
 ***
