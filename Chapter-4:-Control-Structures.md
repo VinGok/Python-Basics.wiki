@@ -113,6 +113,8 @@ Grade: F
 
 **1.** Print all the integers between two user-input integers (both inclusive) that are divisible by 5 but not by 7.
 
+***
+
 **Nested for loop**: for loop inside a for loop.
 
 **Example:** Print multiplication tables for 1 and 2 one below the other.
@@ -198,6 +200,26 @@ Grade: C
 
 Enter the score: 122
 Ending the conversion since an invalid score was entered
+```
+
+**Example**: Score to grade conversion for 6 courses with range feasibility check
+
+```diff
+for i in range(1,7):
+    score = int(input("Enter the score: "))
+
+    if (score > 90):
+        print ("Grade: A")
+    elif (score > 75):
+        print ("Grade: B")
+    elif (score > 60):
+        print ("Grade: C")
+    elif (score > 45):
+        print ("Grade: D")
+    else:
+        print ("Grade: F")
+
+print("End of the score to grade conversion")
 ```
 
 ***
