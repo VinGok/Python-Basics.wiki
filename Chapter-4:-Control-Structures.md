@@ -153,7 +153,7 @@ for i in range (1, 3):
 ***
 
 ## while statement
-Useful when the number of times a certain task is to be executed is unknown, but the termination condition is predetermined
+Useful when the number of times a certain task is to be executed is unknown, but the loop termination condition is predetermined
 ```diff
 while boolean_expression:
     while_suite
@@ -163,6 +163,14 @@ else:
 
 
 *Example*: Convert the scores to grades until an invalid score (higher than 100) is entered
+
+|Score |Grade |
+|------------------------|----------------------------------------------------------------------------------|
+|91-100 | A|
+|76-90|B|
+|61-75|C|
+|46-60|D|
+|0-45| F|
 
 ```diff
 score = int(input("Enter the score: "))
@@ -222,6 +230,11 @@ for i in range(1,7):
 print("End of the score to grade conversion")
 ```
 
+***
+
+ ## Programming Practice
+
+Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100) is being input.
 ***
 
 ## In-loop control statements
