@@ -6,7 +6,8 @@ Control structures are used for any deviation from conventional top-down style o
 - while
 
 ## if-elif-else 
-To be used for conditional execution of block of codes
+To be used for conditional execution of block of codes only once.
+
 ```diff
 if boolean_expression1:
     block 1
@@ -31,8 +32,8 @@ elif (number < 0):
 else:
     print("You entered a zero!")
 
+print("End of program.")
 ```
-
 
 **Example**: Convert a user-input examination score to corresponding grade as per the following table.
 
@@ -57,30 +58,59 @@ elif (score > 45):
     print ("Grade: D")
 else:
     print ("Grade: F")
+
+print("End of program.")
 ```
 
 **Output:**
 ```diff
 Enter the score: 30
 Grade: F
+End of program
 
 Enter the score: 65
 Grade: C
+End of program
 ```
+## Programming Practice
 
-**Example 2**: Determine whether a user-input integer is an even or odd number. 
+**1.** Determine which of these categories a user-input integer belongs to: positive-even, positive-odd, negative-odd, negative-odd. 
 ***
 
 ## for statement
-Useful when a certain task is to be executed repeatedly with a  predetermined number of executions.
+Useful when a certain task is to be executed repeatedly a predetermined number of times.
 ```diff
 for variable in iterable:
-    for_suite
-else:
-    else_suite
+    for_block
 ```
 
-**Example**: Score to grade conversion for 6 courses
+**range (a, b)** generates a sequence of values like **a, a+1, a+2, ..., b-1** provided **a > b**.
+
+```diff
+for i in range(0,5):
+    print(i)
+print("End of for loop!")
+```
+
+Output:
+```diff
+0
+1
+2
+3
+4
+End of for loop!
+```
+ 
+**Example**: Score to grade conversion for 6 courses.
+
+|Score |Grade |
+|------------------------|----------------------------------------------------------------------------------|
+|91-100 | A|
+|76-90|B|
+|61-75|C|
+|46-60|D|
+|0-45| F|
 
 ```diff
 for i in range(1,7):
@@ -97,7 +127,7 @@ for i in range(1,7):
     else:
         print ("Grade: F")
 
-print("End of the score to grade conversion")
+print("End of the score to grade conversion!")
 ```
 
 **Output:**
@@ -119,9 +149,8 @@ Grade: A
 
 Enter the score: 34
 Grade: F
-
+End of the score to grade conversion!
 ```
-
 ***
 
 ## Programming Practice
@@ -130,7 +159,28 @@ Grade: F
 
 ***
 
-**Nested for loop**: for loop inside a for loop.
+**Nested for loop**: for loop inside a for loop. Useful when there are multiple varying entities.
+
+```diff
+for i in range(0,2):
+    for j in range(4,6):
+        print("i =", i, "  j =", j)
+    print ("End of j loop")
+
+print ("End of program")
+```
+
+Output:
+
+```diff
+i = 0   j = 4
+i = 0   j = 5
+End of j loop
+i = 1   j = 4
+i = 1   j = 5
+End of j loop
+End of program
+```
 
 **Example:** Print multiplication tables for 1 and 2 one below the other.
 ```diff
@@ -153,7 +203,6 @@ for i in range (1, 3):
 1 X 9 = 9
 1 X 10 = 10
 
-
 2 X 1 = 2
 2 X 2 = 4
 2 X 3 = 6
@@ -167,6 +216,19 @@ for i in range (1, 3):
 ```
 ***
 
+## Programming Practice
+**2.** Input an integer **m** from the user. Print a **m X m** grid with asterisk symbol (*). For example, if m = 5 display the following.
+
+```diff
+* * * * *
+* * * * *
+* * * * *
+* * * * *
+* * * * *
+```
+
+***
+
 ## while statement
 Useful when the number of times a certain task is to be executed is unknown, but the loop termination condition is predetermined
 ```diff
@@ -176,6 +238,24 @@ else:
     else_suite
 ```
 
+```diff
+i = 5
+
+while(i < 5000):
+    i = pow(i,2)
+    print(i)
+
+print("End of program!")
+```
+
+Output:
+
+```diff
+25
+625
+390625
+End of program!
+```
 
 *Example*: Convert the scores to grades until an invalid score (higher than 100) is entered
 
@@ -248,6 +328,7 @@ print("End of the score to grade conversion")
 ***
 
  ## Programming Practice
+**3.** Generate Fibonacci series upto 1000: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987
 
 Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100) is being input.
 ***
@@ -308,18 +389,6 @@ for i in range(x, y+1):
 ```
 ***
 
-## Programming Practice
-**2.** Input an integer **m** from the user. Print a **m X m** matrix with asterisk as shown below. For example, if m = 5 print the following.
-
-```diff
-* * * * *
-* * * * *
-* * * * *
-* * * * *
-* * * * *
-```
-
-**3.** Generate Fibonacci series upto 1000: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987
 
 
 
