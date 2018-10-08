@@ -35,6 +35,21 @@ else:
 print("End of program.")
 ```
 
+Output:
+
+```diff
+Enter a number: 10
+You entered a positive number!
+End of program.
+
+Enter a number: -10
+You entered a negative number!
+End of program.
+
+Enter a number: 0
+You entered a zero!
+End of program.
+```
 **Example**: Convert a user-input examination score to corresponding grade as per the following table.
 
 |Score |Grade |
@@ -48,30 +63,31 @@ print("End of program.")
 ```diff
 score = int(input("Enter the score: "))
 
-if (score > 90):
-    print ("Grade: A")
-elif (score > 75):
-    print ("Grade: B")
-elif (score > 60):
-    print ("Grade: C")
-elif (score > 45):
-    print ("Grade: D")
-else:
-    print ("Grade: F")
+    if (score > 90 and score <=100):
+        print ("Grade: A")
+    elif (score > 75 and score <=90):
+        print ("Grade: B")
+    elif (score > 60 and score <=75):
+        print ("Grade: C")
+    elif (score > 45 and score <=60):
+        print ("Grade: D")
+    else:
+        print ("Grade: F")
 
-print("End of program.")
+print ("End of program!")
 ```
 
 **Output:**
 ```diff
 Enter the score: 30
 Grade: F
-End of program
+End of program!
 
 Enter the score: 65
 Grade: C
-End of program
+End of program!
 ```
+
 ## Programming Practice
 
 **1.** Determine which of these categories a user-input integer belongs to: positive-even, positive-odd, negative-odd, negative-odd. 
@@ -101,11 +117,24 @@ Output:
 4
 End of for loop!
 ```
+
+Print contents in the same line.
+```diff
+for i in range(0,5):
+    print(i, end = " ")
+print("End of for loop!")
+```
+
+Output:
+
+```diff
+0 1 2 3 4 End of for loop!
+```
  
 **Example**: Score to grade conversion for 6 courses.
 
 |Score |Grade |
-|------------------------|----------------------------------------------------------------------------------|
+|------------------------|--------------------------------------------------------|
 |91-100 | A|
 |76-90|B|
 |61-75|C|
@@ -116,13 +145,13 @@ End of for loop!
 for i in range(1,7):
     score = int(input("Enter the score: "))
 
-    if (score > 90):
+    if (score > 90 and score <=100):
         print ("Grade: A")
-    elif (score > 75):
+    elif (score > 75 and score <=90):
         print ("Grade: B")
-    elif (score > 60):
+    elif (score > 60 and score <=75):
         print ("Grade: C")
-    elif (score > 45):
+    elif (score > 45 and score <=60):
         print ("Grade: D")
     else:
         print ("Grade: F")
@@ -241,8 +270,8 @@ else:
 ```diff
 i = 5
 
-while(i < 5000):
-    i = pow(i,2)
+while(i < 50):
+    i = i+10
     print(i)
 
 print("End of program!")
@@ -251,11 +280,12 @@ print("End of program!")
 Output:
 
 ```diff
+15
 25
-625
-390625
-End of program!
-```
+35
+45
+55
+End of program!```
 
 *Example*: Convert the scores to grades until an invalid score (higher than 100) is entered
 
