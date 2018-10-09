@@ -247,7 +247,7 @@ for i in range (1, 3):
 ***
 
 ## Programming Practice
-**3.** Take a user-input integer **m**. Print a number triangle as shown below depending on **m**. For example, if **m** = 7 display the following.
+**3.** Take a user-input integer **m**. Print a _number triangle_ as shown below depending on **m**. For example, if **m** = 7 display the following.
 
 ```diff
 7 6 5 4 3 2 1
