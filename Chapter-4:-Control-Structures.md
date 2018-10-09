@@ -117,6 +117,22 @@ Output:
 4
 End of for loop!
 ```
+**range** function for integers in reverse order.
+```diff
+for i in range(5,0,-1):
+    print(i)
+print("End of for loop!")
+```
+
+Output:
+```diff
+5
+4
+3
+2
+1
+End of for loop!
+```
 
 Print contents in the same line.
 ```diff
