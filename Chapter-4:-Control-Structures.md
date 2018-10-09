@@ -186,6 +186,7 @@ End of the score to grade conversion!
 
 **2.** Print all the integers between two user-input integers (both inclusive) that are divisible by 5 but not by 7.
 
+**3.** 
 ***
 
 **Nested for loop**: for loop inside a for loop. Useful when there are multiple varying entities.
@@ -246,14 +247,16 @@ for i in range (1, 3):
 ***
 
 ## Programming Practice
-**3.** Input an integer **m** from the user. Print a **m X m** grid with asterisk symbol (*). For example, if m = 5 display the following.
+**3.** Take a user-input integer **m**. Print a number triangle as shown below depending on **m**. For example, if **m** = 7 display the following.
 
 ```diff
-* * * * *
-* * * * *
-* * * * *
-* * * * *
-* * * * *
+7 6 5 4 3 2 1
+6 5 4 3 2 1
+5 4 3 2 1
+4 3 2 1
+3 2 1
+2 1 
+1
 ```
 
 ***
