@@ -186,7 +186,6 @@ End of the score to grade conversion!
 
 **2.** Print all the integers between two user-input integers (both inclusive) that are divisible by 5 but not by 7.
 
-**3.** 
 ***
 
 **Nested for loop**: for loop inside a for loop. Useful when there are multiple varying entities.
