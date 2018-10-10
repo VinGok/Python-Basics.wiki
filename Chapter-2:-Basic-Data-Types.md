@@ -234,15 +234,14 @@ ValueError: invalid literal for int() with base 20: 'giraffe'
 ***
 
 ## Floating point
-Python provides three kinds of floating-point values
+Python provides different types of floating-point values
 - the built-in *float* 
-- *complex* - real and imaginary parts can be floating; Example: 1.1 + 4.5j
 - *decimal* - higher precision than built-in float
 
 ```diff
-->>> a = 1.1=4.5j
+->>> a = 1.1
 ->>> type(a)
-<class 'complex'>
+<class 'float'>
 
 ->>> import math as m
 ->>> from decimal import Decimal as d
