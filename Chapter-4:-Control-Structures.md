@@ -100,7 +100,7 @@ for variable in iterable:
     for_block
 ```
 
-**range (a, b)** generates a sequence of values like **a, a+1, a+2, ..., b-1** provided **a > b**.
+**range (a, b)** generates a sequence of values like **a, a+1, a+2, ..., b-1** provided **a < b**.
 
 ```diff
 for i in range(0,5):
