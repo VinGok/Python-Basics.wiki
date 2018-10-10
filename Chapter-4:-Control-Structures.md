@@ -63,16 +63,16 @@ End of program.
 ```diff
 score = int(input("Enter the score: "))
 
-    if (score > 90 and score <=100):
-        print ("Grade: A")
-    elif (score > 75 and score <=90):
-        print ("Grade: B")
-    elif (score > 60 and score <=75):
-        print ("Grade: C")
-    elif (score > 45 and score <=60):
-        print ("Grade: D")
-    else:
-        print ("Grade: F")
+if (score > 90 and score <=100):
+    print ("Grade: A")
+elif (score > 75 and score <=90):
+    print ("Grade: B")
+elif (score > 60 and score <=75):
+    print ("Grade: C")
+elif (score > 45 and score <=60):
+    print ("Grade: D")
+else:
+    print ("Grade: F")
 
 print ("End of program!")
 ```
@@ -90,7 +90,7 @@ End of program!
 
 ## Programming Practice
 
-**1.** Determine which of these categories a user-input integer belongs to: positive-even, positive-odd, negative-even, negative-odd. 
+**1.** Determine which of these categories a user-input integer belongs to: positive-even, positive-odd, negative-even, negative-odd, or zero. 
 ***
 
 ## for statement
@@ -99,6 +99,25 @@ Useful when a certain task is to be executed repeatedly a predetermined number o
 for variable in iterable:
     for_block
 ```
+
+```diff
+for i in 0, 10, 20, 30, 40, 50:
+    print(i)
+print("End of for loop!")
+```
+
+Output:
+
+```diff
+0
+10
+20
+30
+40
+50
+End of for loop!
+```
+
 
 **range (a, b)** generates a sequence of values like **a, a+1, a+2, ..., b-1** provided **a < b**.
 
@@ -117,6 +136,7 @@ Output:
 4
 End of for loop!
 ```
+
 **range** function for integers in reverse order.
 ```diff
 for i in range(5,0,-1):
@@ -290,7 +310,8 @@ i = 5
 
 while(i < 50):
     i = i+10
-    print(i)
+    if (i < 50):
+        print(i)
 
 print("End of program!")
 ```
@@ -302,7 +323,6 @@ Output:
 25
 35
 45
-55
 End of program!
 ```
 
@@ -358,9 +378,8 @@ Ending the conversion since an invalid score was entered
 ***
 
  ## Programming Practice
-**4.** Generate Fibonacci series upto 1000: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987
 
-**5.** Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100) is being input.
+**4.** Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100) is being input.
 ***
 
 ## In-loop control statements
