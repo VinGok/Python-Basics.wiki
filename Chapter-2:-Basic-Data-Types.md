@@ -71,9 +71,7 @@ No need to declare the data type of a identifier.
 |**x** // **y**| Divides **x** by **y**; truncates any fractional part so always produces an integer result|
 |**x** % **y**| Produces the modulus (remainder) of dividing **x** by **y**|
 |**x** ** **y**| Raises **x** to the power of **y**; see also the **pow()** functions|
-|-**x**| Negates **x**; changes **x**'s sign if nonzero, does nothing if zero|
 |abs(**x**)| Returns the absolute value of **x**|
-|divmod(**x**, **y**)        |Returns the quotient and remainder of dividing **x** by **y** as a tuple of two integers|
 |pow(**x**, **y**)  | Raises **x** to the power of **y** ; the same as the ** operator|
 
 
@@ -84,9 +82,6 @@ No need to declare the data type of a identifier.
 
 ->>> type(a)
 <class 'int'>
-
-->>> divmod(a, b)
-(1, 40)
 
 ->>> a+b/c
 121.6
@@ -109,6 +104,7 @@ No need to declare the data type of a identifier.
 ->>> print(a, "plus", b, "equals to", a+b)
 30 plus 50 equals to 80
 
+
 ## Convert user-input to integer 
 ->>> a = int(input("Enter a number "))
 Enter a number 12
@@ -116,15 +112,14 @@ Enter a number 12
 12
 ```
 
-**Program Example**: Write a Python program to add the two digits of a 2-digit integer that is inputted by the user (keyboard).
+**Example**: Write a Python program to add the two digits of a 2-digit user-input integer.
 
 ***
 **Programming Practice**
 
 **1.** Find out the sum of individual digits in a 6-digit integer.
 
-**2.** Take four integers as inputs from keyboard: **integer1**, **integer2**, **integer3**, and **integer4**. Print the quotient and remainder when **integer1** raised to **integer2** is the dividend, and **integer4** raised to **integer3** is the divisor.
-
+**2.** Compute the Euclidean distance between the points (2, 2) and (3, 5).
 ***
 
 ## Boolean
@@ -136,24 +131,14 @@ Enter a number 12
 - or - False only if all operands are False; else True
 - not - invert the operand's value
 
-**Important**: Every data type is associated with a boolean value.
-False - 0, 0.0, '', [], {}, (); True - all others
-
 ```diff
 ->>> a=True
 ->>> type(a)
 <class 'bool'>
 
+->>> a = 1
 ->>> a == 1
 True
-
-->>> b = 0.0
-->>> not b
-True
-
-->>> b = 0.00000000000001
-->>> not b
-False
 
 ->>> num1 = 13
 ->>> num2 = 25
