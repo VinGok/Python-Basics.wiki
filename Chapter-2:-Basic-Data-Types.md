@@ -179,13 +179,6 @@ True
 ```
 ***
 
-## Programming Practice
-
-**3.** Perform boolean operations between 4 integers, and justify your observation. 
-
-***
-
-
 **Jump to [Control Structures](https://github.com/VinGok/Python-Basics/wiki/Chapter-4:-Control-Structures) and return to this point** 
 
 **Base Conversion Functions**
