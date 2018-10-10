@@ -90,7 +90,7 @@ End of program!
 
 ## Programming Practice
 
-**1.** Determine which of these categories a user-input integer belongs to: positive-even, positive-odd, negative-odd, negative-odd. 
+**1.** Determine which of these categories a user-input integer belongs to: positive-even, positive-odd, negative-even, negative-odd. 
 ***
 
 ## for statement
