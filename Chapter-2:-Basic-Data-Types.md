@@ -91,12 +91,25 @@ No need to declare the data type of a identifier.
 ->>> a+b/c
 121.6
 
+->>> a+b//c
+121
+
+->>> a = 3
+->>> a += 2
+->>> print(a)
+5
+
+->>> a = 3
+->>> a *= 2
+->>> print(a)
+6
+
 ->>> a = 30
 ->>> b = 50
 ->>> print(a, "plus", b, "equals to", a+b)
 30 plus 50 equals to 80
 
-## Accept integer input from keyboard 
+## Convert user-input to integer 
 ->>> a = int(input("Enter a number "))
 Enter a number 12
 ->>> print(a)
