@@ -176,6 +176,12 @@ False
 ## Not equal to condition
 ->>> 26.55 != 26.555
 True 
+
+->>> (1 <= 2) and (10 == 10.0)
+True 
+
+->>> (2+3 == 6) or (5//2 == 2)
+True
 ```
 ***
 
