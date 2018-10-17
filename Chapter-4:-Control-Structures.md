@@ -302,7 +302,7 @@ for i in range (1, 3):
 Useful when the number of times a certain task is to be executed is unknown, but the loop termination condition is predetermined
 ```diff
 while boolean_expression:
-    while_suite
+    while_block
 ```
 
 Example: Count the number of user inputs to exceed the total of 100.
