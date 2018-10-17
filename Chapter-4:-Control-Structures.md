@@ -435,41 +435,26 @@ Output:
 ## continue statement
 It is used to skip a block of statements for that iteration. In nested loops, the code after the continue statement is skipped and the execution continues with next iteration in that loop.
 
-**Example:** Print all integers from 0 to 100 which are not divisible by 5
-```diff
-for i in range(0,101):
-    if (i%5 == 0):
-        continue
-    print(i, end = "  ")
-```
 
-Output:
+**Comparison between break and continue statements**
 ```diff
-1  2  3  4  6  7  8  9  11  12  13  14  16  17  18  19  21  22  23  24  26  27  28  29
-31  32  33  34  36  37  38  39  41  42  43  44  46  47  48  49  51  52  53  54  56  57  58
-59  61  62  63  64  66  67  68  69  71  72  73  74  76  77  78  79  81  82  83  84  86  87
-88  89  91  92  93  94  96  97  98  99
-```
-
-**Nested for loops example**
-```diff
-for i in range (1, 5):
-    for j in range (1, 5):
-        if (i+j == 5):
-            continue
-        print(i,j)
+for i in range (1, 5):                       for i in range (1, 5):
+    for j in range (1, 5):                       for j in range (1, 5): 
+        if (i+j == 5):                               if (i+j == 5): 
+            continue                                     break
+        print(i,j)                                   print(i,j)
 ```
 
 Output:
 
 ```diff
-1 1
-1 2
-1 3
-2 1
-2 2
-2 4
-3 1
+1 1                                           1 1      
+1 2                                           1 2
+1 3                                           1 3
+2 1                                           2 1
+2 2                                           2 2
+2 4                                           3 1
+3 1                                           
 3 3
 3 4
 4 2
