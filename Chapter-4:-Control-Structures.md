@@ -303,8 +303,6 @@ Useful when the number of times a certain task is to be executed is unknown, but
 ```diff
 while boolean_expression:
     while_suite
-else:
-    else_suite
 ```
 
 ```diff
