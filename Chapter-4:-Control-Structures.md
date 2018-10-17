@@ -305,15 +305,16 @@ while boolean_expression:
     while_suite
 ```
 
+Example: Count the number of user inputs to exceed the total of 100.
 ```diff
-i = 5
+total = 0
+entries = 0
+while (total < 100):
+    number = int(input("Enter the number: "))
+    total = total + number
+    entries = entries + 1
 
-while(i < 50):
-    i = i+10
-    if (i < 50):
-        print(i)
-
-print("End of program!")
+print ("Number of entries to exceed 100: ", entries)
 ```
 
 Output:
