@@ -96,7 +96,7 @@ End of program!
 ## for statement
 Useful when a certain task is to be executed repeatedly a predetermined number of times.
 ```diff
-for variable in iterable:
+for variable in sequence:
     for_block
 ```
 
@@ -222,6 +222,8 @@ End of the score to grade conversion!
 
 **2.** Print all the integers between two user-input integers (both inclusive) that are divisible by 5 but not by 7.
 
+**3.** Write a program to print all even numbers between two user-input integers.
+
 ***
 
 **Nested for loop**: for loop inside a for loop. Useful when there are multiple varying entities.
@@ -282,7 +284,7 @@ for i in range (1, 3):
 ***
 
 ## Programming Practice
-**3.** Take a user-input integer **m** in the range 2 and 9 (both inclusive). Print a _number triangle_ as shown below depending on **m**. For example, if **m** = 7 display the following.
+**4.** Take a user-input integer **m** in the range 2 and 9 (both inclusive). Print a _number triangle_ as shown below depending on **m**. For example, if **m** = 7 display the following.
 
 ```diff
 7 6 5 4 3 2 1
@@ -379,7 +381,7 @@ Ending the conversion since an invalid score was entered
 
  ## Programming Practice
 
-**4.** Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100) is being input.
+**5.** Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100) is being input.
 ***
 
 ## In-loop control statements
