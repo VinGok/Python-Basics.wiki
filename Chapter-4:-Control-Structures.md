@@ -119,7 +119,7 @@ End of for loop!
 ```
 
 
-**range (a, b)** generates a sequence of values like **a, a+1, a+2, ..., b-1** provided **a < b**.
+**range (a, b)** generates a sequence of values like **a, a+1, a+2, ..., b-1** in ascending order.
 
 ```diff
 for i in range(0,5):
@@ -137,7 +137,7 @@ Output:
 End of for loop!
 ```
 
-**range** function for integers in reverse order.
+**range** function for integers in descending order.
 ```diff
 for i in range(5,0,-1):
     print(i)
