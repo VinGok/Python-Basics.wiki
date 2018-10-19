@@ -234,22 +234,17 @@ Python provides different types of floating-point values
 ->>> type(a)
 <class 'float'>
 
-->>> import math as m
-->>> from decimal import Decimal as d
-->>> m.pi
-3.141592653589793
+->>> a = 1.1 + 3
+->>> print(a)
+4.1
 
-->>> d(m.pi)
-Decimal('3.141592653589793115997963468544185161590576171875')
+->>> a = 1.1/2
+->>> print(a)
+0.55
 
-->>> type(d(m.pi))
-<class 'decimal.Decimal'>
-
-->>> 23/2.22
-10.36036036036036
-
-->>> d(23)/d(2.22)
-Decimal('10.36036036036035944846546472')
+->>> a = 5.1//2
+->>> print(a)
+2
 ```
 
 **Math Module’s Functions and Constants**
@@ -260,8 +255,6 @@ Decimal('10.36036036036035944846546472')
 |math.e| The constant e; approximately 2.718 281 828 459 045 1|
 |math.exp(x)| Returns e<sup>x</sup>|
 |math.floor(x) |Returns ⎣ x ⎦ , i.e., the largest integer less than or equal to x as an int|
-|math.isinf(x) |Returns True if float x is ± inf (± ∞)|
-|math.isnan(x) |Returns True if float x is nan (“not a number”)|
 |math.pi |The constant π; approximately 3.141 592 653 589 793 1|
 |math.sqrt(x) |Returns square root of x|
 
@@ -297,23 +290,13 @@ Decimal('10.36036036036035944846546472')
 |math.tan(x)| Returns the tangent of x in radians|
 |math.tanh(x) |Returns the hyperbolic tangent of x in radians|
 |math.trunc(x) |Returns the whole part of x as an int ; same as int(x)|
+|math.isinf(x) |Returns True if float x is ± inf (± ∞)|
+|math.isnan(x) |Returns True if float x is nan (“not a number”)|
 
 **Programming Practice**
-3. Find out which of these has larger area: (i) circle with radius 10 units, (ii) square with side of 18 units
+**3.** Convert five user-input floating point, positive numbers to the corresponding nearest integer.
 
 
-## Complex Numbers
-```diff
-->>> i = 0.5j
-->>> i.real
-0.0
-
-->>> i.imag
-0.5
-
->>> i.conjugate()
--0.5j
-```
 
 ## Decimal Numbers
 Higher precision. Imported module, try _dir(decimal)_
@@ -337,13 +320,16 @@ Decimal('7.3688738651547538438535411842167377471923828125')
 
 ## Strings
 String is enclosed within single quote (**' '**) or double quote (**" "**) or triple quotes (**""" """**).
-If you want to use the same quotes as a part of the string, the escape sequence **\** must precede the quotes.
+If you want to use the same quotes as a part of the string, use escape sequence **\** preceding the quotes in the text.
 
 
 ```diff
-->>> a = "This is Python Basics course"
+->>> a = "This is Python Basics coarse"
 ->>> print(a)
-This is Python Basics course
+This is Python Basics coarse
+
+->>> type(a)
+<class 'str'>
 
 ->>> print(len(a))
 28
@@ -355,20 +341,20 @@ SyntaxError: invalid syntax
 ->>> print(a)
 It's a Thursday
 
-->>> b = "This is "Python Basics" course"
+->>> b = "This is "Python Basics" coarse"
 SyntaxError: invalid syntax
 
-->>> b = "This is \"Python Basics\" course"
-This is "Python Basics" course
+->>> b = "This is \"Python Basics\" coarse"
+This is "Python Basics" coarse
 
-->>> c = "This is Python Basics Course.
+->>> c = "This is Python Basics Coarse.
 It runs every Thursday"
 SyntaxError: EOL while scanning string literal
 
-->>> c = """This is Python Basics Course.
+->>> c = """This is Python Basics Coarse.
 It runs every Thursday"""
 ->>> print(c)
-This is Python Basics Course.
+This is Python Basics Coarse.
 It runs every Thursday
 ```
 
@@ -390,6 +376,40 @@ e
 
 ->>> print(a[-len(a)])
 T
+```
+
+**String Operators and Methods**
+
+1. join
+2. \+
+3. \*
+4. len
+
+```diff
+->>> a = "this is Python Basics coarse"
+->>> print("-".join(a))
+t-h-i-s- -i-s- -P-y-t-h-o-n- -B-a-s-i-c-s- -c-o-a-r-s-e
+
+->>> print(a)
+this is Python Basics coarse
+
+->>> a = a + " running in winter semester"
+->>> print(a)
+this is Python Basics coarse running in winter semester
+
+->>> a = "this is Python Basics coarse"
+->>> a += " running in winter semester"
+->>> print(a)
+this is Python Basics coarse running in winter semester
+
+->>> a = "this is Python Basics coarse"
+->>> a *= 2
+->>> print(a)
+this is Python Basics coarsethis is Python Basics coarse
+
+->>> a = "this is Python Basics coarse"
+->>> print(len(a))
+28
 ```
 
 ## Slicing and Striding
@@ -428,6 +448,130 @@ esruoc scisaB nohtyP si sihT
 ihT
 ```
 
+**for loop with strings**
+```diff
+text = "This is Python Basics coarse"
+for i in text:
+    print (i)
+```
+
+**Output:**
+```diff
+T
+h
+i
+s
+ 
+i
+s
+ 
+P
+y
+t
+h
+o
+n
+ 
+B
+a
+s
+i
+c
+s
+ 
+c
+o
+a
+r
+s
+e
+```
+
+```diff
+text = "This is Python Basics coarse"
+for i in range (0, len(text)):
+    print (text[i])
+```
+
+**Output:**
+```diff
+T
+h
+i
+s
+ 
+i
+s
+ 
+P
+y
+t
+h
+o
+n
+ 
+B
+a
+s
+i
+c
+s
+ 
+c
+o
+a
+r
+s
+e
+```
+
+**Examples:**
+
+Write a Python program to count the number of words in a user-input sentence.
+
+```diff
+text = "This is Python Basics coarse"
+spaces = 0
+
+for i in text:
+    if (i == " "):
+        spaces = spaces+1
+
+print("Word count: ",spaces+1)
+```
+
+**Output:**
+```diff
+5
+```
+
+Write a Python program to extract only the last word of a string.
+
+```diff
+text = "This is Python Basics coarse"
+
+for i in range (-1,-len(text),-1):
+    if (text[i] == " "):
+        break
+
+for j in range(i+1,0):
+    print(text[j], end = "")
+```
+
+**Output:**
+
+```diff
+coarse
+```
+
+
+
+
+**Programming Practice**
+**4.** Print the count of user-input character in a user-input string.
+
+**5.** Count the number of vowels in a string.
+
 Striding - extracting a discontinuous portion of the string
 
 ```diff
@@ -449,39 +593,7 @@ ti sPto aiscus
 4. From the following statement, choose every 3<sup>rd</sup> character starting from the 5<sup>th</sup> character until the end. **This is Python basics course running in Winter semester!**
 5. From the above statement, choose every 2<sup>nd</sup> character between starting and 40<sup>th</sup> characters in the reverse order. 
 
-**String Operators and Methods**
 
-1. join
-2. \+
-3. \*
-4. len
-
-```diff
-->>> a = "this is Python Basics course"
-->>> print("-".join(a))
-t-h-i-s- -i-s- -P-y-t-h-o-n- -B-a-s-i-c-s- -c-o-u-r-s-e
-
-->>> print(a)
-this is Python Basics course
-
-->>> a = a + " running in winter semester"
-->>> print(a)
-this is Python Basics course running in winter semester
-
-->>> a = "this is Python Basics course"
-->>> a += " running in winter semester"
-->>> print(a)
-this is Python Basics course running in winter semester
-
-->>> a = "this is Python Basics course"
-->>> a *= 2
-->>> print(a)
-this is Python Basics coursethis is Python Basics course
-
-->>> a = "this is Python Basics course"
-->>> print(len(a))
-28
-```
 
 |Syntax |Description|
 |-----------------------------|------------------------------------------------------------------------------|
