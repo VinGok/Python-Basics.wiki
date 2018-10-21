@@ -393,18 +393,15 @@ It is used to abruptly break out of a loop. In case of nested loops, the break s
 
 **Example:** Print all integers between two user-input integers until the first number divisible by 10 occurs.
 ```diff
-x = int(input("Enter first number "))
-y = int(input("Enter second number "))
-
-for i in range(x, y+1):
-    if (i%10 == 0):
+for i in range(1, 11):
+    if (i%7 == 0):
         break
     print(i, end = " ")
 ```
 
 Output:
 ```diff
-12 13 14 15 16 17 18 19 
+1 2 3 4 5 6
 ```
 
 **Nested for loops example** 
@@ -433,6 +430,17 @@ Output:
 ## continue statement
 It is used to skip a block of statements for that iteration. In nested loops, the code after the continue statement is skipped and the execution continues with next iteration in that loop.
 
+```diff
+for i in range(1, 11):
+    if (i%4 == 0):
+        continue
+    print(i, end = " ")
+```
+
+Output:
+```diff
+1 2 3 5 6 7 9 10
+```
 
 **Comparison between break and continue statements**
 ```diff
