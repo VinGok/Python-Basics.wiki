@@ -245,23 +245,31 @@ Python provides different types of floating-point values
 ->>> a = 5.1//2
 ->>> print(a)
 2
+
+->>> a = float(input("Enter a number: "))
+->>> Enter a number: 12.456
+->>> print(a)
+12.456
 ```
+
 
 **Math Module’s Functions and Constants**
 
+All functions and operations used with integers can be used with float: **+**, **-**, *, **/**, **//**, **%**, **abs**, **pow**.
+
 |Syntax |Description|
 |------------|-------------------------------------------------------------------------------|
-|math.ceil(x) |Returns ⎡ x ⎤ , i.e., the smallest integer greater than or equal to x as an int|
-|math.e| The constant e; approximately 2.718 281 828 459 045 1|
-|math.exp(x)| Returns e<sup>x</sup>|
-|math.floor(x) |Returns ⎣ x ⎦ , i.e., the largest integer less than or equal to x as an int|
-|math.pi |The constant π; approximately 3.141 592 653 589 793 1|
+|math.ceil(x) |Returns the smallest integer greater than or equal to x as an int|
+|math.floor(x) |Returns the largest integer less than or equal to x as an int|
 |math.sqrt(x) |Returns square root of x|
 
 **Additional functions**
 
 |Syntax |Description|
 |------------|-------------------------------------------------------------------------------|
+|math.pi |The constant π; approximately 3.141 592 653 589 793 1|
+|math.e| The constant e; approximately 2.718 281 828 459 045 1|
+|math.exp(x)| Returns e<sup>x</sup>|
 |math.acos(x)| Returns the arc cosine of x in radians|
 |math.acosh(x) | Returns the arc hyperbolic cosine of x in radians|
 |math.asin(x) |Returns the arc sine of x in radians|
@@ -294,12 +302,13 @@ Python provides different types of floating-point values
 |math.isnan(x) |Returns True if float x is nan (“not a number”)|
 
 **Programming Practice**
-**3.** Convert five user-input floating point, positive numbers to the corresponding nearest integer.
 
+**3.** Convert five user-input floating point numbers to the corresponding nearest integers.
 
 
 ## Decimal Numbers
-Higher precision. Imported module, try _dir(decimal)_
+
+Used to work with higher precision floating point numbers.
 ```diff
 ->>> import decimal as d
 ->>> import math
@@ -319,7 +328,7 @@ Decimal('7.3688738651547538438535411842167377471923828125')
 ***
 
 ## Strings
-String is enclosed within single quote (**' '**) or double quote (**" "**) or triple quotes (**""" """**).
+String is enclosed within single quotes (**' '**) or double quotes (**" "**) or triple quotes (**""" """**).
 If you want to use the same quotes as a part of the string, use escape sequence **\** preceding the quotes in the text.
 
 
@@ -331,8 +340,9 @@ This is Python Basics coarse
 ->>> type(a)
 <class 'str'>
 
+->>> a = "Python"
 ->>> print(len(a))
-28
+6
 
 ->>> a = 'It's a Thursday'
 SyntaxError: invalid syntax
@@ -361,18 +371,19 @@ It runs every Thursday
 **Accessing characters**: Indexing in Python begins from 0 and not 1. Negative indexes also exist.
 
 ```diff
-->>> a = "This is Python Basics course"
-->>> print(a[5])
-i
+->>> a = "This is Python Basics coarse"
+->>> print(a[1])
+h
 
-->>> print(a[-2])
-s
-
+->>> a = "This is Python Basics coarse"
 ->>> print(a[len(a)])
 IndexError: string index out of range
 
 ->>> print(a[len(a)-1])
 e
+
+->>> print(a[-2])
+s
 
 ->>> print(a[-len(a)])
 T
@@ -383,7 +394,6 @@ T
 1. join
 2. \+
 3. \*
-4. len
 
 ```diff
 ->>> a = "this is Python Basics coarse"
