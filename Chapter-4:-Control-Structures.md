@@ -327,7 +327,7 @@ Output:
 End of program!
 ```
 
-**Example**: Convert the scores to grades until an invalid score (higher than 100) is entered
+**Example**: Convert six scores to grades until an invalid score (higher than 100) is entered
 
 |Score |Grade |
 |------------------------|----------------------------------------------------------------------------------|
@@ -338,6 +338,7 @@ End of program!
 |0-45| F|
 
 ```diff
+
 score = int(input("Enter the score: "))
 while (score <= 100):
     
@@ -375,12 +376,9 @@ Enter the score: 122
 Ending the conversion since an invalid score was entered
 ```
 
-**Example**: Score to grade conversion for 6 courses with range feasibility check
-***
-
  ## Programming Practice
 
-**5.** Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100) is being input.
+**5.** Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100 or negative) is being input.
 ***
 
 ## In-loop control statements
@@ -462,9 +460,47 @@ Output:
 4 4
 ```
 
+**Example:**
+
+Convert six scores to corresponding grades notifying the user when an invalid score (> 100) is entered.
+
+```diff
+valid_entries = 0
+
+while (True):
+    score = int(input("Enter the score: "))
+    
+    if (score > 100):
+        print("Please enter a valid score.")
+        continue
+    
+    elif (score > 90):
+        print ("Grade: A")
+        valid_entries = valid_entries+1
+    elif (score > 75):
+        print ("Grade: B")
+        valid_entries += 1
+    elif (score > 60):
+        print ("Grade: C")
+        valid_entries += 1
+    elif (score > 45):
+        print ("Grade: D")
+        valid_entries += 1
+    else:
+        print ("Grade: F")
+        valid_entries += 1
+
+    if (valid_entries == 6):
+        break
+        
+print("Ending of the conversion")
+```
+
 ## Programming Practice
 
-**6.** Write a program to check if a user-input number is prime or not.
+**6.** Write a program to print all integers between two user-input integers with two exceptions:
+- Skip printing if the number is divisible by 10
+- Exit the program if the number if divisible by 17. 
 
 ***
 
