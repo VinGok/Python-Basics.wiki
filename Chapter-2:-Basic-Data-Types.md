@@ -368,6 +368,29 @@ This is Python Basics Coarse.
 It runs every Thursday
 ```
 
+**Conversion**: String conversion to and from int, and float.
+
+```diff
+->>> a = float('12.34')
+->>> print(a, type(a))
+12.34 <class 'float'>
+
+->>> a = str(12.34)
+->>> print(a, type(a))
+12.34 <class 'str'>
+
+->>> a = int('12')
+->>> print(a, type(a))
+12 <class 'int'>
+
+->>> a = str(12)
+->>> print(a, type(a))
+12 <class 'str'>
+
+->>> a = int('12.34')
+ValueError: invalid literal for int() with base 10: '12.34'
+```
+
 **Accessing characters**: Indexing in Python begins from 0 and not 1. Negative indexes also exist.
 
 ```diff
@@ -422,41 +445,6 @@ this is Python Basics coarsethis is Python Basics coarse
 28
 ```
 
-## Slicing and Striding
-Slicing - extracting a continuous portion of the string
-
-```diff
-->>> a = "This is Python Basics course"
-->>> print(a[5:10])
-is Py
-
-->>> print(a[-5:-2])
-our
-
-->>> print(a[:])
-This is Python Basics course
-
-->>> print(a[2:])
-is is Python Basics course
-
-->>> a[:8]
-'This is '
-
-->>> a[-2:7]
-''
-
-->>> print(a[9:2:-1])
-yP si s
-
-->>> print(::)
-This is Python Basics course
-
-->>> print(a[::-1])
-esruoc scisaB nohtyP si sihT
-
-->>> print(a[2::-1])
-ihT
-```
 
 **for loop with strings**
 ```diff
@@ -540,7 +528,7 @@ e
 Write a Python program to count the number of words in a user-input sentence.
 
 ```diff
-text = "This is Python Basics coarse"
+text = "This is Python Basics course"
 spaces = 0
 
 for i in text:
@@ -558,29 +546,104 @@ print("Word count: ",spaces+1)
 Write a Python program to extract only the last word of a string.
 
 ```diff
-text = "This is Python Basics coarse"
-
+text = input("Enter the text: ")
+last_word = ""
 for i in range (-1,-len(text),-1):
     if (text[i] == " "):
         break
 
 for j in range(i+1,0):
-    print(text[j], end = "")
+    last_word = last_word + text[j]
+
+print(last_word)
 ```
-
-**Output:**
-
-```diff
-coarse
-```
-
-
-
 
 **Programming Practice**
+
 **4.** Print the count of user-input character in a user-input string.
 
 **5.** Count the number of vowels in a string.
+
+***
+
+**ASCII representation**: How computer understands characters in a string? 
+
+Every character (numeric and non-numeric) is represented using a number.
+
+|Character |ASCII Code|Character |ASCII|
+|------------|-------------------------|------------|-------------------------|
+|A |65| a | 97|
+|B |66| b | 98|
+|C |67| c | 99|
+|: |:| : | :|
+|Z |90| z | 122|
+
+```diff
+->>> print(ord('A'))
+65
+
+->>> print(ord('!'))
+33
+
+->>> print(ord(':'))
+58
+
+->>> print(chr(97))
+a
+
+->>> print(chr(125))
+}
+```
+
+**Example:** Count the number of upper-case characters in a string 
+
+```diff
+text = "This is Python Basics course"
+count = 0
+
+for i in text:
+    if (ord(i) >= 65 and ord(i) <= 90):
+        count = count + 1
+
+print("Number of upper-case characters is ", count)
+```
+
+
+## Slicing and Striding
+Slicing - extracting a continuous portion of the string
+
+```diff
+->>> a = "This is Python Basics course"
+->>> print(a[5:10])
+is Py
+
+->>> print(a[-5:-2])
+our
+
+->>> print(a[:])
+This is Python Basics course
+
+->>> print(a[2:])
+is is Python Basics course
+
+->>> a[:8]
+'This is '
+
+->>> a[-2:7]
+''
+
+->>> print(a[9:2:-1])
+yP si s
+
+->>> print(a[::])
+This is Python Basics course
+
+->>> print(a[::-1])
+esruoc scisaB nohtyP si sihT
+
+->>> print(a[2::-1])
+ihT
+```
 
 Striding - extracting a discontinuous portion of the string
 
@@ -600,10 +663,14 @@ ti sPto aiscus
 ```
 
 **Programming Practice**
-4. From the following statement, choose every 3<sup>rd</sup> character starting from the 5<sup>th</sup> character until the end. **This is Python basics course running in Winter semester!**
-5. From the above statement, choose every 2<sup>nd</sup> character between starting and 40<sup>th</sup> characters in the reverse order. 
 
+**4.** From the following statement, choose every 3<sup>rd</sup> character starting from the 5<sup>th</sup> character until the end. **This is Python basics course running in Winter semester!**
 
+**5.** From the above statement, choose every 2<sup>nd</sup> character between starting and 40<sup>th</sup> characters in the reverse order. 
+
+**6.** Extract only the last word from a string. 
+
+***
 
 |Syntax |Description|
 |-----------------------------|------------------------------------------------------------------------------|
