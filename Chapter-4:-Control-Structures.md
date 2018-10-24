@@ -378,18 +378,18 @@ Ending the conversion since an invalid score was entered
 
  ## Programming Practice
 
-**5.** Convert scores to grades for 6 subjects while prompting the user to re-enter a valid score when an invalid one (> 100 or negative) is being input.
+**5.** A invalid score is the one higher than 100. Convert 6 valid scores to grades while prompting the user to re-enter a valid score when an invalid one (> 100 or negative) is being input.
 ***
 
 ## In-loop control statements
-These statements are used to control execution inside a loop. There are three types:
+These statements are used to control execution inside a loop. There are two types:
 - break
 - continue
 
 ***
 
 ## break statement
-It is used to abruptly break out of a loop. In case of nested loops, the break statement forces the execution out of the loop which carries it, and the execution continues with next iteration in the immediately outer loop.  
+It is used to abruptly break out of a loop. In case of nested loops, the break statement forces the execution out of the loop in which it resides, and the execution continues with next iteration of the immediately outer loop.  
 
 **Example:** Print all integers between two user-input integers until the first number divisible by 10 occurs.
 ```diff
@@ -397,11 +397,13 @@ for i in range(1, 11):
     if (i%7 == 0):
         break
     print(i, end = " ")
+
+print('End of program execution')
 ```
 
 Output:
 ```diff
-1 2 3 4 5 6
+1 2 3 4 5 6 End of program execution
 ```
 
 **Nested for loops example** 
@@ -434,15 +436,22 @@ It is used to skip a block of statements for that iteration. In nested loops, th
 for i in range(1, 11):
     if (i%4 == 0):
         continue
-    print(i, end = " ")
+    print(i)
 ```
 
 Output:
 ```diff
-1 2 3 5 6 7 9 10
+1
+2
+3
+5
+6
+7
+9
+10
 ```
 
-**Comparison between break and continue statements**
+**Comparison between continue and continue break statements**
 ```diff
 for i in range (1, 5):                       for i in range (1, 5):
     for j in range (1, 5):                       for j in range (1, 5): 
@@ -470,7 +479,7 @@ Output:
 
 **Example:**
 
-Convert six scores to corresponding grades notifying the user when an invalid score (> 100) is entered.
+Convert 6 valid scores to corresponding grades notifying the user when an invalid score (> 100) is entered.
 
 ```diff
 valid_entries = 0
