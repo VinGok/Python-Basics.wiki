@@ -327,7 +327,7 @@ Output:
 End of program!
 ```
 
-**Example**: Convert six scores to grades until an invalid score (higher than 100) is entered
+**Example**: Convert scores to grades until an invalid score (higher than 100) is entered
 
 |Score |Grade |
 |------------------------|----------------------------------------------------------------------------------|
@@ -376,9 +376,6 @@ Enter the score: 122
 Ending the conversion since an invalid score was entered
 ```
 
- ## Programming Practice
-
-**5.** A invalid score is the one higher than 100. Convert 6 valid scores to grades while prompting the user to re-enter a valid score when an invalid one (> 100 or negative) is being input.
 ***
 
 ## In-loop control statements
