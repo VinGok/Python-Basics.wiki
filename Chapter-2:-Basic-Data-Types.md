@@ -421,6 +421,14 @@ s
 T
 ```
 
+Accessing digits from integers through strings:
+
+```diff
+->>> a = 150
+->>> int(str(a)[0]) + int(str(a)[1]) + int(str(a)[2])
+6
+```
+
 
 **for loop with strings**
 ```diff
@@ -622,7 +630,7 @@ print("Number of upper-case characters is ", count)
 
 **Programming Exercise**
 
-**6.** Change the case of a character in a user-input string whose index if also user-input.
+**6.** Change the case of a character in a user-input string whose index if also user-input. Prompt the user to re-enter the index if invalid.
 
 ## Slicing and Striding
 Slicing - extracting a continuous portion of the string
