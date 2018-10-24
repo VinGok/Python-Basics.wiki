@@ -406,39 +406,6 @@ s
 T
 ```
 
-**String Operators and Methods**
-
-1. join
-2. \+
-3. \*
-
-```diff
-->>> a = "this is Python Basics course"
-->>> print("-".join(a))
-t-h-i-s- -i-s- -P-y-t-h-o-n- -B-a-s-i-c-s- -c-o-u-r-s-e
-
-->>> print(a)
-this is Python Basics course
-
-->>> a = a + " running in winter semester"
-->>> print(a)
-this is Python Basics course running in winter semester
-
-->>> a = "this is Python Basics course"
-->>> a += " running in winter semester"
-->>> print(a)
-this is Python Basics course running in winter semester
-
-->>> a = "this is Python Basics course"
-->>> a *= 2
-->>> print(a)
-this is Python Basics coursethis is Python Basics course
-
-->>> a = "this is Python Basics course"
-->>> print(len(a))
-28
-```
-
 
 **for loop with strings**
 ```diff
@@ -537,6 +504,39 @@ print("Word count: ",spaces+1)
 5
 ```
 
+**String Operators and Methods**
+
+1. join
+2. \+
+3. \*
+
+```diff
+->>> a = "this is Python Basics course"
+->>> print("-".join(a))
+t-h-i-s- -i-s- -P-y-t-h-o-n- -B-a-s-i-c-s- -c-o-u-r-s-e
+
+->>> print(a)
+this is Python Basics course
+
+->>> a = a + " running in winter semester"
+->>> print(a)
+this is Python Basics course running in winter semester
+
+->>> a = "this is Python Basics course"
+->>> a += " running in winter semester"
+->>> print(a)
+this is Python Basics course running in winter semester
+
+->>> a = "this is Python Basics course"
+->>> a *= 2
+->>> print(a)
+this is Python Basics coursethis is Python Basics course
+
+->>> a = "this is Python Basics course"
+->>> print(len(a))
+28
+```
+
 Write a Python program to extract only the last word of a string.
 
 ```diff
@@ -553,8 +553,6 @@ print(last_word)
 ```
 
 **Programming Practice**
-
-**4.** Print the count of user-input character in a user-input string.
 
 **5.** Count the number of vowels in a string.
 
@@ -602,6 +600,9 @@ for i in text:
 print("Number of upper-case characters is ", count)
 ```
 
+**Programming Exercise**
+
+**5.** Print the count of user-input character in a user-input string.
 
 ## Slicing and Striding
 Slicing - extracting a continuous portion of the string
