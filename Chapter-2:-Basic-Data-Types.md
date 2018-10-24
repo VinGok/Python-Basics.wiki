@@ -242,14 +242,13 @@ Python provides different types of floating-point values
 ->>> print(a)
 0.55
 
-->>> a = 5.1//2
-->>> print(a)
-2
-
 ->>> a = float(input("Enter a number: "))
 ->>> Enter a number: 12.456
 ->>> print(a)
 12.456
+
+->>> int(2.333)
+2
 ```
 
 
@@ -301,11 +300,6 @@ All functions and operations used with integers can be used with float: **+**, *
 |math.isinf(x) |Returns True if float x is ± inf (± ∞)|
 |math.isnan(x) |Returns True if float x is nan (“not a number”)|
 
-**Programming Practice**
-
-**3.** Convert five user-input floating point numbers to the corresponding nearest integers.
-
-
 ## Decimal Numbers
 
 Used to work with higher precision floating point numbers.
@@ -329,13 +323,13 @@ Decimal('7.3688738651547538438535411842167377471923828125')
 
 ## Strings
 String is enclosed within single quotes (**' '**) or double quotes (**" "**) or triple quotes (**""" """**).
-If you want to use the same quotes as a part of the string, use escape sequence **\** preceding the quotes in the text.
+If you want to use the same quotes as a part of the string, use escape sequence **\\** preceding the quotes in the text.
 
 
 ```diff
-->>> a = "This is Python Basics coarse"
+->>> a = "This is Python Basics course"
 ->>> print(a)
-This is Python Basics coarse
+This is Python Basics course
 
 ->>> type(a)
 <class 'str'>
@@ -351,20 +345,20 @@ SyntaxError: invalid syntax
 ->>> print(a)
 It's a Thursday
 
-->>> b = "This is "Python Basics" coarse"
+->>> b = "This is "Python Basics" course"
 SyntaxError: invalid syntax
 
-->>> b = "This is \"Python Basics\" coarse"
-This is "Python Basics" coarse
+->>> b = "This is \"Python Basics\" course"
+This is "Python Basics" course
 
-->>> c = "This is Python Basics Coarse.
+->>> c = "This is Python Basics Course.
 It runs every Thursday"
 SyntaxError: EOL while scanning string literal
 
-->>> c = """This is Python Basics Coarse.
+->>> c = """This is Python Basics Course.
 It runs every Thursday"""
 ->>> print(c)
-This is Python Basics Coarse.
+This is Python Basics Course.
 It runs every Thursday
 ```
 
@@ -394,11 +388,11 @@ ValueError: invalid literal for int() with base 10: '12.34'
 **Accessing characters**: Indexing in Python begins from 0 and not 1. Negative indexes also exist.
 
 ```diff
-->>> a = "This is Python Basics coarse"
+->>> a = "This is Python Basics course"
 ->>> print(a[1])
 h
 
-->>> a = "This is Python Basics coarse"
+->>> a = "This is Python Basics course"
 ->>> print(a[len(a)])
 IndexError: string index out of range
 
@@ -419,28 +413,28 @@ T
 3. \*
 
 ```diff
-->>> a = "this is Python Basics coarse"
+->>> a = "this is Python Basics course"
 ->>> print("-".join(a))
-t-h-i-s- -i-s- -P-y-t-h-o-n- -B-a-s-i-c-s- -c-o-a-r-s-e
+t-h-i-s- -i-s- -P-y-t-h-o-n- -B-a-s-i-c-s- -c-o-u-r-s-e
 
 ->>> print(a)
-this is Python Basics coarse
+this is Python Basics course
 
 ->>> a = a + " running in winter semester"
 ->>> print(a)
-this is Python Basics coarse running in winter semester
+this is Python Basics course running in winter semester
 
-->>> a = "this is Python Basics coarse"
+->>> a = "this is Python Basics course"
 ->>> a += " running in winter semester"
 ->>> print(a)
-this is Python Basics coarse running in winter semester
+this is Python Basics course running in winter semester
 
-->>> a = "this is Python Basics coarse"
+->>> a = "this is Python Basics course"
 ->>> a *= 2
 ->>> print(a)
-this is Python Basics coarsethis is Python Basics coarse
+this is Python Basics coursethis is Python Basics course
 
-->>> a = "this is Python Basics coarse"
+->>> a = "this is Python Basics course"
 ->>> print(len(a))
 28
 ```
@@ -448,7 +442,7 @@ this is Python Basics coarsethis is Python Basics coarse
 
 **for loop with strings**
 ```diff
-text = "This is Python Basics coarse"
+text = "This is Python Basics course"
 for i in text:
     print (i)
 ```
@@ -486,7 +480,7 @@ e
 ```
 
 ```diff
-text = "This is Python Basics coarse"
+text = "This is Python Basics course"
 for i in range (0, len(text)):
     print (text[i])
 ```
