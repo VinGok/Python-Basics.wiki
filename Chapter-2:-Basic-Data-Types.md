@@ -249,6 +249,9 @@ Python provides different types of floating-point values
 
 ->>> int(2.333)
 2
+
+->>> float(2)
+2.0
 ```
 
 
@@ -261,6 +264,18 @@ All functions and operations used with integers can be used with float: **+**, *
 |math.ceil(x) |Returns the smallest integer greater than or equal to x as an int|
 |math.floor(x) |Returns the largest integer less than or equal to x as an int|
 |math.sqrt(x) |Returns square root of x|
+
+```diff
+->>> import math
+->>> math.ceil(2.3)
+3
+
+->>>math.floor(2.3)
+2
+
+->>> math.sqrt(9)
+3.0
+```
 
 **Additional functions**
 
@@ -504,6 +519,11 @@ print("Word count: ",spaces+1)
 5
 ```
 
+**Programming Practice**
+
+**5.** Print the count of user-input character in a user-input string.
+
+
 **String Operators and Methods**
 
 1. join
@@ -601,8 +621,6 @@ print("Number of upper-case characters is ", count)
 ```
 
 **Programming Exercise**
-
-**5.** Print the count of user-input character in a user-input string.
 
 **6.** Change the case of a character in a user-input string whose index if also user-input.
 
