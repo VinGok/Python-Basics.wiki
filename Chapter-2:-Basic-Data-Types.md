@@ -604,6 +604,8 @@ print("Number of upper-case characters is ", count)
 
 **5.** Print the count of user-input character in a user-input string.
 
+**6.** Change the case of a character in a user-input string whose index if also user-input.
+
 ## Slicing and Striding
 Slicing - extracting a continuous portion of the string
 
