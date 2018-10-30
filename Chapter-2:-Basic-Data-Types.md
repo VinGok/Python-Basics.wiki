@@ -377,6 +377,27 @@ This is Python Basics Course.
 It runs every Thursday
 ```
 
+**Accessing characters**: Indexing in Python begins from 0 and not 1. Negative indexes also exist.
+
+```diff
+->>> a = "This is Python Basics course"
+->>> print(a[1])
+h
+
+->>> a = "This is Python Basics course"
+->>> print(a[len(a)])
+IndexError: string index out of range
+
+->>> print(a[len(a)-1])
+e
+
+->>> print(a[-2])
+s
+
+->>> print(a[-len(a)])
+T
+```
+
 **Conversion**: String conversion to and from int, and float.
 
 ```diff
@@ -400,26 +421,7 @@ It runs every Thursday
 ValueError: invalid literal for int() with base 10: '12.34'
 ```
 
-**Accessing characters**: Indexing in Python begins from 0 and not 1. Negative indexes also exist.
 
-```diff
-->>> a = "This is Python Basics course"
-->>> print(a[1])
-h
-
-->>> a = "This is Python Basics course"
-->>> print(a[len(a)])
-IndexError: string index out of range
-
-->>> print(a[len(a)-1])
-e
-
-->>> print(a[-2])
-s
-
-->>> print(a[-len(a)])
-T
-```
 
 Accessing digits from integers through strings:
 
@@ -582,9 +584,28 @@ print(last_word)
 
 **Programming Practice**
 
-**5.** Count the number of vowels in a string.
+**5.** Count the number of vowels, consonants, and other characters in a user-input string.
 
 ***
+
+**Immutability** - Once assigned, the value of an object cannot be altered. Int, float, boolean, and strings are all immutable.
+
+```diff
+->>> a = "Python"
+->>> a[1] = "m"
+TypeError: 'str' object does not support item assignment
+
+->>> a = "Python"
+->>> a = a + " Basics"
+->>> print(a)
+Python Basics
+
+->>> a = "Python"
+->>> id(a)
+
+->>> a = a + " Basics"
+->>> id(a)
+``` 
 
 **ASCII representation**: How computer understands characters in a string? 
 
