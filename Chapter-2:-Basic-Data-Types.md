@@ -553,12 +553,12 @@ this is Python Basics course
 this is Python Basics course running in winter semester
 
 ->>> a = "this is Python Basics course"
-->>> a += " running in winter semester"
+->>> a = a + " running in winter semester"
 ->>> print(a)
 this is Python Basics course running in winter semester
 
 ->>> a = "this is Python Basics course"
-->>> a *= 2
+->>> a = a * 2
 ->>> print(a)
 this is Python Basics coursethis is Python Basics course
 
@@ -584,7 +584,9 @@ print(last_word)
 
 **Programming Practice**
 
-**5.** Count the number of vowels, consonants, and other characters in a user-input string.
+**5.** Write a program to eliminate the characters with divisible-by-5 index from a user-input string.
+
+**6.** Write a Python program to replace all vowels by * from a user-input string.
 
 ***
 
@@ -649,9 +651,63 @@ for i in text:
 print("Number of upper-case characters is ", count)
 ```
 
+**Example:** Change the case of a user-input character in a user-input string.
+
+```diff
+text = input ("Enter a string: ")
+char = input ("Enter a character: ")
+
+text_changed = ""
+
+if ((ord(char) < ord('A')) or (ord(char) > ord('Z')) and (ord(char) < ord('a')) or (ord(char) > ord('z'))):
+    print("Case-changed statement: ", text)
+
+else:
+    for i in text:
+        if (i == char):
+            if (ord('A') <= ord(i) <= ord('Z')):
+                text_changed = text_changed + chr(ord(i)+32)
+            else:
+                text_changed = text_changed + chr(ord(i)-32)
+        else:
+            text_changed = text_changed + i
+                
+print("Case-changed statement: ", text_changed)
+
+```
+
+**Example:** Change the case of a user-input character in a user-input string while prompting the user to enter only one character if many are entered.
+
+```diff
+text = input ("Enter a string: ")
+text_changed = ""
+while(True):
+    char = input ("Enter a character: ")
+    if (len(char) == 1):
+        break
+    else:
+        print("Please enter only one character")
+
+if ((ord(char) < ord('A')) or (ord(char) > ord('Z')) and (ord(char) < ord('a')) or (ord(char) > ord('z'))):
+    print("Case-changed statement: ", text)
+
+else:
+    for i in text:
+        if (i == char):
+            if (ord('A') <= ord(i) <= ord('Z')):
+                text_changed = text_changed + chr(ord(i)+32)
+            else:
+                text_changed = text_changed + chr(ord(i)-32)
+        else:
+            text_changed = text_changed + i
+                
+print("Case-changed statement: ", text_changed)
+```
+
+
 **Programming Exercise**
 
-**6.** Change the case of a character in a user-input string whose index if also user-input. Prompt the user to re-enter the index if invalid.
+**6.** Segregate the vowels, consonants, and other characters (excluding white space character) contained in a user-input string.
 
 ## Slicing and Striding
 Slicing - extracting a continuous portion of the string
