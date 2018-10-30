@@ -638,6 +638,19 @@ a
 }
 ```
 
+**Example:** Count the number of vowels in a string.
+
+```diff
+text = "This is Python Basics course"
+vowels = 0
+
+for i in text:
+    if (i in ('a','e','i','o','u','A','E','I','O','U')):
+        vowels = vowels + 1
+
+print("Number of vowels is ", vowels)
+```
+
 **Example:** Count the number of upper-case characters in a string 
 
 ```diff
