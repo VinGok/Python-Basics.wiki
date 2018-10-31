@@ -487,10 +487,15 @@ True
 
 **6.** Count the number of vowels in a user-input string.
 
+
+***
+
+
 **String Operators**
 
-1. \+
-2. \*
+**1.** **+**  string concatenation 
+
+**2.** \*   string replication 
 
 ```diff
 ->>> a = "this is Python Basics course"
@@ -530,9 +535,9 @@ print(last_word)
 
 **Programming Practice**
 
-**5.** Write a program to eliminate the characters with divisible-by-5 index from a user-input string.
+**6.** Write a program to eliminate the characters with divisible-by-5 index from a user-input string using **break**/**continue**.
 
-**6.** Write a Python program to replace all vowels by * from a user-input string.
+**7.** Write a Python program to replace all vowels by exclamation mark (**!**) from a user-input string using **break**/**continue**.
 
 ***
 
@@ -584,18 +589,6 @@ a
 }
 ```
 
-**Example:** Count the number of vowels in a string.
-
-```diff
-text = "This is Python Basics course"
-vowels = 0
-
-for i in text:
-    if (i in ('a','e','i','o','u','A','E','I','O','U')):
-        vowels = vowels + 1
-
-print("Number of vowels is ", vowels)
-```
 
 **Example:** Count the number of upper-case characters in a string 
 
@@ -609,6 +602,11 @@ for i in text:
 
 print("Number of upper-case characters is ", count)
 ```
+
+**Programming Practice:**
+
+**8.** Count the number of consonants in a user-input string.
+
 
 **Example:** Change the case of a user-input character in a user-input string.
 
