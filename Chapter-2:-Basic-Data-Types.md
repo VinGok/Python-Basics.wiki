@@ -479,6 +479,9 @@ True
 
 ->>> 3 in (2, 3, 4)
 True
+
+->>> "r" not in "Thursday"
+False
 ```
 
 **Programming Practice**
