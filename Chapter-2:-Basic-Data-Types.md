@@ -622,7 +622,7 @@ char = input ("Enter a character: ")
 
 text_changed = ""
 
-if ((ord(char) < ord('A')) or (ord(char) > ord('Z')) and (ord(char) < ord('a')) or (ord(char) > ord('z'))):
+if ((ord(char) < ord('A')) or (ord('Z') < ord(char) < ord('a')) or (ord(char) > ord('z'))):
     print("Case-changed statement: ", text)
 
 else:
@@ -644,6 +644,7 @@ print("Case-changed statement: ", text_changed)
 ```diff
 text = input ("Enter a string: ")
 text_changed = ""
+
 while(True):
     char = input ("Enter a character: ")
     if (len(char) == 1):
@@ -651,7 +652,7 @@ while(True):
     else:
         print("Please enter only one character")
 
-if ((ord(char) < ord('A')) or (ord(char) > ord('Z')) and (ord(char) < ord('a')) or (ord(char) > ord('z'))):
+if ((ord(char) < ord('A')) or (ord('Z') < ord(char) < ord('a')) or (ord(char) > ord('z'))):
     print("Case-changed statement: ", text)
 
 else:
