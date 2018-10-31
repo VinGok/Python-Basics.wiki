@@ -421,8 +421,6 @@ T
 ValueError: invalid literal for int() with base 10: '12.34'
 ```
 
-
-
 Accessing digits from integers through strings:
 
 ```diff
@@ -436,77 +434,23 @@ Accessing digits from integers through strings:
 ```diff
 text = "This is Python Basics course"
 for i in text:
-    print (i)
+    print (i, end = "")
 ```
 
 **Output:**
 ```diff
-T
-h
-i
-s
- 
-i
-s
- 
-P
-y
-t
-h
-o
-n
- 
-B
-a
-s
-i
-c
-s
- 
-c
-o
-a
-r
-s
-e
+This is Python Basics course
 ```
 
 ```diff
 text = "This is Python Basics course"
 for i in range (0, len(text)):
-    print (text[i])
+    print (text[i], end="")
 ```
 
 **Output:**
 ```diff
-T
-h
-i
-s
- 
-i
-s
- 
-P
-y
-t
-h
-o
-n
- 
-B
-a
-s
-i
-c
-s
- 
-c
-o
-a
-r
-s
-e
+This is Python Basics course
 ```
 
 **Examples:**
@@ -529,25 +473,27 @@ print("Word count: ",spaces+1)
 5
 ```
 
+```diff
+->>> "P" in "Python"
+True
+
+->>> 3 in (2, 3, 4)
+True
+```
+
 **Programming Practice**
 
 **5.** Print the count of user-input character in a user-input string.
 
+**6.** Count the number of vowels in a user-input string.
 
-**String Operators and Methods**
+**String Operators**
 
-1. join
-2. \+
-3. \*
+1. \+
+2. \*
 
 ```diff
 ->>> a = "this is Python Basics course"
-->>> print("-".join(a))
-t-h-i-s- -i-s- -P-y-t-h-o-n- -B-a-s-i-c-s- -c-o-u-r-s-e
-
-->>> print(a)
-this is Python Basics course
-
 ->>> a = a + " running in winter semester"
 ->>> print(a)
 this is Python Basics course running in winter semester
