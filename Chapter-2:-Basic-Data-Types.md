@@ -608,6 +608,9 @@ print("Number of upper-case characters is ", count)
 **8.** Count the number of consonants in a user-input string.
 
 
+***
+
+
 **Example:** Change the case of a user-input character in a user-input string.
 
 ```diff
