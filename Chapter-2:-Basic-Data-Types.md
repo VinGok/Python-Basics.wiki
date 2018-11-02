@@ -671,69 +671,64 @@ print("Case-changed statement: ", text_changed)
 
 **Programming Exercise**
 
-**6.** Segregate the vowels, consonants, and other characters (excluding white space character) contained in a user-input string.
+**6.** Extract only the consonants contained in a user-input string.
 
 ## Slicing and Striding
 Slicing - extracting a continuous portion of the string
 
 ```diff
-->>> a = "This is Python Basics course"
+->>> a = "Python Basics"
 ->>> print(a[5:10])
-is Py
+n Bas
 
 ->>> print(a[-5:-2])
-our
+asi
 
 ->>> print(a[:])
-This is Python Basics course
+Python Basics 
 
 ->>> print(a[2:])
-is is Python Basics course
+thon Basics
 
-->>> a[:8]
-'This is '
+->>> print(a[:8])
+Python B
 
-->>> a[-2:7]
-''
+->>> print(a[-2:7])
+
 
 ->>> print(a[9:2:-1])
-yP si s
+saB noh
 
 ->>> print(a[::])
-This is Python Basics course
+Python Basics
 
 ->>> print(a[::-1])
-esruoc scisaB nohtyP si sihT
+scisaB nohtyP
 
 ->>> print(a[2::-1])
-ihT
+tyP
 ```
 
 Striding - extracting a discontinuous portion of the string
 
 ```diff
-->>> a = "This is Python Basics course"
-->>> print(a[2:14:2])
-i sPto
+->>> a = "Python Basics"
+->>> print(a[2:12:2])
+to ai
 
-->>> print(a[-2:-14:-3])
-soss
+->>> print(a[-2:-14:-4])
+cBh
 
-->>> print(a[-2:len(a):5])
-s
+->>> print(a[-6:len(a):2])
+Bsc
 
 ->>> print(a[::2])
-ti sPto aiscus
+Pto ais
 ```
 
 **Programming Practice**
 
-**4.** From the following statement, choose every 3<sup>rd</sup> character starting from the 5<sup>th</sup> character until the end. **This is Python basics course running in Winter semester!**
-
-**5.** From the above statement, choose every 2<sup>nd</sup> character between starting and 40<sup>th</sup> characters in the reverse order. 
-
-**6.** Extract only the last word from a string. 
-
+**6.** Count the number of vowels in second half of a user-input string. 
 ***
 
 |Syntax |Description|
