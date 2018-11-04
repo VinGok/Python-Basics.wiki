@@ -606,10 +606,32 @@ for i in text:
 print("Number of upper-case characters is ", count)
 ```
 
+**String Encoding example**: Write a program to accept a user-input character and output a character with ASCII code 50 higher than the user-input character.
+
+```diff
+input_char = input("Enter the character: ")
+output_char = chr(ord(input_char)+50)
+print("Output character is ", output_char)
+``` 
+
+
 **Programming Practice:**
 
 **8.** Count the number of consonants in a user-input string.
 
+***
+
+**String Output Formatting**:
+
+```diff
+->>> a = 50
+->>> b = 20
+->>> print("Sum of", a, "and", b, "is", a+b, "and the difference between", a, "and", b, "is", a-b)
+Sum of 50 and 20 is 70 and the difference between 50 and 20 is 30
+
+->>> print("Sum of {0} and {1} is {2}, and the difference between {0} and {1} is {3}".format(a, b, a+b, a-b))
+Sum of 50 and 20 is 70, and the difference between 50 and 20 is 30
+```
 ***
 
 **Slicing and Striding**
