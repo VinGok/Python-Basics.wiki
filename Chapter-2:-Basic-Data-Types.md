@@ -610,70 +610,10 @@ print("Number of upper-case characters is ", count)
 
 **8.** Count the number of consonants in a user-input string.
 
-
 ***
 
+**Slicing and Striding**
 
-**Example:** Change the case of a user-input character in a user-input string.
-
-```diff
-text = input ("Enter a string: ")
-char = input ("Enter a character: ")
-
-text_changed = ""
-
-if ((ord(char) < ord('A')) or (ord('Z') < ord(char) < ord('a')) or (ord(char) > ord('z'))):
-    print("Case-changed statement: ", text)
-
-else:
-    for i in text:
-        if (i == char):
-            if (ord('A') <= ord(i) <= ord('Z')):
-                text_changed = text_changed + chr(ord(i)+32)
-            else:
-                text_changed = text_changed + chr(ord(i)-32)
-        else:
-            text_changed = text_changed + i
-                
-print("Case-changed statement: ", text_changed)
-
-```
-
-**Example:** Change the case of a user-input character in a user-input string while prompting the user to enter only one character if many are entered.
-
-```diff
-text = input ("Enter a string: ")
-text_changed = ""
-
-while(True):
-    char = input ("Enter a character: ")
-    if (len(char) == 1):
-        break
-    else:
-        print("Please enter only one character")
-
-if ((ord(char) < ord('A')) or (ord('Z') < ord(char) < ord('a')) or (ord(char) > ord('z'))):
-    print("Case-changed statement: ", text)
-
-else:
-    for i in text:
-        if (i == char):
-            if (ord('A') <= ord(i) <= ord('Z')):
-                text_changed = text_changed + chr(ord(i)+32)
-            else:
-                text_changed = text_changed + chr(ord(i)-32)
-        else:
-            text_changed = text_changed + i
-                
-print("Case-changed statement: ", text_changed)
-```
-
-
-**Programming Exercise**
-
-**6.** Extract only the consonants contained in a user-input string.
-
-## Slicing and Striding
 Slicing - extracting a continuous portion of the string
 
 ```diff
@@ -728,8 +668,13 @@ Pto ais
 
 **Programming Practice**
 
-**6.** Count the number of vowels in second half of a user-input string. 
+**6.** Count the number of characters in the second half of a user-input string. 
+
+**7.** Count the number of vowels at even index positions.
+
 ***
+
+**String methods:**
 
 |Syntax |Description|
 |-----------------------------|------------------------------------------------------------------------------|
@@ -737,85 +682,64 @@ Pto ais
 |s.index(t, start, end)| Returns the leftmost position of  t in s (or in the start:end slice of s ) or raises ValueError if not found. Use str.rindex() to search from the right. See str.find()|
 |s.join(seq)| Returns the concatenation of every item in the sequence seq , with string s (which may be empty) between each one|
 |s.lower() | Returns a lowercased copy of s ; see also str.upper()|
+|s.islower() |Returns True if s has at least one lowercaseable character and all its lowercaseable characters are lowercase; see also str.isupper()|
 |s.strip(chars) | Returns a copy of s with leading and trailing whitespace (or the characters in str chars ) removed; str.lstrip() strips only at the start, and str.rstrip() strips only at the end|
 |s.swapcase() | Returns a copy of string s with uppercase characters lowercased and lowercase characters uppercased; see also str.lower() and str.upper()|
 |s.upper() | Returns an uppercased copy of s ; see also str.lower()|
 |s.isalpha() |Returns True if s is nonempty and every character in s is alphabetic|
 |s.replace(t, u, n) | Returns a copy of s with every (or a maximum of n if given) occurrences of string t replaced with string u|
-
-**Additional Functions**
-
-|Syntax |Description|
-|-----------------------------|------------------------------------------------------------------------------|
-|s.find(t,start, end) |Returns the leftmost position of t in s (or in the start:end slice of s ) or -1 if not found. Use str.rfind() to find the rightmost position. See also str.index()|
-|s.capitalize() |Returns a copy of str s with the first letter capitalized; see also the str.title() method
-|s.center(width,char)|Returns a copy of s centered in a string of length width padded with spaces or optionally with char (a string of length 1); see str.ljust() , str.rjust() , and str.format()__|
-|s.encode(encoding,err)|Returns a bytes object that represents the string using the default encoding or using the specified encoding and handling errors according to the optional err argument bytes |
-|s.endswith(x,start, end) |Returns True if s (or the start:end slice of s ) ends with str x or with any of the strings in tuple x ; otherwise, returns False . See also str.startswith(). |
-|s.expandtabs(size) | Returns a copy of s with tabs replaced with spaces in multiples of 8 or of size if specified| 
-|s.format(...) |Returns a copy of s formatted according to the given arguments. This method and its arguments are covered in the next subsection.|
-|s.isalnum() |Returns True if s is nonempty and every character in s is alphanumeric|
-|s.isdecimal() |Returns True if s is nonempty and every character in s is a Unicode base 10 digit|
-|s.isdigit() |Returns True if s is nonempty and every character in s is an ASCII digit|
-|s.isidentifier() |Returns True if s is nonempty and is a valid identifier|
-|s.islower() |Returns True if s has at least one lowercaseable character and all its lowercaseable characters are lowercase; see also str.isupper()|
-|s.isnumeric() |Returns True if s is nonempty and every character in s is a numeric Unicode character such as a digit or fraction|
-|s.isprintable() |Returns True if s is empty or if every character in s is considered to be printable, including space, but not newline|
-|s.isspace() |Returns True if s is nonempty and every character in s is a whitespace character|
-|s.istitle() |Returns True if s is a nonempty title-cased string; see also str.title()|
-|s.isupper() |Returns True if str s has at least one uppercaseable character and all its uppercaseable characters are uppercase; see also str.islower()|
-|s.ljust(width,char) |Returns a copy of s left-aligned in a string of length width padded with spaces or optionally with char (a string of length 1). Use str.rjust() to right-align and str.center() to center. See also str.format()|
-|s.maketrans() | Companion of str.translate() ; see text for details|
-|s.partition(t) | Returns a tuple of three strings—the part of str s before the leftmost str t , t , and the part of s after t ; or if t isn’t in s returns s and two empty strings. Use str.rpartition() to partition on the rightmost occurrence of t .|
 |s.split(t, n) |Returns a list of strings splitting at most n times on str t ; if n isn’t given, splits as many times as possible; if t isn’t given, splits on whitespace. Use str.rsplit() to split from the right—this makes a difference only if n is given and is less than the maximum number of splits possible.|
-|s.splitlines(f) | Returns the list of lines produced by splitting s on line terminators, stripping the terminators unless f is True|
-|s.startswith( x, start, end) | Returns True if s (or the start:end slice of s ) starts with str x or with any of the strings in tuple x ; otherwise, returns False . See also str.endswith() .|
-|s.title() | Returns a copy of s where the first letter of each word is uppercased and all other letters are lowercased; see str.istitle()|
-|s.translate() | Companion of str.maketrans() ; see text for details |
-|s.zfill(w) | Returns a copy of s , which if shorter than w is padded with leading zeros to make it w characters long|
-
+|s.isalnum() |Returns True if s is nonempty and every character in s is alphanumeric|
+|s.isdigit() |Returns True if s is nonempty and every character in s is an ASCII digit|
 
 ```diff
-->>> a
-'Tyrion Lanister'
-
+->>> a = 'Tyrion Lanister'
 ->>> a.index("i")
 3
-
-->>> a.find("i")
-3
-
-->>> a.rfind("i")
-10
 
 ->>> a.count("i")
 2
 
-->>> a.split(" ")
-['Tyrion', 'Lanister']
+->>> a.isupper()
+False
 
-```
+->>> print(a.upper())
+TYRION LANISTER
 
+->>> s="I have a cat her name is Lit and on the mat she loves to sit"
+->>> s[10:].index("a")
+3
 
-
-```diff
-->>> s="I have a cat her name is Tit and on the mat she loves to sit"
-->>> s.count("m", 6) == s[6:].count("m")
-True
-->>> s.count("m", 6)
+->>> s[5:-3].count("i")
 2
-->>> s.count("m", 5, -3) == s[5:-3].count("m")
-True
 
 ->>> s.split(" ")
-['I', 'have', 'a', 'cat', 'her', 'name', 'is', 'Tit', 'and', 'on', 'the', 'mat', 'she', 'loves', 'to', 'sit']
+['I', 'have', 'a', 'cat', 'her', 'name', 'is', 'Lit', 'and', 'on', 'the', 'mat', 'she', 'loves', 'to', 'sit']
+
+->>> text = "Python Basics"
+->>> for i in text:
+->>>	text = text.lstrip(i)
+->>>	print(text)
+
+ython Basics
+thon Basics
+hon Basics
+on Basics
+n Basics
+ Basics
+Basics
+asics
+sics
+ics
+cs
+s
 ```
 
 **Program Examples**
-1. Segregate upper case alphabets, lower case alphabets, and non-alphabets in a string.
+1. Segregate upper case alphabets, lower case alphabets, and special characters in a string.
 
 ```diff
-name = "This is Python Basics course; it runs every Thursday."
+name = "This is Python Basics course; it runs every Thursday!."
 
 lower = ""
 upper = ""
@@ -838,50 +762,65 @@ Lower case alphabets: TPBT
 Special characters:     ;    .
 ```
 
-2. Print the word with the maximum length in a string.
+2. Print the word with the maximum number of alphabets in a string.
 
 ```diff
-name = """This is a very short paragraph which gives no useful information.
-The point of this statement is to only make the paragraph long. However,
+text = """This is a very short paragraph which gives no useful information! 
+The point of this statement is to only make the ""paragraph"" long :). However,
 it's time to end it here!"""
 
-higher = 0
-count = 0
-index = 0
+max_length = 0
 
-for i in name:
-    if (i.isupper() or i.islower()):
-        count = count + 1
-    else:
-        if (count > higher):
-            higher = count
-            word = name[index-count: index]
-        count = 0
-    index = index+1
+text = text.split(" ")
 
-print("The word '{0}' consists of maximum number of {1} characters".format(word,higher))
+for i in text:
+    count = 0
+    for j in i:
+        if (j.isalpha()):
+            count = count + 1
+    print(count)
+    if (count > max_length):
+        max_length = count
+        max_word = i
+
+print("{0} is the word with max. length {1}".format(max_word, max_length))
                  
-->>> The word 'information' consists of maximum number of 11 characters
+->>> information! is the word with max. length 11
 ```
+
+
+**Additional Functions**
+
+|Syntax |Description|
+|-----------------------------|------------------------------------------------------------------------------|
+|s.find(t,start, end) |Returns the leftmost position of t in s (or in the start:end slice of s ) or -1 if not found. Use str.rfind() to find the rightmost position. See also str.index()|
+|s.capitalize() |Returns a copy of str s with the first letter capitalized; see also the str.title() method
+|s.center(width,char)|Returns a copy of s centered in a string of length width padded with spaces or optionally with char (a string of length 1); see str.ljust() , str.rjust() , and str.format()__|
+|s.encode(encoding,err)|Returns a bytes object that represents the string using the default encoding or using the specified encoding and handling errors according to the optional err argument bytes |
+|s.endswith(x,start, end) |Returns True if s (or the start:end slice of s ) ends with str x or with any of the strings in tuple x ; otherwise, returns False . See also str.startswith(). |
+|s.expandtabs(size) | Returns a copy of s with tabs replaced with spaces in multiples of 8 or of size if specified| 
+|s.format(...) |Returns a copy of s formatted according to the given arguments. This method and its arguments are covered in the next subsection.|
+|s.isdecimal() |Returns True if s is nonempty and every character in s is a Unicode base 10 digit|
+|s.isidentifier() |Returns True if s is nonempty and is a valid identifier|
+|s.isnumeric() |Returns True if s is nonempty and every character in s is a numeric Unicode character such as a digit or fraction|
+|s.isprintable() |Returns True if s is empty or if every character in s is considered to be printable, including space, but not newline|
+|s.isspace() |Returns True if s is nonempty and every character in s is a whitespace character|
+|s.istitle() |Returns True if s is a nonempty title-cased string; see also str.title()|
+|s.isupper() |Returns True if str s has at least one uppercaseable character and all its uppercaseable characters are uppercase; see also str.islower()|
+|s.ljust(width,char) |Returns a copy of s left-aligned in a string of length width padded with spaces or optionally with char (a string of length 1). Use str.rjust() to right-align and str.center() to center. See also str.format()|
+|s.maketrans() | Companion of str.translate() ; see text for details|
+|s.partition(t) | Returns a tuple of three strings—the part of str s before the leftmost str t , t , and the part of s after t ; or if t isn’t in s returns s and two empty strings. Use str.rpartition() to partition on the rightmost occurrence of t .|
+|s.splitlines(f) | Returns the list of lines produced by splitting s on line terminators, stripping the terminators unless f is True|
+|s.startswith( x, start, end) | Returns True if s (or the start:end slice of s ) starts with str x or with any of the strings in tuple x ; otherwise, returns False . See also str.endswith() .|
+|s.title() | Returns a copy of s where the first letter of each word is uppercased and all other letters are lowercased; see str.istitle()|
+|s.translate() | Companion of str.maketrans() ; see text for details |
+|s.zfill(w) | Returns a copy of s , which if shorter than w is padded with leading zeros to make it w characters long|
+***
+
 
 **Programming Practice**
 
-6. Find out which of these pairs form anagrams: (**mars**, **arms**), (**rite**, **tire**), (**goods**, **dogs**),
-(**tan**, **train**)
-
-7. Which of the following words are palindromes: **racecar**, **malayalam**, **study**, **civic**, **garnish**, **paternal**, **noon** 
-
-8. ### two teams
-
-You have to divide all your crew members into 2 teams with the next rules: those who are elder than 40 y.o. or younger than 20, should be on the first ship and all the others - on the second. It will helps the young sailors gain the experience of the elder colleagues. The input data will be the dictionary where keys will be the surnames of the sailors and the values will be their ages. After the crew formatting, you should sort all of the sailors in the alphabetical order in the each list of surnames.
-Input: Dictionary with the sailors and their ages.
-Output: List of the lists with 2 teams.
-
-Example:
-```diff
-two_teams({
-    'Smith': 34,
-    'Wesson': 22,
-    'Coleman': 45,
-    'Abrahams': 19}) 
-```
+**7.** Below is a statement with unwanted non-alphabetic characters typed at the end. Write a Python program to truncate the unwanted characters. \
+**This is a very short paragraph which gives no useful information!**\
+**The point of this statement is to only make the ""paragraph"" long :).**\
+**However, it's time to end it here.!#$#$#$#!@*..&%(*)(*^@7#$#**
