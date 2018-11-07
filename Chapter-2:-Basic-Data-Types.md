@@ -708,13 +708,14 @@ Pto ais
 
 |Syntax |Description|
 |-----------------------------|------------------------------------------------------------------------------|
-|s.count(t,start, end)|Returns the number of occurrences of string t in string s (or in the start:end slice of s)|
-|s.index(t, start, end)| Returns the leftmost position of  t in s (or in the start:end slice of s ) or raises ValueError if not found. Use str.rindex() to search from the right. See str.find()|
-|s.lower() | Returns a lowercased copy of s ; see also str.upper()|
-|s.islower() |Returns True if s has at least one lowercaseable character and all its lowercaseable characters are lowercase; see also str.isupper()|
+|s.count(t,start, end)|Returns the number of occurrences of string **t** in string **s** (or in the start:end slice of **s**)|
+|s.index(t, start, end)| Returns the leftmost position of  **t** in **s** (or in the start:end slice of **s** ) or raises ValueError if not found. Use str.rindex() to search from the right.|
+|s.lower() | Returns a lowercased copy of **s** |
+|s.upper() | Returns an uppercased copy of **s**|
+|s.islower() |Returns True if all characters in **s** are in lowercase; returns False if there are no alphabets|
+|s.isupper() |Returns True if all characters in **s** are in uppercase; returns False if there are no alphabets|
 |s.strip(chars) | Returns a copy of s with leading and trailing whitespace (or the characters in str chars ) removed; str.lstrip() strips only at the start, and str.rstrip() strips only at the end|
 |s.swapcase() | Returns a copy of string s with uppercase characters lowercased and lowercase characters uppercased; see also str.lower() and str.upper()|
-|s.upper() | Returns an uppercased copy of s ; see also str.lower()|
 |s.isalpha() |Returns True if s is nonempty and every character in s is alphabetic|
 |s.replace(t, u, n) | Returns a copy of s with every (or a maximum of n if given) occurrences of string t replaced with string u|
 |s.split(t, n) |Returns a list of strings splitting at most n times on str t ; if n isn’t given, splits as many times as possible; if t isn’t given, splits on whitespace. Use str.rsplit() to split from the right—this makes a difference only if n is given and is less than the maximum number of splits possible.|
