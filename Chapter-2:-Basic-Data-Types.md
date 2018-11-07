@@ -712,13 +712,13 @@ Pto ais
 |s.index(t, start, end)| Returns the leftmost position of  **t** in **s** (or in the start:end slice of **s** ) or raises ValueError if not found. Use str.rindex() to search from the right.|
 |s.lower() | Returns a lowercased copy of **s** |
 |s.upper() | Returns an uppercased copy of **s**|
-|s.islower() |Returns True if all characters in **s** are in lowercase; returns False if there are no alphabets|
-|s.isupper() |Returns True if all characters in **s** are in uppercase; returns False if there are no alphabets|
-|s.strip(chars) | Returns a copy of s with leading and trailing whitespace (or the characters in str chars ) removed; str.lstrip() strips only at the start, and str.rstrip() strips only at the end|
-|s.swapcase() | Returns a copy of string s with uppercase characters lowercased and lowercase characters uppercased; see also str.lower() and str.upper()|
-|s.isalpha() |Returns True if s is nonempty and every character in s is alphabetic|
-|s.replace(t, u, n) | Returns a copy of s with every (or a maximum of n if given) occurrences of string t replaced with string u|
-|s.split(t, n) |Returns a list of strings splitting at most n times on str t ; if n isn’t given, splits as many times as possible; if t isn’t given, splits on whitespace. Use str.rsplit() to split from the right—this makes a difference only if n is given and is less than the maximum number of splits possible.|
+|s.islower() |Returns True if all alphabets in **s** are in lowercase; returns False otherwise; returns False if there are no alphabets|
+|s.isupper() |Returns True if all alphabets in **s** are in uppercase; returns False otherwise; returns False if there are no alphabets|
+|s.strip(chars) | Returns a copy of **s** with leading and trailing characters in string **chars** removed|
+|s.swapcase() | Returns a copy of string **s** with uppercase characters lowercased and lowercase characters uppercased|
+|s.isalpha() |Returns True if **s** is nonempty and every character in **s** is an alphabet|
+|s.replace(t, u, n) | Returns a copy of **s** with every (or a maximum of **n** if given) occurrences of string **t** replaced with string **u**|
+|s.split(t, n) |Returns a list of strings splitting at most **n** times on str t ; if n isn’t given, splits as many times as possible; if t isn’t given, splits on whitespace. Use str.rsplit() to split from the right—this makes a difference only if n is given and is less than the maximum number of splits possible.|
 |s.join(seq)| Returns the concatenation of every item in the sequence seq , with string s (which may be empty) between each one|
 |s.isalnum() |Returns True if s is nonempty and every character in s is alphanumeric|
 |s.isdigit() |Returns True if s is nonempty and every character in s is an ASCII digit|
@@ -778,19 +778,19 @@ special = ""
 
 for i in name:
     if (i.isupper()):
-        lower += i
+        lower = lower + i
+        lower = lower + ","
     elif (i.islower()):
-        upper += i
+        upper = upper + i
+        upper = upper + ","
     else:
-        special += i
+        special = special + i
+        special = special + ","
+
 
 print ("""Upper case alphabets: {0}
 Lower case alphabets: {1}
 Special characters: {2}""".format(upper, lower, special))
-
-- >>> Upper case alphabets: hisisythonasicscourseitrunseveryhursday
-Lower case alphabets: TPBT
-Special characters:     ;    .
 ```
 
 2. Print the word with the maximum number of alphabets in a string.
@@ -809,7 +809,7 @@ for i in text:
     for j in i:
         if (j.isalpha()):
             count = count + 1
-    print(count)
+    
     if (count > max_length):
         max_length = count
         max_word = i
