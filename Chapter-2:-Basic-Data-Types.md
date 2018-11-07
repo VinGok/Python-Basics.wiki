@@ -715,11 +715,8 @@ Pto ais
 |s.islower() |Returns True if all alphabets in **s** are in lowercase; returns False otherwise; returns False if there are no alphabets|
 |s.isupper() |Returns True if all alphabets in **s** are in uppercase; returns False otherwise; returns False if there are no alphabets|
 |s.strip(chars) | Returns a copy of **s** with leading and trailing characters in string **chars** removed|
-|s.swapcase() | Returns a copy of string **s** with uppercase characters lowercased and lowercase characters uppercased|
 |s.isalpha() |Returns True if **s** is nonempty and every character in **s** is an alphabet|
-|s.replace(t, u, n) | Returns a copy of **s** with every (or a maximum of **n** if given) occurrences of string **t** replaced with string **u**|
 |s.split(t, n) |Returns a list of strings splitting at most **n** times on str t ; if n isn’t given, splits as many times as possible; if t isn’t given, splits on whitespace. Use str.rsplit() to split from the right—this makes a difference only if n is given and is less than the maximum number of splits possible.|
-|s.join(seq)| Returns the concatenation of every item in the sequence seq , with string s (which may be empty) between each one|
 |s.isalnum() |Returns True if s is nonempty and every character in s is alphanumeric|
 |s.isdigit() |Returns True if s is nonempty and every character in s is an ASCII digit|
 
@@ -846,6 +843,9 @@ print("{0} is the word with max. length {1}".format(max_word, max_length))
 |s.title() | Returns a copy of s where the first letter of each word is uppercased and all other letters are lowercased; see str.istitle()|
 |s.translate() | Companion of str.maketrans() ; see text for details |
 |s.zfill(w) | Returns a copy of s , which if shorter than w is padded with leading zeros to make it w characters long|
+|s.swapcase() | Returns a copy of string **s** with uppercase characters lowercased and lowercase characters uppercased|
+|s.replace(t, u, n) | Returns a copy of **s** with every (or a maximum of **n** if given) occurrences of string **t** replaced with string **u**|
+|s.join(seq)| Returns the concatenation of every item in the sequence seq , with string s (which may be empty) between each one|
 ***
 
 
