@@ -716,7 +716,7 @@ Pto ais
 |s.isupper() |Returns True if all alphabets in **s** are in uppercase; returns False otherwise; returns False if there are no alphabets|
 |s.strip(chars) | Returns a copy of **s** with leading and trailing characters in string **chars** removed|
 |s.isalpha() |Returns True if **s** is nonempty and every character in **s** is an alphabet|
-|s.split(t, n) |Returns a list of strings splitting at most **n** times on str t ; if n isn’t given, splits as many times as possible; if t isn’t given, splits on whitespace. Use str.rsplit() to split from the right—this makes a difference only if n is given and is less than the maximum number of splits possible.|
+|s.split(t, n) |Returns a list of strings splitting at most **n** times on string **t** ; if **n** isn’t given, splits as many times as possible; if **t** isn’t given, splits on whitespace.|
 |s.isalnum() |Returns True if s is nonempty and every character in s is alphanumeric|
 |s.isdigit() |Returns True if s is nonempty and every character in s is an ASCII digit|
 
