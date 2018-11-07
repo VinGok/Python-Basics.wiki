@@ -563,17 +563,22 @@ Python Basics
 ->>> id(a)
 ``` 
 
+***
+
 **ASCII representation**: How computer understands characters in a string? 
 
 Every character (numeric and non-numeric) is represented using a number.
 
-|Character |ASCII Code|Character |ASCII|
-|------------|-------------------------|------------|-------------------------|
+|Character |ASCII Code|Character |ASCII Code|
+|------------|-----------|------------|---------------|
 |A |65| a | 97|
 |B |66| b | 98|
 |C |67| c | 99|
-|: |:| : | :|
-|Z |90| z | 122|
+|: |:| : | :| 
+|Z |90| z | 122|:|
+| ! | 33| " | 34|
+| # | 35|  $| 36|
+|: |:| : | :| 
 
 ```diff
 ->>> print(ord('A'))
@@ -606,14 +611,17 @@ for i in text:
 print("Number of upper-case characters is ", count)
 ```
 
-**String Encoding example**: Write a program to accept a user-input character and output a character with ASCII code 50 higher than the user-input character.
+**String Encoding example**: Write a program to accept a user-input string and output the string in which each character has an ASCII code 15 higher than the corresponding character in  user-input string.
 
 ```diff
-input_char = input("Enter the character: ")
-output_char = chr(ord(input_char)+50)
-print("Output character is ", output_char)
-``` 
+input_string = input("Enter the string: ")
+output_string = ""
 
+for i in input_string:
+    output_string = output_string + chr(ord(i)+15)
+
+print("Output string is ", output_string)
+``` 
 
 **Programming Practice:**
 
@@ -702,7 +710,6 @@ Pto ais
 |-----------------------------|------------------------------------------------------------------------------|
 |s.count(t,start, end)|Returns the number of occurrences of string t in string s (or in the start:end slice of s)|
 |s.index(t, start, end)| Returns the leftmost position of  t in s (or in the start:end slice of s ) or raises ValueError if not found. Use str.rindex() to search from the right. See str.find()|
-|s.join(seq)| Returns the concatenation of every item in the sequence seq , with string s (which may be empty) between each one|
 |s.lower() | Returns a lowercased copy of s ; see also str.upper()|
 |s.islower() |Returns True if s has at least one lowercaseable character and all its lowercaseable characters are lowercase; see also str.isupper()|
 |s.strip(chars) | Returns a copy of s with leading and trailing whitespace (or the characters in str chars ) removed; str.lstrip() strips only at the start, and str.rstrip() strips only at the end|
@@ -711,6 +718,7 @@ Pto ais
 |s.isalpha() |Returns True if s is nonempty and every character in s is alphabetic|
 |s.replace(t, u, n) | Returns a copy of s with every (or a maximum of n if given) occurrences of string t replaced with string u|
 |s.split(t, n) |Returns a list of strings splitting at most n times on str t ; if n isn’t given, splits as many times as possible; if t isn’t given, splits on whitespace. Use str.rsplit() to split from the right—this makes a difference only if n is given and is less than the maximum number of splits possible.|
+|s.join(seq)| Returns the concatenation of every item in the sequence seq , with string s (which may be empty) between each one|
 |s.isalnum() |Returns True if s is nonempty and every character in s is alphanumeric|
 |s.isdigit() |Returns True if s is nonempty and every character in s is an ASCII digit|
 
