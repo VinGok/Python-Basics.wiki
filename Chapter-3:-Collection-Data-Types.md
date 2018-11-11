@@ -18,10 +18,6 @@ Tuples are collection of one or more object references. Tuples are immutable. It
 ->>> type(t1)
 <class 'tuple'>
 
-->>> name = "python",
-->>> print(name, type(name))
-('python',) <class 'tuple'>
-
 ->>> name= (28.6, "python", 23, 'basics')
 ->>> for i in name:
 	print(i, type(i))
@@ -33,12 +29,6 @@ basics <class 'str'>
 
 ->>> name[0] = name[0] + 10
 TypeError: 'tuple' object does not support item assignment
-
-->>> name.count("basics")
-1
-
-->>> name.index("python")
-1
 
 ->>> name += ("Thursday",)
 ->>> print(name)
@@ -57,10 +47,17 @@ TypeError: 'tuple' object does not support item assignment
 
 ->>> name1 = ('python', 'basics')
 ->>> name2 = ('runs', 'every', 'Thursday')
-->>> name1 += name2
+->>> name1 = name1 + name2
 ->>> print(name1)
 ('python', 'basics', 'runs', 'every', 'Thursday')
 ```
+
+**Methods:**
+
+|Syntax |Description|
+|----------------------|-------------------------------------------------------------------|
+|T.index(x) |Returns the index of item **x** in tuple **T**|
+|L.count(x) |Returns the number of times item **x** occurs in tuple **T**|
 
 **Examples:**
 
