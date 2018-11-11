@@ -44,14 +44,6 @@ TypeError: 'tuple' object does not support item assignment
 ->>> print(name)
 (28.6, "python", 23, 'basics', 'Thursday')
 
-->>> print(name*2)
-(28.6, "python", 23, 'basics', 'Thursday', 28.6, "python", 23, 'basics', 'Thursday')
-
-->>> for (x, y, z) in ((1, 1, "A"), (2, 4,"B")):
-->>>	print(x,y,z)
-	
-1 1 A
-2 4 B
 
 ->>> things = (1, -7.5, ("pea", (5, "Xyz"), "queue"))
 ->>> things[2][1][1][2]
@@ -68,12 +60,31 @@ TypeError: 'tuple' object does not support item assignment
 ->>> name1 += name2
 ->>> print(name1)
 ('python', 'basics', 'runs', 'every', 'Thursday')
-
-->>> course = "Python basics"
-->>> print(tuple(course))
-('P', 'y', 't', 'h', 'o', 'n', ' ', 'b', 'a', 's', 'i', 'c', 's')
-
 ```
+
+**Examples:**
+
+Count the number of tuple elements that consist of only alphabets.\
+**tuple_example**= (12, 13.45, 'JCU', 'www.Books12.com', 'PrF', 'Science')
+
+> tuple_example= ('12', '13.45', 'JCU', 'www.Books12.com', 'PrF', 'Science')
+> count = 0
+
+> for i in tuple_example:
+>     if i.isalpha():
+>         count = count + 1
+
+> print(count)
+
+Output the element-wise addition of individual digits present in each element of non-alphabetic characters in each element. ('Science!', '').\
+
+
+***
+
+**Programming Examples:**
+
+**1.** Count the number of special characters present in each element ('')
+
 
 ***
 
