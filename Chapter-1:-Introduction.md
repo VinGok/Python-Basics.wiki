@@ -11,7 +11,7 @@
 **2.** **Homework**: 
 - 2-3 programming homeworks per week; 2 weeks of deadline for each week's tasks
 - All homeworks (except challenge) should be mandatorily submitted. 
-- Homework submissions carry credits, and count significantly towards final grade (at least 25%). Each will be graded on a scale of 10; a minimum of 5 on 10 is necessary for acceptance. Three attempts for submission; subsequent submissions will be graded on a lower scale.
+- Homework submissions carry credits, and count significantly towards final grade (at least 25%). Three attempts for submission; subsequent submissions will be graded on a lower scale - first on 10, second on 8, and last on 5.
 - Discussions allowed, but we are intolerant towards malpractice.
 - Submissions through [elearning.jcu.cz](https://elearning.jcu.cz).
 - **Challenge Assignment** - To be attempted individually; successful candidates will get an exemption from attending classes and submitting other homeworks; can appear directly for the examination!
