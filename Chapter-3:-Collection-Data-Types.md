@@ -19,25 +19,23 @@ Tuples are collection of one or more object references. Tuples are immutable. It
 <class 'tuple'>
 
 ->>> name= (28.6, "python", 23, 'basics')
-->>> for i in name:
-	print(i, type(i))
-
-28.6 <class 'float'>
-python <class 'str'>
-23 <class 'int'>
-basics <class 'str'>
+->>> print(name[:], name[::-1])
+(28.6, "python", 23, 'basics') ('basics', 23, "python", 28.6)
 
 ->>> name[0] = name[0] + 10
 TypeError: 'tuple' object does not support item assignment
 
+->>> name= (28.6, "python", 23, 'basics')
 ->>> name += ("Thursday",)
 ->>> print(name)
 (28.6, "python", 23, 'basics', 'Thursday')
 
-
 ->>> things = (1, -7.5, ("pea", (5, "Xyz"), "queue"))
 ->>> things[2][1][1][2]
 'z'
+
+->>> print(len(things))
+3
 
 ->>> for i in things:
 ->>>     print(i)
@@ -64,24 +62,24 @@ TypeError: 'tuple' object does not support item assignment
 Count the number of tuple elements that consist of only alphabets.\
 **tuple_example**= (12, 13.45, 'JCU', 'www.Books12.com', 'PrF', 'Science')
 
-> tuple_example= ('12', '13.45', 'JCU', 'www.Books12.com', 'PrF', 'Science')
-> count = 0
-
-> for i in tuple_example:
->     if i.isalpha():
->         count = count + 1
-
+> tuple_example= ('12', '13.45', 'JCU', 'www.Books12.com', 'PrF', 'Science')\
+> count = 0\
+> for i in tuple_example:\
+>     if i.isalpha():\
+>         count = count + 1\
 > print(count)
 
-Output the element-wise addition of individual digits present in each element of non-alphabetic characters in each element. ('Science!', '').\
+Add all the float elements present in (('forest', 13.34), (True, False, 12.56), (True, 'random', 'string', 10.00))
+
 
 
 ***
 
 **Programming Examples:**
 
-**1.** Count the number of special characters present in each element ('')
+**1.** Output the count of each element in the tuple  
 
+**2.** Remove all repeated elements from the tuple 
 
 ***
 
