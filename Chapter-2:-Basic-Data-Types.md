@@ -764,7 +764,8 @@ s
 ```
 
 **Program Examples**
-1. Segregate upper case alphabets, lower case alphabets, and special characters in a string.
+
+**1.** Segregate upper case alphabets, lower case alphabets, and special characters in a string.
 
 ```diff
 name = "This is Python Basics course; it runs every Thursday!."
@@ -785,12 +786,10 @@ for i in name:
         special = special + ","
 
 
-print ("""Upper case alphabets: {0}
-Lower case alphabets: {1}
-Special characters: {2}""".format(upper, lower, special))
+print ("""Upper case alphabets: {0} \n Lower case alphabets: {1} \n Special characters: {2}""".format(upper, lower, special))
 ```
 
-2. Print the word with the maximum number of alphabets in a string.
+**2.** Print the word with the maximum number of alphabets in a string.
 
 ```diff
 text = """This is a very short paragraph which gives no useful information! 
@@ -816,6 +815,23 @@ print("{0} is the word with max. length {1}".format(max_word, max_length))
 ->>> information! is the word with max. length 11
 ```
 
+**3.** Rectify the incorrect format of the following statement - **This is a nice morning. we would like to explore. today's weather is great!**
+
+```diff
+s = "This is a nice morning. we would like to explore. today's weather is great!"
+new = ""
+
+i = s.split(". ")
+
+for j in i:
+    if (j[0].islower()):
+        new = new + j[0].upper() + j[1:] + ". "
+    else:
+        new = new + j + ". "
+    
+new = new.rstrip(". ")
+print(new)
+```
 
 **Additional Functions**
 
