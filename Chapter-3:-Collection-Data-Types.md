@@ -42,12 +42,6 @@ TypeError: 'tuple' object does not support item assignment
 1
 -7.5
 ('pea', (5, 'Xyz'), 'queue')
-
-->>> name1 = ('python', 'basics')
-->>> name2 = ('runs', 'every', 'Thursday')
-->>> name1 = name1 + name2
-->>> print(name1)
-('python', 'basics', 'runs', 'every', 'Thursday')
 ```
 
 **Methods:**
@@ -59,27 +53,37 @@ TypeError: 'tuple' object does not support item assignment
 
 **Examples:**
 
-Count the number of tuple elements that consist of only alphabets.\
-**tuple_example**= (12, 13.45, 'JCU', 'www.Books12.com', 'PrF', 'Science')
+**1.** Count the number of tuple elements that consist of only alphabets.\
+**tuple_example**= ('12', '13.45', 'JCU', 'www.Books12.com', 'PrF', 'Science')
 
-> tuple_example= ('12', '13.45', 'JCU', 'www.Books12.com', 'PrF', 'Science')\
-> count = 0\
-> for i in tuple_example:\
->     if i.isalpha():\
->         count = count + 1\
-> print(count)
+```diff
+tuple_example= ('12', '13.45', 'JCU', 'www.Books12.com', 'PrF', 'Science')\
+count = 0\
+for i in tuple_example:\
+    if i.isalpha():\
+        count = count + 1\
+print(count)
+```
 
-Add all the float elements present in (('forest', 13.34), (True, False, 12.56), (True, 'random', 'string', 10.00))
+**2.** Add all the float elements present in (('forest', 13.34), (True, False, 12.56), (True, 'random', 'string', 10.00))
 
+```diff
+name = (('forest', 13.34), (True, False, 12.56), (True, 'random', 'string', 10.00))
+sum_float = 0
 
+for i in name:
+    sum_float = sum_float + i[-1]
+
+print(sum_float)
+```
 
 ***
 
 **Programming Examples:**
 
-**1.** Output the count of each element in the tuple  
+**1.** Remove a user-input element from the tuple **(12, 12.25, 14.1, -67)**. If the element is not present, prompt the user to enter existing element.
 
-**2.** Remove all repeated elements from the tuple 
+**2.** Extract the character **S** from the tuple (1, 2, (34, 12.36, "wheat", (1, ("WEST"), "box")))
 
 ***
 
