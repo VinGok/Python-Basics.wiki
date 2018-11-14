@@ -42,6 +42,9 @@ TypeError: 'tuple' object does not support item assignment
 1
 -7.5
 ('pea', (5, 'Xyz'), 'queue')
+
+->>> tuple("Python")
+('P', 'y', 't', 'h', 'o', 'n')
 ```
 
 **Methods:**
@@ -83,7 +86,7 @@ print(sum_float)
 
 **1.** Remove a user-input element from the tuple **(12, 12.25, 14.1, -67)**. If the element is not present, prompt the user to enter existing element.
 
-**2.** Extract the character **S** from the tuple (1, 2, (34, 12.36, "wheat", (1, ("WEST"), "box")))
+**2.** Extract the character **S** from the tuple **(1, 2, (34, 12.36, "wheat", (1, ("WEST",), "box")))**
 
 ***
 
