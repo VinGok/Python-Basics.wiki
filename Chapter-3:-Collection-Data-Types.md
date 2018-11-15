@@ -84,14 +84,13 @@ print(sum_float)
 
 **Programming Examples:**
 
-**1.** Remove a user-input element from the tuple **(12, 12.25, 14.1, -67)**. If the element is not present, prompt the user to enter existing element.
-
-**2.** Extract the character **S** from the tuple **(1, 2, (34, 12.36, "wheat", (1, ("WEST",), "box")))**
+**1.** Extract the character **S** from the tuple **(1, 2, (34, 12.36, "wheat", (1, ("WEST",), "box")))**
 
 ***
 
 ## Lists
-Lists are collection of one or more object references. Lists are mutable. It means items can be added, replaced, modified, and deleted. Tuples preserve the order of the items.
+
+Lists are collections of one or more heterogeneous object references. Lists are mutable. It means items can be added, replaced, and deleted. Tuples preserve the order of the items.
 
 ```diff
 ->>> things = [1, 2, 'a', 'b']
@@ -101,12 +100,30 @@ Lists are collection of one or more object references. Lists are mutable. It mea
 ->>> course = "Python basics"
 ->>> print(list(course))
 ['P', 'y', 't', 'h', 'o', 'n', ' ', 'b', 'a', 's', 'i', 'c', 's']
+
+->>> a = [1, 2, 3, "python"]
+->>> a[3] = "basics"
+->>> print(a)
+[1, 2, 3, 'basics']
+
+->>> b = [1, 2, 3, 'basics', (-6.88, "biology", "genomics", False), "nature"]
+->>> print(b[4][1][6])
+'y'
+
+->>> b[4][1].strip('goly')
+'bi'
+
+->>> b = [1, 2, 3, 'basics', (-6.88, "biology", "genomics", False), "nature"]
+->>> b = b + ["science"]
+->>> print(b)
+[1, 2, 3, 'basics', (-6.88, 'biology', 'genomics', False), 'nature', 'science']
 ```
 ## List Operations
 
 |Syntax |Description|
 |----------------------|-------------------------------------------------------------------|
-|L.append(x) |Appends item **x** to the end of list **L**|
+|L.append(x) |Adds item **x** as a whole to the end of list **L**|
+|L.extend(x) |Adds Level-1 elements of item **x** individually to the end of list **L** (equivalent to operation **+**)|
 |L.count(x) |Returns the number of times item **x** occurs in list **L**|
 |L.index(x,start,end) |Returns the index position of the leftmost occurrence of item **x** in list **L** (or in the start:end slice of **L** ); otherwise, raises a ValueError exception|
 |L.insert(i, x) |Inserts item **x** into list **L** at index position integer **i**|
