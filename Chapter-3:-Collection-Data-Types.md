@@ -128,10 +128,9 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 |L.index(x,start,end) |Returns the index position of the leftmost occurrence of item **x** in list **L** (or in the start:end slice of **L** ); otherwise, raises a ValueError exception|
 |L.insert(i, x) |Inserts item **x** into list **L** at index position integer **i**|
 |L.pop() |Returns and removes the rightmost item of list **L**|
-|L.pop(i) |Returns and removes the item at index position integer **i** in **L**|
 |L.remove(x) |Removes the leftmost occurrence of item **x** from list **L** , or raises a ValueError exception if **x** is not found|
-|L.reverse() |Reverses list **L** in-place at the second level of hierarchy|
-|L.sort(...) |Sorts list **L** in-place; this method accepts the same key and reverse optional arguments as the built-in sorted()|
+|L.reverse() |Reverses list **L** in-place at Level-1 of hierarchy|
+|L.sort(key = , reverse = ) |Sorts list **L** in-place; **key** argument specifies the rule for sorting, **reverse** specifies ascending or descending order|
 
 ```diff
 ->>> course = ["Python basics"]
@@ -188,9 +187,6 @@ ValueError: ['Python advanced'] is not in list
 [['Python advanced'], 'Python basics']
 ```
 
-## List Comprehensions
-Lists allow us to convert programs with multiple lines into a brief single-line code!
-
 Example: Print all even integers from 1 to 20 
 ```diff
 ->>> i = []
@@ -199,30 +195,6 @@ Example: Print all even integers from 1 to 20
 ->>>		 i.append(j)
 ->>> print(i)
 [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
-
-## Using list comprehensions
-->>> i = [j for j in range (1, 21) if (j%2==0)]
-->>> print(i)
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
-```
-
-Other examples:
-
-```diff
-->>> b=[chr(i) for i in range(ord("A"),ord("Z"))]
-->>> print(b)
-['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
-'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y']
-
-->>> b=[chr(i) for i in range(ord("A"),ord("Z")+1)]
-->>> print(b)
-['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
-'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
-
-->>> b.reverse()
-->>> print(b)
-['Z', 'Y', 'X', 'W', 'V', 'U', 'T', 'S', 'R', 'Q', 'P', 'O', 'N', 'M', 'L', 'K',
-'J', 'I', 'H', 'G', 'F', 'E', 'D', 'C', 'B', 'A']
 ```
 
 ***
