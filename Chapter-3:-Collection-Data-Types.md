@@ -102,6 +102,17 @@ for i, j in user_email:
 
 **1.** Extract the character **S** from the tuple **(1, 2, (34, 12.36, "wheat", (1, ("WEST",), "box")))**
 
+**2.** Given the below tuple containing the company and it's corresponding yearly profit (in million units). Add the profits of all companies whose names begin with the same alphabet, and print the alphabet-wise profits.
+ 
+**(('Google', 10.6), ('quora', 0.6), ('Microsoft', 6.89), ('alibaba', 2.54), ('Amazon', 9.6), ('godrej', 6.76), ('Moneta', 2.32), ('BMW', 22.6))**
+
+**Expected Output:**
+
+G: 17.36\
+Q: 0.6\
+M: 9.21\
+A: 12.14\
+B: 22.6
 ***
 
 ## Lists
