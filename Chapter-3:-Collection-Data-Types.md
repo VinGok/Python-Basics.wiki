@@ -80,6 +80,22 @@ for i in name:
 print(sum_float)
 ```
 
+**3.** Print the username and email id of each student in the below list.\
+ahmedr00 ahmedr00@prf.jcu.cz), (attarb00, attarb00@prf.jcu.cz), (badicm00, badicm00@prf.jcu.cz), (behlul00, behlul00@prf.jcu.cz), (brabej08, brabej08@prf.jcu.cz)) 
+
+```diff
+user_email = (("ahmedr00", "ahmedr00@prf.jcu.cz"), ("attarb00", "attarb00@prf.jcu.cz"), ("badicm00", "badicm00@prf.jcu.cz"), ("behlul00", "behlul00@prf.jcu.cz"), ("brabej08", "brabej08@prf.jcu.cz")) 
+
+for i in user_email:
+    print("User name is {0} and email id is {1}".format(i[0],i[1]))
+```
+
+```diff
+user_email = (("ahmedr00", "ahmedr00@prf.jcu.cz"), ("attarb00", "attarb00@prf.jcu.cz"), ("badicm00", "badicm00@prf.jcu.cz"), ("behlul00", "behlul00@prf.jcu.cz"), ("brabej08", "brabej08@prf.jcu.cz")) 
+
+for i, j in user_email:
+    print("User name is {0} and email id is {1}".format(i,j))
+```
 ***
 
 **Programming Examples:**
