@@ -60,11 +60,11 @@ TypeError: 'tuple' object does not support item assignment
 **tuple_example**= ('12', '13.45', 'JCU', 'www.Books12.com', 'PrF', 'Science')
 
 ```diff
-tuple_example= ('12', '13.45', 'JCU', 'www.Books12.com', 'PrF', 'Science')\
-count = 0\
-for i in tuple_example:\
-    if i.isalpha():\
-        count = count + 1\
+tuple_example= ('12', '13.45', 'JCU', 'www.Books12.com', 'PrF', 'Science')
+count = 0
+for i in tuple_example:
+    if i.isalpha():
+        count = count + 1
 print(count)
 ```
 
@@ -81,7 +81,14 @@ print(sum_float)
 ```
 
 **3.** Print the username and email id of each student in the below list.\
-ahmedr00 ahmedr00@prf.jcu.cz), (attarb00, attarb00@prf.jcu.cz), (badicm00, badicm00@prf.jcu.cz), (behlul00, behlul00@prf.jcu.cz), (brabej08, brabej08@prf.jcu.cz)) 
+
+|Username |email|
+|----------------------|-------------------------------------------------------------------|
+|ahmedr00| ahmedr00@prf.jcu.cz|
+|attarb00| attarb00@prf.jcu.cz|
+|badicm00| badicm00@prf.jcu.cz|
+|behlul00| behlul00@prf.jcu.cz|
+|brabej08| brabej08@prf.jcu.cz| 
 
 ```diff
 user_email = (("ahmedr00", "ahmedr00@prf.jcu.cz"), ("attarb00", "attarb00@prf.jcu.cz"), ("badicm00", "badicm00@prf.jcu.cz"), ("behlul00", "behlul00@prf.jcu.cz"), ("brabej08", "brabej08@prf.jcu.cz")) 
@@ -234,120 +241,7 @@ Example: Print all even integers from 1 to 20
 
 ***
 
-## Copying Data Types
-Assigning a value to a variable is nothing but binding the variable to the reference. There are three different types of copying in Python.
-**Assignment** 
-- binds the copy to the same reference
-- the reference may or may not change depending on the operation
-```diff
-## Assignment operation without change of reference
-->>> parent = [1, 2, 3]
-->>> child = parent
-->>> print (parent, child)
-[1, 2, 3] [1, 2, 3]
 
-->>> child.append(4)
-->>> print (child, parent)
-[1, 2, 3, 4] [1, 2, 3, 4] 
-
-->>> parent.append(5)
-->>> print (child, parent)
-[1, 2, 3, 4, 5] [1, 2, 3, 4, 5]
-
-->>> del parent
-->>> print (child)
-[1, 2, 3, 4, 5] 
-
-## Assignment operation with change of reference
-->>> a = 5
-->>> b = a
-->>> a = a + 3
-->>> print(a, b)
-8  5
-```
-
-**Shallow copy** 
-- one level deeper copying than assignment
-- copies the reference for child objects
-- slicing is nothing but shallow copying
-```diff
-## Modifying a list of lists
-->>> import copy
-->>> a = [[1,2,3],[4,5,6],7,8]
-->>> b = copy.copy(a)
-->>> print(a)
-[[1, 2, 3], [4, 5, 6], 7, 8]
-
-->>> print(b)
-[[1, 2, 3], [4, 5, 6], 7, 8]
-
-->>> a[0].append(9)
-->>> print(a)
-[[1, 2, 3, 9], [4, 5, 6], 7, 8]
-
-->>> print(b)
-[[1, 2, 3, 9], [4, 5, 6], 7, 8]
-
-
-## Append an item to a list
-->>> a = [[1,2,3],[4,5,6],7,8]
-->>> b = copy.copy(a)
-->>> print(a)
-[[1, 2, 3], [4, 5, 6], 7, 8]
-
-->>> print(b)
-[[1, 2, 3], [4, 5, 6], 7, 8]
-
-->>> a.append(9)
-->>> print(a)
-[[1, 2, 3], [4, 5, 6], 7, 8, 9]
-
-->>> print(b)
-[[1, 2, 3], [4, 5, 6], 7, 8]
-
-## Append tuple
-->>> a = [(1,2,3),[4,5,6],7,8]
-->>> b = copy.copy(a)
-->>> print(a)
-[(1, 2, 3), [4, 5, 6], 7, 8]
-
-->>> print(b)
-[(1, 2, 3), [4, 5, 6], 7, 8]
-
-->>> a[0] = a[0] + (9,10)
-->>> print(a)
-[(1, 2, 3, 9, 10), [4, 5, 6], 7, 8]
-
-->>> print(b)
-[(1, 2, 3), [4, 5, 6], 7, 8]
-```
-
-**Deep copy** 
-- one level deeper copying than shallow copy
-- creates new copy of the data; changes in a variable have no influence on the other
-```diff
-## Deep copy operation
-->>> import copy
-->>> a = [[1,2,3],[4,5,6],7,8]
-->>> b = copy.deepcopy(a)
-->>> print(a)
-[[1, 2, 3], [4, 5, 6], 7, 8]
-
-->>> print(b)
-[[1, 2, 3], [4, 5, 6], 7, 8]
-
-->>> a[0].append(9)
-->>> print(a)
-[[1, 2, 3, 9], [4, 5, 6], 7, 8]
-
-->>> print(b)
-[[1, 2, 3], [4, 5, 6], 7, 8] 
-```
-
-**Note**:
-- Shallow and deep copies give different outcomes only in case of compound objects like list of lists. For simple lists they generate the same outcome.
-- For simple objects (like lists), use assignment when you need the change in one to reflect on the other; otherwise use shallow copy. For compound objects, use shallow copy when you need change in one to reflect on the other; otherwise use deep copy.
-***
 
 ## Sets
 
@@ -511,6 +405,121 @@ y corresponds to 2
 **store_3** = [{'Apple': 1200, 'Pear': 1187, 'Peach': 600}, {'Potato': 1100, 'Tomato': 4200}]
 
 
+***
+
+## Copying Data Types
+Assigning a value to a variable is nothing but binding the variable to the reference. There are three different types of copying in Python.
+**Assignment** 
+- binds the copy to the same reference
+- the reference may or may not change depending on the operation
+```diff
+## Assignment operation without change of reference
+->>> parent = [1, 2, 3]
+->>> child = parent
+->>> print (parent, child)
+[1, 2, 3] [1, 2, 3]
+
+->>> child.append(4)
+->>> print (child, parent)
+[1, 2, 3, 4] [1, 2, 3, 4] 
+
+->>> parent.append(5)
+->>> print (child, parent)
+[1, 2, 3, 4, 5] [1, 2, 3, 4, 5]
+
+->>> del parent
+->>> print (child)
+[1, 2, 3, 4, 5] 
+
+## Assignment operation with change of reference
+->>> a = 5
+->>> b = a
+->>> a = a + 3
+->>> print(a, b)
+8  5
+```
+
+**Shallow copy** 
+- one level deeper copying than assignment
+- copies the reference for child objects
+- slicing is nothing but shallow copying
+```diff
+## Modifying a list of lists
+->>> import copy
+->>> a = [[1,2,3],[4,5,6],7,8]
+->>> b = copy.copy(a)
+->>> print(a)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+->>> a[0].append(9)
+->>> print(a)
+[[1, 2, 3, 9], [4, 5, 6], 7, 8]
+
+->>> print(b)
+[[1, 2, 3, 9], [4, 5, 6], 7, 8]
+
+
+## Append an item to a list
+->>> a = [[1,2,3],[4,5,6],7,8]
+->>> b = copy.copy(a)
+->>> print(a)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+->>> a.append(9)
+->>> print(a)
+[[1, 2, 3], [4, 5, 6], 7, 8, 9]
+
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+## Append tuple
+->>> a = [(1,2,3),[4,5,6],7,8]
+->>> b = copy.copy(a)
+->>> print(a)
+[(1, 2, 3), [4, 5, 6], 7, 8]
+
+->>> print(b)
+[(1, 2, 3), [4, 5, 6], 7, 8]
+
+->>> a[0] = a[0] + (9,10)
+->>> print(a)
+[(1, 2, 3, 9, 10), [4, 5, 6], 7, 8]
+
+->>> print(b)
+[(1, 2, 3), [4, 5, 6], 7, 8]
+```
+
+**Deep copy** 
+- one level deeper copying than shallow copy
+- creates new copy of the data; changes in a variable have no influence on the other
+```diff
+## Deep copy operation
+->>> import copy
+->>> a = [[1,2,3],[4,5,6],7,8]
+->>> b = copy.deepcopy(a)
+->>> print(a)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8]
+
+->>> a[0].append(9)
+->>> print(a)
+[[1, 2, 3, 9], [4, 5, 6], 7, 8]
+
+->>> print(b)
+[[1, 2, 3], [4, 5, 6], 7, 8] 
+```
+
+**Note**:
+- Shallow and deep copies give different outcomes only in case of compound objects like list of lists. For simple lists they generate the same outcome.
+- For simple objects (like lists), use assignment when you need the change in one to reflect on the other; otherwise use shallow copy. For compound objects, use shallow copy when you need change in one to reflect on the other; otherwise use deep copy.
 ***
 
 **Iterables and Iterators**
