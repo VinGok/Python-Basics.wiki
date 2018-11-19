@@ -47,7 +47,7 @@ TypeError: 'tuple' object does not support item assignment
 ('P', 'y', 't', 'h', 'o', 'n')
 ```
 
-**Methods:**
+**Tuple Methods:**
 
 |Syntax |Description|
 |----------------------|-------------------------------------------------------------------|
@@ -80,7 +80,7 @@ for i in name:
 print(sum_float)
 ```
 
-**3.** Print the username and email id of each student in the below list.\
+**3.** Print the username and email id of each student in the below table.\
 
 |Username |email|
 |----------------------|-------------------------------------------------------------------|
@@ -152,19 +152,20 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 ->>> print(b)
 [1, 2, 3, 'basics', (-6.88, 'biology', 'genomics', False), 'nature', 'science']
 ```
-## List Operations
+
+**List Methods**
 
 |Syntax |Description|
 |----------------------|-------------------------------------------------------------------|
 |L.append(x) |Adds item **x** as a whole to the end of list **L**|
-|L.extend(x) |Adds Level-1 elements of item **x** individually to the end of list **L** (equivalent to operation **+**)|
-|L.count(x) |Returns the number of times item **x** occurs in list **L**|
-|L.index(x,start,end) |Returns the index position of the leftmost occurrence of item **x** in list **L** (or in the start:end slice of **L** ); otherwise, raises a ValueError exception|
+|L.extend(x) |Adds level-1 elements of item **x** individually to the end of list **L** (equivalent to operation **+**)|
+|L.count(x) |Returns the number of times item **x** occurs in list **L** at level-1|
+|L.index(x,start,end) |Returns the index position of the leftmost occurrence of item **x** in list **L** (or in the start:end slice of **L** ) at level-1; otherwise, raises a ValueError exception|
 |L.insert(i, x) |Inserts item **x** into list **L** at index position integer **i**|
-|L.pop() |Returns and removes the rightmost item of list **L**|
-|L.remove(x) |Removes the leftmost occurrence of item **x** from list **L** , or raises a ValueError exception if **x** is not found|
-|L.reverse() |Reverses list **L** in-place at Level-1 of hierarchy|
-|L.sort(key = , reverse = ) |Sorts list **L** in-place; **key** argument specifies the rule for sorting, **reverse** specifies ascending or descending order|
+|L.pop() |Returns and removes the rightmost item of list **L** at level-1|
+|L.remove(x) |Removes the leftmost occurrence of item **x** from list **L** at level-1, or raises a ValueError exception if **x** is not found|
+|L.reverse() |Reverses list **L** in-place at level-1|
+|L.sort(key = , reverse = ) |Sorts list **L** in-place at level-1; **key** argument specifies the rule for sorting, **reverse** specifies ascending or descending order. Both **key** and **reverse** are optional|
 
 ```diff
 ->>> course = ["Python basics"]
@@ -177,27 +178,28 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 ->>> print(course)
 ['Python basics', ['Python advanced', 'runs every Friday']]
 
+->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
 ->>> course.count('P')
 0
 
-->>> course.count("Python Basics")
-ValueError: 'Python Basics' is not in list
+->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
+->>> course.count("Python advanced")
+0
 
+->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
 ->>> course.count("Python basics")
 1
 
-->>> course.index("Python advanced")
-ValueError: 'Python advanced' is not in list
-
-->>> course.index(["Python advanced"])
+->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
+->>> course[1].count("Python advanced")
 1
 
-->>> course.index(["Python advanced"],0,1)
-ValueError: ['Python advanced'] is not in list
-
+->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
 ->>> course.insert(1, 'runs every Thursday')
-['Python basics', 'runs every Thursday', ['Python advanced']]
+->>> print(course)
+['Python basics', 'runs every Thursday', ['Python advanced', 'runs every Friday']]
 
+->>> course = ['Python basics', 'runs every Thursday', ['Python advanced', 'runs every Friday']]
 ->>> len(course)
 3
 
@@ -205,43 +207,60 @@ ValueError: ['Python advanced'] is not in list
 13
 
 ->>> len(course[2])
-1
+2
 
 ->>> len(course[2][0])
 15
 
+->>> course = ['Python basics', 'runs every Thursday', ['Python advanced', 'runs every Friday']]
 ->>> course.reverse()
 ->>> print(course)
-[['Python advanced'], 'runs every Thursday', 'Python basics']
+[['Python advanced', 'runs every Friday'], 'runs every Thursday', 'Python basics']
 
-## delete list entries
-->>> course = [['Python advanced'], 'runs every Thursday', 'Python basics']
-->>> del course[1]
+->>> course[0].reverse()
 ->>> print(course)
-[['Python advanced'], 'Python basics']
+[['runs every Friday', 'Python advanced'], 'runs every Thursday', 'Python basics']
+
+## list integer sorting
+
+
+## list string sorting
+
 ```
 
-Example: Print all even integers from 1 to 20 
+**Note:** Observe that all list methods modify the list contents in-place. This is due to mutability property of lists.
+
+**Examples:**
+
+**1.** Generate a list of all even integers from 1 to 100 
+
 ```diff
-->>> i = []
-->>> for j in range(1, 21):
-->>>	 if (j%2 == 0):
-->>>		 i.append(j)
-->>> print(i)
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+i = []
+for j in range(1, 101):
+    if (j%2 == 0):
+        i.append(j)
+print(i)
 ```
 
+**2.** Sort the list elements in the ascending order based on the two parameters in the following order:\
+(i) string length, (ii) last character
+
+```diff
+list_strings = ["its", "and", "mount", "other", "ranges", "elegant"]
+vowel = 0
+def user_func (i):
+    return len(i), i[-1]
+    
+list_strings.sort(key = user_func)
+print(list_strings)
+```
 ***
 
 ## Programming practice
 
-**1.** Convert the list **[0, 1]** to the list of Fibnacci series containing 20 elements **[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... up to 20 entries]**.
-
-**2.** In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**. Do not use additional collection data type for the said purpose.
+**1.** In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**. Do not use additional collection data type for the said purpose.
 
 ***
-
-
 
 ## Sets
 
@@ -320,92 +339,17 @@ TypeError: unhashable type: 'list'
 
 ***
 
-## Dictionaries
-
-- unordered collection of key–value pairs
-- keys must be immutable objects and unique to the dictionary
-- values may be objects of any type i.e. mutable or immutable; can be non-unique
-- mutable data type - can add, modify, replace items
-
+Example: Remove list items that have more than 10 characters. **["himalayas", "mountain ranges", "mighty nature", "Cauveri"]**
 
 ```diff
-->>> dictionary = {'size': 3, 'id': 1948, 'name': "Washer"}
-->>> print(dictionary)
-{'size': 3, 'id': 1948, 'name': 'Washer'}
+list_strings = ["himalayas", "mountain ranges", "mighty nature", "Cauveri"]
 
-->>> dictionary = {1: 3, 3: 1948, 'name': "Washer", 'name' : 'Washing'}
-->>> print(dictionary)
-{1: 3, 3: 1948, 'name': 'Washing'}
+for i in list_strings:
+    if (len(i) > 10):
+        list_strings.remove(i)
+
+print(list_strings)
 ```
-**Built-in Dictionary Functions and Methods**
-
-|Syntax| Description|
-|---------------------|--------------------------------------------------------------------------|
-|d.clear()| Removes all items from dict **d** |
-|d.copy() |Returns a shallow copy of dict **d** |
-|d.values() |Returns an iterable of all the values in dict **d** |
-|d.keys() |Returns an iterable of all the keys in dict **d**|
-|d.items() |Returns an iterable all the *(key, value)* pairs in dict **d**|
-|d.get(k) |Returns key **k**'s associated value, or None if **k** is not in dict **d**|
-|d.get(k, v) |Returns key **k**'s associated value, or v if **k** is not in dict **d** |
-|d.fromkeys(s, v) |Returns a dict whose keys are the items in sequence s and whose values are None or v if v is given|
-|d.pop(k) |Returns key **k**'s associated value and removes the item whose key is **k**, or raises a KeyError exception if **k** isn’t in **d** |
-|d.setdefault(k, v) |The same as the /*dict.get()*/ method, except that if the key is not in dict **d**, a new item is inserted with the key **k**, and with a value of None or of **v** if **v** is given
-
-```diff
-->>> dictionary = {'id': 1948, 'size': 3, 'name': "Washer"}
-->>> for i in dictionary.items():
-->>>	print(i[0],i[1])
-	
-id 1948
-size 3
-name Washer
-
-->>> dictionary = {'x': 1, 'y': 2, 'z': 3}
-->>> for key in dictionary.keys():
-->>>	print( key, 'corresponds to', dictionary [key])
-	
-x corresponds to 1
-z corresponds to 3
-y corresponds to 2
-
-->>> dictionary = {'id': 1948, 'size': 3, 'name': "Washer"}
-->>> print(len(dictionary))
-3
-```
-
-## Programming Practice
-
-**4.** Below are two dictionaries: **companies_2010** containing the list of companies that existed in 2010 along with their corresponding worth in million Euros, and **companies_2012** containing the list of companies that existed in 2012 along with their corresponding worth in million Euros. Assume that all companies that existed in 2012 but not in 2010 were all established in 2011, and all companies present in **companies_2010** but not in **companies_2012** were shut down due to loss. Write a Python program for the following tasks.
-1. Create a dictionary **companies_profit** that consists of companies (keys) that have generated profits along with their total profits (value).
-2. Create a dictionary **companies_loss** that consists of companies (keys) that have faced losses and their total loss (value), assuming that a company shuts down as soon as the profit reached zero.
-3. Create a dictionary **companies_loss** that consists of companies that were shut down (keys) along with their total loss (value), assuming that a company shuts down as soon as its worth reaches zero.
-4. Create a dictionary **companies_open** that consists of companies that were opened after 2010 (keys) along with their total worth (value).
-
-**companies_2010** = {"Amazon": 2.39, "Google": 3.56, "JawBone":0.22, "Apple": 3.4, "Nokia": 1.67, "Invento": 0.3, "Virtualado": "0.21", "Quixey": 1.11}
-
-**companies_2012** = {"DuckDuckGo": 0.45, "Amazon": 4.89, "Google": 6.99, "Apple": 6.4, "Nokia": 1.99, "Invento": 2.13, "Quora": 0.25}
-
-**5.** Below are two dictionaries: **name** containing the mapping between registration numbers and names of authors, and **books** containing the mapping between registration numbers and number of published articles. Write a python program to list the registration number, name, and number of published books of all students whose first and/or second names begin with 'S'.
-
-**name** = {1140 : "Sally Floyd", 1156 : "Steven Low", 1157: "Hari Balakrishnan", 1136: "Subhasis Chaudhuri", 1142: "Keith Ross", 1190 : "Mark Handley", 1185: "Ben Shneiderman", 1179: "Alex Smola", 1165: "Henning Schulzrinne", 1197: "Jim Kurose"}
-
-**books** = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}
-
-**6.** Output the dictionary entries whose _values_ are prime numbers.
-
-**items** = {'1': 163, '2': 7, '3': 19, '4': 23, '5': 33, '6': 20, '7': 101, '8': 92} 
-
-**7.** The below lists contain items located in various storehouses of a retail company and their corresponding price. Write a Python code to display all available items along with their total prices across storehouses.
-
-**store_1** = [{'Apple': 3900, 'Orange': 1875, 'Mango': 2500}, {'Carrot': 1100, 'Cucumber': 900}]
-
-**store_2** = [{'Grape': 1350, 'Orange': 3619, 'Pear': 1250, 'Watermelon': 1659}, {'Cucumber': 1100, 'Peas': 1200, 'Potato': 1678}]
-
-**store_3** = [{'Apple': 1200, 'Pear': 1187, 'Peach': 600}, {'Potato': 1100, 'Tomato': 4200}]
-
-
-***
 
 ## Copying Data Types
 Assigning a value to a variable is nothing but binding the variable to the reference. There are three different types of copying in Python.
@@ -521,6 +465,95 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 - Shallow and deep copies give different outcomes only in case of compound objects like list of lists. For simple lists they generate the same outcome.
 - For simple objects (like lists), use assignment when you need the change in one to reflect on the other; otherwise use shallow copy. For compound objects, use shallow copy when you need change in one to reflect on the other; otherwise use deep copy.
 ***
+
+## Dictionaries
+
+- unordered collection of key–value pairs
+- keys must be immutable objects and unique to the dictionary
+- values may be objects of any type i.e. mutable or immutable; can be non-unique
+- mutable data type - can add, modify, replace items
+
+
+```diff
+->>> dictionary = {'size': 3, 'id': 1948, 'name': "Washer"}
+->>> print(dictionary)
+{'size': 3, 'id': 1948, 'name': 'Washer'}
+
+->>> dictionary = {1: 3, 3: 1948, 'name': "Washer", 'name' : 'Washing'}
+->>> print(dictionary)
+{1: 3, 3: 1948, 'name': 'Washing'}
+```
+**Built-in Dictionary Functions and Methods**
+
+|Syntax| Description|
+|---------------------|--------------------------------------------------------------------------|
+|d.clear()| Removes all items from dict **d** |
+|d.copy() |Returns a shallow copy of dict **d** |
+|d.values() |Returns an iterable of all the values in dict **d** |
+|d.keys() |Returns an iterable of all the keys in dict **d**|
+|d.items() |Returns an iterable all the *(key, value)* pairs in dict **d**|
+|d.get(k) |Returns key **k**'s associated value, or None if **k** is not in dict **d**|
+|d.get(k, v) |Returns key **k**'s associated value, or v if **k** is not in dict **d** |
+|d.fromkeys(s, v) |Returns a dict whose keys are the items in sequence s and whose values are None or v if v is given|
+|d.pop(k) |Returns key **k**'s associated value and removes the item whose key is **k**, or raises a KeyError exception if **k** isn’t in **d** |
+|d.setdefault(k, v) |The same as the /*dict.get()*/ method, except that if the key is not in dict **d**, a new item is inserted with the key **k**, and with a value of None or of **v** if **v** is given
+
+```diff
+->>> dictionary = {'id': 1948, 'size': 3, 'name': "Washer"}
+->>> for i in dictionary.items():
+->>>	print(i[0],i[1])
+	
+id 1948
+size 3
+name Washer
+
+->>> dictionary = {'x': 1, 'y': 2, 'z': 3}
+->>> for key in dictionary.keys():
+->>>	print( key, 'corresponds to', dictionary [key])
+	
+x corresponds to 1
+z corresponds to 3
+y corresponds to 2
+
+->>> dictionary = {'id': 1948, 'size': 3, 'name': "Washer"}
+->>> print(len(dictionary))
+3
+```
+
+## Programming Practice
+
+**4.** Below are two dictionaries: **companies_2010** containing the list of companies that existed in 2010 along with their corresponding worth in million Euros, and **companies_2012** containing the list of companies that existed in 2012 along with their corresponding worth in million Euros. Assume that all companies that existed in 2012 but not in 2010 were all established in 2011, and all companies present in **companies_2010** but not in **companies_2012** were shut down due to loss. Write a Python program for the following tasks.
+1. Create a dictionary **companies_profit** that consists of companies (keys) that have generated profits along with their total profits (value).
+2. Create a dictionary **companies_loss** that consists of companies (keys) that have faced losses and their total loss (value), assuming that a company shuts down as soon as the profit reached zero.
+3. Create a dictionary **companies_loss** that consists of companies that were shut down (keys) along with their total loss (value), assuming that a company shuts down as soon as its worth reaches zero.
+4. Create a dictionary **companies_open** that consists of companies that were opened after 2010 (keys) along with their total worth (value).
+
+**companies_2010** = {"Amazon": 2.39, "Google": 3.56, "JawBone":0.22, "Apple": 3.4, "Nokia": 1.67, "Invento": 0.3, "Virtualado": "0.21", "Quixey": 1.11}
+
+**companies_2012** = {"DuckDuckGo": 0.45, "Amazon": 4.89, "Google": 6.99, "Apple": 6.4, "Nokia": 1.99, "Invento": 2.13, "Quora": 0.25}
+
+**5.** Below are two dictionaries: **name** containing the mapping between registration numbers and names of authors, and **books** containing the mapping between registration numbers and number of published articles. Write a python program to list the registration number, name, and number of published books of all students whose first and/or second names begin with 'S'.
+
+**name** = {1140 : "Sally Floyd", 1156 : "Steven Low", 1157: "Hari Balakrishnan", 1136: "Subhasis Chaudhuri", 1142: "Keith Ross", 1190 : "Mark Handley", 1185: "Ben Shneiderman", 1179: "Alex Smola", 1165: "Henning Schulzrinne", 1197: "Jim Kurose"}
+
+**books** = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}
+
+**6.** Output the dictionary entries whose _values_ are prime numbers.
+
+**items** = {'1': 163, '2': 7, '3': 19, '4': 23, '5': 33, '6': 20, '7': 101, '8': 92} 
+
+**7.** The below lists contain items located in various storehouses of a retail company and their corresponding price. Write a Python code to display all available items along with their total prices across storehouses.
+
+**store_1** = [{'Apple': 3900, 'Orange': 1875, 'Mango': 2500}, {'Carrot': 1100, 'Cucumber': 900}]
+
+**store_2** = [{'Grape': 1350, 'Orange': 3619, 'Pear': 1250, 'Watermelon': 1659}, {'Cucumber': 1100, 'Peas': 1200, 'Potato': 1678}]
+
+**store_3** = [{'Apple': 1200, 'Pear': 1187, 'Peach': 600}, {'Potato': 1100, 'Tomato': 4200}]
+
+
+***
+
+
 
 **Iterables and Iterators**
 
