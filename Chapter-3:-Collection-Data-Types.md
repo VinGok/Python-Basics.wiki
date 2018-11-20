@@ -411,27 +411,26 @@ TypeError: unhashable type: 'list'
 ## Set Methods and Operators
 
 |Syntax | Description |
-|-----------------|------------------------------------------------------------------|
-|s.add(x) |Adds item x to set s if it is not already in s|
-|s.difference(t) or s - t |Returns a new set that has every item that is in set s| 
-|s.intersection(t) or s & t|Returns a new set that has each item that is in both set s and set t|
-|s.union(t) or s \| t |Returns a new set that has all the items in set s and all the items in set t that are not in set s|
+|-------------------------|------------------------------------------------------------------|
+|s.add(x) |Adds item **x** to set **s** if it is not already in **s**|
+|s.difference(t) or **s - t** |Returns a new set that has every item that is in set **s** but not in set **t**| 
+|s.intersection(t) or **s & t**|Returns a new set that has each item that is in both set **s** and set **t**|
+|s.union(t) or **s \| t** |Returns a new set that has all items common in sets **s** and **t**|
 
 
 ```diff
-->>> S = {0, -29, 7, ('x', 11), 913, 'sun', 'lion', 'veil'}
-->>> s = {'house cat', 'e', 'tiger', 'wild cat', 'cheeta', 'kuguar', 'c', 'lion'}
+->>> a = {0, ('x', 11), 'sun', 'lion', 'veil'}
+->>> b = {'tiger', 'wild cat', 'cheeta', 'lion'}
 
-->>> S|s  # union
-{0, 'house cat', -29, 7, ('x', 11), 'e', 'tiger', 913, 'sun', 'wild cat', 'cheeta', 'kuguar', 'lion', 'c', 'veil'}
+->>> a|b  # union
+{0, 'sun', 'lion', 'cheeta', 'tiger', ('x', 11), 'veil', 'wild cat'}
 
-->>> S&s # intersection
+->>> a&b # intersection
 {'lion'}
 
-->>> S-s # difference
-{0, -29, 7, ('x', 11), 913, 'sun', 'veil'}
+->>> a-b # difference
+{0, ('x', 11), 'veil', 'sun'}
 
-->>>
 ```
 
 **Other Set Methods**
@@ -444,21 +443,22 @@ TypeError: unhashable type: 'list'
 |s.issuperset(t) or s >= t|Returns True if set s is equal to or a superset of set t ; use s > t to test whether s is a proper superset of t|
 |s.remove(x) |Removes item x from set s , or raises a KeyError exception if x is not in s|
 
+***
 
 **Programming Practice**
 
-**3.** Below are two lists: first one with usernames of students who accessed Github repository in the past 2 days, and the second one with usernames of students who accessed elearning portal in the past 2 days.
+**3.** Below are two lists: first one with usernames of students who accessed Github repository in the past 2 days, and the second one with usernames of students who accessed elearning portal in the past 2 days.\
 **students_github = [wienek00, ramadj00, martil13, tolarn00, fuadta00, brabej08, henned00, matsya00]**\
-**students_elearning = [fuadta00, tolarn00, attarb00, ahmedr00, evieok00, frankf00, matsya00, franzb00]**\
+**students_elearning = [fuadta00, tolarn00, attarb00, ahmedr00, evieok00, frankf00, matsya00, franzb00]**
+
 Write a Python program to determine\
 **(i)** students who accessed both Github and elearning\
 **(ii)** students who accessed elearning but not Github\
 **(iii)** students who accessed at least one of the two.
 
-
 ***
 
-**Example:** Remove list items that have more than 10 characters. **["himalayas", "mountain ranges", "mighty nature", "Cauveri"]**
+**List Example:** Remove list items that have more than 10 characters. **["himalayas", "mountain ranges", "mighty nature", "Cauveri"]**
 
 ```diff
 list_strings = ["mountain ranges", "mighty nature", "himalayas", "Cauveri"]
