@@ -448,8 +448,8 @@ TypeError: unhashable type: 'list'
 **Programming Practice**
 
 **3.** Below are two lists: first one with usernames of students who accessed Github repository in the past 2 days, and the second one with usernames of students who accessed elearning portal in the past 2 days.\
-**students_github = [wienek00, ramadj00, martil13, tolarn00, fuadta00, brabej08, henned00, matsya00]**\
-**students_elearning = [fuadta00, tolarn00, attarb00, ahmedr00, evieok00, frankf00, matsya00, franzb00]**
+**students_github = ["wienek00", "ramadj00", "martil13", "tolarn00", "fuadta00", "brabej08", "henned00", "matsya00"]**\
+**students_elearning = ["fuadta00", "tolarn00", "attarb00", "ahmedr00", "evieok00", "frankf00", "matsya00", "franzb00"]**
 
 Write a Python program to determine\
 **(i)** students who accessed both Github and elearning\
