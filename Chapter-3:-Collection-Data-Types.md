@@ -221,14 +221,16 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 ->>> print(course)
 [['runs every Friday', 'Python advanced'], 'runs every Thursday', 'Python basics']
 
-## list integer sorting
+->>> a = (1, 2, 3, (4, 5))
+->>> b = list (a)
+->>> print(a, b)
+(1, 2, 3, (4, 5)) [1, 2, 3, (4, 5)]
 
-
-## list string sorting
-
+->>> b = [1, 2, 3, (4, 5)]
+->>> c = tuple(b)
+->>> print(c, b)
+(1, 2, 3, (4, 5)) [1, 2, 3, (4, 5)]
 ```
-
-**Note:** Observe that all list methods modify the list contents in-place. This is due to mutability property of lists.
 
 **Examples:**
 
@@ -242,7 +244,102 @@ for j in range(1, 101):
 print(i)
 ```
 
-**2.** Sort the list elements in the ascending order based on the two parameters in the following order:\
+***
+
+**Function:** 
+
+```diff
+number_1 = 21
+if (number_1%2 == 0):
+    print("{0} is even".format(number_1))
+else:
+    print("{0} is odd".format(number_1))
+
+number_2 = 102
+if (number_2%2 == 0):
+    print("{0} is even".format(number_2))
+else:
+    print("{0} is odd".format(number_2))
+
+number_3 = 201
+if (number_3%2 == 0):
+    print("{0} is even".format(number_3))
+else:
+    print("{0} is odd".format(number_3))
+```
+
+Functions are reusable pieces of code that can be called from any part of the program.
+
+```diff
+def user_func(x):
+    if (x%2 == 0):
+        print("{0} is even".format(x))
+    else:
+        print("{0} is odd".format(x))
+
+
+number_1 = 21
+user_func (number_1)
+
+number_2 = 102
+user_func (number_2)
+
+number_3 = 201
+user_func (number_3)
+```
+
+Function for adding digits in an integer
+
+```diff
+def user_func(x):
+    addition = 0
+    y = str(x)
+    for i in y:
+        addition = addition + int(i)
+    return addition
+
+number_1 = 21
+sum_of_digits = user_func (number_1)
+print("Sum of digits of {0} is {1}".format(number_1, sum_of_digits))
+
+number_2 = 1024
+sum_of_digits = user_func (number_2)
+print("Sum of digits of {0} is {1}".format(number_2, sum_of_digits))
+
+number_3 = 780
+sum_of_digits = user_func (number_3)
+print("Sum of digits of {0} is {1}".format(number_3, sum_of_digits))
+```
+
+## list sorting
+
+```diff
+->>> a = [23, 31, -1, 0.25, 100, -36.45]
+->>> a.sort()
+->>> print(a)
+[-36.45, -1, 0.25, 23, 31, 100]
+
+->>> a = [23, 31, -1, 0.25, 100, -36.45]
+->>> a.sort(reverse = True)
+->>> print(a)
+[100, 31, 23, 0.25, -1, -36.45]
+
+->>> b = ["python", "basics", "every", "thursday"]
+->>> b.sort()
+->>> print(b)
+['basics', 'every', 'python', 'thursday']
+
+->>> c = ["python", "basics", "every", "thursday"]
+->>> c.sort(key = len)
+->>> print(c)
+['every', 'python', 'basics', 'thursday']
+```
+
+**Note:** Observe that all list methods modify the list contents in-place. This is due to mutability property of lists.
+
+**Example** 
+
+**1.** Sort the list elements in the ascending order based on the two parameters in the following order:\
 (i) string length, (ii) last character
 
 ```diff
@@ -254,11 +351,27 @@ def user_func (i):
 list_strings.sort(key = user_func)
 print(list_strings)
 ```
+
+**2.** Sort the list elements in the ascending order based on the two parameters in the following order:\
+(i) number of digits, (ii) last digit. 
+
+```diff
+def user_func(x):
+    y = str(x)
+    return len(y), y[-1]
+
+list_int = [21, 1024, 332, 2052, 431, 19]
+list_int.sort(key = user_func)
+print(list_int)
+```
+
 ***
 
 ## Programming practice
 
 **1.** In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**. Do not use additional collection data type for the said purpose.
+
+**2.** Sort the elements of the tuple based on the following parameters: (i) vowel count, (ii) string length, (iii) first character. **tuple_string = ["theory", "finding", "year end", "practice", "make", "elegant"]** 
 
 ***
 
@@ -267,7 +380,7 @@ print(list_strings)
 - **unordered** collection data type
 - contain only immutable data types
 - unique items
-- most useful while checking for the existence of items in a sequence
+- useful while checking for the existence of items in a sequence
 
 ```diff
 ->>> names = {'python', 100, 29.906, 100}
@@ -275,7 +388,7 @@ print(list_strings)
 <class 'set'>
 
 ->>> print(names)
-{100, 'python', 29.906}
+{100, 29.906, 'python'}
 
 ->>> print(names[1])
 TypeError: 'set' object does not support indexing
@@ -286,10 +399,9 @@ TypeError: unhashable type: 'list'
 
 ## unhashable broadly refers to mutable
 
-->>> names = {1, 2, (3, 4)}
+->>> names = {21, 2, (-1, 1)}
 ->>> print(names)
-{1, 2, (3, 4)}
-
+{(-1, 1), 2, 21}
 ```
 
 ## Set Methods and Operators
@@ -298,14 +410,13 @@ TypeError: unhashable type: 'list'
 |-----------------|------------------------------------------------------------------|
 |s.add(x) |Adds item x to set s if it is not already in s|
 |s.clear() |Removes all the items from set s|
-|s.copy() |Returns a shallow copy of set s|
 |s.difference(t) or s - t |Returns a new set that has every item that is in set s| 
 |s.intersection(t) or s & t|Returns a new set that has each item that is in both set s and set t|
 |s.union(t) or s \| t |Returns a new set that has all the items in set s and all the items in set t that are not in set s|
 |s.isdisjoint(t)|Returns True if set s s and t have no items in common|
 |s.issubset(t) or s <= t|Returns True if set s is equal to or a subset of set t ; use s < t to test whether s is a proper subset of t|
 |s.issuperset(t) or s >= t|Returns True if set s is equal to or a superset of set t ; use s > t to test whether s is a proper superset of t|
-|s.remove(x) |Removes item x from set s , or raises a KeyError exception if x is not in s ; see also *set.discard()*|
+|s.remove(x) |Removes item x from set s , or raises a KeyError exception if x is not in s|
 
 ```diff
 ->>> S = {0, -29, 7, ('x', 11), 913, 'sun', 'lion', 'veil'}
@@ -320,17 +431,7 @@ TypeError: unhashable type: 'list'
 ->>> S-s # difference
 {0, -29, 7, ('x', 11), 913, 'sun', 'veil'}
 
-```
-
-*** Set Comprehensions
-```diff
-
-->>> import os
-->>> files = os.listdir("/home/marta/")
-->>> type(files)
-<class 'list'>
-->>> html = {x for x in files if x.lower().endswith((".htm", ".html"))}
-->>> html
+->>>
 ```
 
 **Programming Practice**
