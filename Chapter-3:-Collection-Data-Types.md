@@ -496,13 +496,6 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 ->>> del parent
 ->>> print (child)
 [1, 2, 3, 4, 5] 
-
-## Assignment operation with change of reference
-->>> a = 5
-->>> b = a
-->>> a = a + 3
-->>> print(a, b)
-8  5
 ```
 
 **Shallow copy** 
