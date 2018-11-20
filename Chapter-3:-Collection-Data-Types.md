@@ -237,14 +237,20 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 **1.** Generate a list of all even integers from 1 to 100 
 
 ```diff
-i = []
+list_int = []
 for j in range(1, 101):
     if (j%2 == 0):
-        i.append(j)
-print(i)
+        list_int.append(j)
+print(list_int)
 ```
 
+## Programming Examples
+
+**1.** Generate a list of Fibonacci number series with 20 elements starting with the list **[0, 1]**.
+
+**2.** In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**.
 ***
+
 
 **Function:** 
 
@@ -276,7 +282,6 @@ def user_func(x):
         print("{0} is even".format(x))
     else:
         print("{0} is odd".format(x))
-
 
 number_1 = 21
 user_func (number_1)
@@ -311,7 +316,7 @@ sum_of_digits = user_func (number_3)
 print("Sum of digits of {0} is {1}".format(number_3, sum_of_digits))
 ```
 
-## list sorting
+**List sorting**
 
 ```diff
 ->>> a = [23, 31, -1, 0.25, 100, -36.45]
@@ -369,9 +374,8 @@ print(list_int)
 
 ## Programming practice
 
-**1.** In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**. Do not use additional collection data type for the said purpose.
-
-**2.** Sort the elements of the tuple based on the following parameters: (i) vowel count, (ii) string length, (iii) first character. **tuple_string = ["theory", "finding", "year end", "practice", "make", "elegant"]** 
+**2.** Sort the elements of the tuple based on the following parameters: (i) vowel count, (ii) string length, (iii) first character.\
+**tuple_string = ["theory", "finding", "year end", "practice", "make", "elegant"]** 
 
 ***
 
@@ -409,14 +413,10 @@ TypeError: unhashable type: 'list'
 |Syntax | Description |
 |-----------------|------------------------------------------------------------------|
 |s.add(x) |Adds item x to set s if it is not already in s|
-|s.clear() |Removes all the items from set s|
 |s.difference(t) or s - t |Returns a new set that has every item that is in set s| 
 |s.intersection(t) or s & t|Returns a new set that has each item that is in both set s and set t|
 |s.union(t) or s \| t |Returns a new set that has all the items in set s and all the items in set t that are not in set s|
-|s.isdisjoint(t)|Returns True if set s s and t have no items in common|
-|s.issubset(t) or s <= t|Returns True if set s is equal to or a subset of set t ; use s < t to test whether s is a proper subset of t|
-|s.issuperset(t) or s >= t|Returns True if set s is equal to or a superset of set t ; use s > t to test whether s is a proper superset of t|
-|s.remove(x) |Removes item x from set s , or raises a KeyError exception if x is not in s|
+
 
 ```diff
 ->>> S = {0, -29, 7, ('x', 11), 913, 'sun', 'lion', 'veil'}
@@ -434,16 +434,34 @@ TypeError: unhashable type: 'list'
 ->>>
 ```
 
+**Other Set Methods**
+
+|Syntax | Description |
+|-----------------|------------------------------------------------------------------|
+|s.clear() |Removes all the items from set s|
+|s.isdisjoint(t)|Returns True if set s s and t have no items in common|
+|s.issubset(t) or s <= t|Returns True if set s is equal to or a subset of set t ; use s < t to test whether s is a proper subset of t|
+|s.issuperset(t) or s >= t|Returns True if set s is equal to or a superset of set t ; use s > t to test whether s is a proper superset of t|
+|s.remove(x) |Removes item x from set s , or raises a KeyError exception if x is not in s|
+
+
 **Programming Practice**
 
-**3.** Create files with extensions like **jpg**, **JPG**, **pdf**, **PDF**, etc. List the common file extensions between two different locations in your computer.  Also, list the file extensions present in first location but not in second, and vice-versa.
+**3.** Below are two lists: first one with usernames of students who accessed Github repository in the past 2 days, and the second one with usernames of students who accessed elearning portal in the past 2 days.
+**students_github = [wienek00, ramadj00, martil13, tolarn00, fuadta00, brabej08, henned00, matsya00]**\
+**students_elearning = [fuadta00, tolarn00, attarb00, ahmedr00, evieok00, frankf00, matsya00, franzb00]**\
+Write a Python program to determine\
+**(i)** students who accessed both Github and elearning\
+**(ii)** students who accessed elearning but not Github\
+**(iii)** students who accessed at least one of the two.
+
 
 ***
 
-Example: Remove list items that have more than 10 characters. **["himalayas", "mountain ranges", "mighty nature", "Cauveri"]**
+**Example:** Remove list items that have more than 10 characters. **["himalayas", "mountain ranges", "mighty nature", "Cauveri"]**
 
 ```diff
-list_strings = ["himalayas", "mountain ranges", "mighty nature", "Cauveri"]
+list_strings = ["mountain ranges", "mighty nature", "himalayas", "Cauveri"]
 
 for i in list_strings:
     if (len(i) > 10):
@@ -453,10 +471,13 @@ print(list_strings)
 ```
 
 ## Copying Data Types
+
 Assigning a value to a variable is nothing but binding the variable to the reference. There are three different types of copying in Python.
+
 **Assignment** 
 - binds the copy to the same reference
 - the reference may or may not change depending on the operation
+
 ```diff
 ## Assignment operation without change of reference
 ->>> parent = [1, 2, 3]
