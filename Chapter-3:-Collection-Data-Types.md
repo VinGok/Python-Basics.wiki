@@ -233,7 +233,8 @@ print(list_int)
 
 **1.** Generate a list of Fibonacci number series with 20 elements starting with the list **[0, 1]**.
 
-**2.** In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display **['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**.
+**2.** In the list **['python', 'basics', 'Penguin', 'Thursday', 'tramway', 'beadS', 'PhotoN']**, group all items that start and end with the same alphabets irrespective of their case. Specifically, display\
+**['python', 'Penguin', 'PhotoN', 'basics', 'breadS', 'Thursday', 'tramway']**.
 ***
 
 
