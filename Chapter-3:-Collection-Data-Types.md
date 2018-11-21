@@ -80,7 +80,7 @@ for i in name:
 print(sum_float)
 ```
 
-**3.** Print the username and email id of each student in the below table.\
+**3.** Print the username and email id of each student in the below table.
 
 |Username |email|
 |----------------------|-------------------------------------------------------------------|
@@ -109,15 +109,15 @@ for i, j in user_email:
 
 **1.** Extract the character **S** from the tuple **(1, 2, (34, 12.36, "wheat", (1, ("WEST",), "box")))**
 
-**2.** Given the below tuple containing the company and it's corresponding yearly profit (in million units). Add the profits of all companies whose names begin with the same alphabet, and print the alphabet-wise profits.
+**2.** Given the below tuple containing the company and it's corresponding yearly profit (in million units). Add the profits of all companies beginning with the same alphabet (case=insensitive), and print the alphabet-wise profits.
  
-**(('Google', 10.6), ('quora', 0.6), ('Microsoft', 6.89), ('alibaba', 2.54), ('Amazon', 9.6), ('godrej', 6.76), ('Moneta', 2.32), ('BMW', 22.6))**
+**(('Google', 10.6), ('quora', 0.6), ('Microsoft', 6.8), ('alibaba', 2.54), ('Amazon', 9.6), ('godrej', 6.76), ('Moneta', 2.32), ('BMW', 22.6))**
 
 **Expected Output:**
 
 G: 17.36\
 Q: 0.6\
-M: 9.21\
+M: 9.12\
 A: 12.14\
 B: 22.6
 ***
@@ -344,20 +344,19 @@ print("Sum of digits of {0} is {1}".format(number_3, sum_of_digits))
 
 **Example** 
 
-**1.** Sort the list elements in the ascending order based on the two parameters in the following order:\
-(i) string length, (ii) last character
+**1.** Sort the list **["its", "and", "mount", "other", "ranges", "elegant"]** in the ascending order based on the last character in the string.
 
 ```diff
 list_strings = ["its", "and", "mount", "other", "ranges", "elegant"]
 vowel = 0
-def user_func (i):
-    return len(i), i[-1]
+def user_func (x):
+    x[-1]
     
 list_strings.sort(key = user_func)
 print(list_strings)
 ```
 
-**2.** Sort the list elements in the ascending order based on the two parameters in the following order:\
+**2.** Sort the list **[21, 1024, 332, 2052, 431, 19]** in the ascending order based on the two parameters in the following order:\
 (i) number of digits, (ii) last digit. 
 
 ```diff
@@ -368,14 +367,26 @@ def user_func(x):
 list_int = [21, 1024, 332, 2052, 431, 19]
 list_int.sort(key = user_func)
 print(list_int)
+
+**3.** Sort the list elements in the ascending order of the second items of the tuple. 
+
+```diff
+def user_func(x):
+    return x[1]
+
+list_tuple = [(2, 2), (3, 4), (4, 1), (1, 3)]
+list_tuple.sort(key = user_func)
+print(list_tuple)
 ```
 
 ***
 
 ## Programming practice
 
-**2.** Sort the elements of the tuple based on the following parameters: (i) vowel count, (ii) string length, (iii) first character.\
-**tuple_string = ["theory", "finding", "year end", "practice", "make", "elegant"]** 
+**1.** Sort the elements of the tuple based on the following parameters: (i) vowel count, (ii) string length, (iii) first character.\
+**tuple_string = ("theory", "finding", "year end", "practice", "make", "elegant")** 
+
+**Output:** ['make', 'theory', 'finding', 'elegant', 'practice', 'year end']
 
 ***
 
