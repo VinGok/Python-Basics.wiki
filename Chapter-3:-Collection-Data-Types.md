@@ -88,7 +88,7 @@ print(sum_float)
 
 **2.** Given the below tuple containing the company and it's corresponding yearly profit (in million units). Add the profits of all companies beginning with the same alphabet (case=insensitive), and print the alphabet-wise profits.
  
-**(('Google', 10.6), ('quora', 0.6), ('Microsoft', 6.8), ('alibaba', 2.54), ('Amazon', 9.6), ('godrej', 6.76), ('Moneta', 2.32), ('BMW', 22.6))**
+**(('Google', 10.6), ('quora', 0.6), ('godrej', 6.76), ('Microsoft', 6.8), ('alibaba', 2.54), ('Amazon', 9.6), ('Moneta', 2.32), ('BMW', 22.6))**
 
 **Expected Output:**
 
