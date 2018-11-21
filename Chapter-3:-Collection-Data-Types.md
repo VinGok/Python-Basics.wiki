@@ -319,10 +319,10 @@ print("Sum of digits of {0} is {1}".format(number_3, sum_of_digits))
 ->>> print(b)
 ['basics', 'every', 'python', 'thursday']
 
-->>> c = ["python", "basics", "every", "thursday"]
+->>> c = ["python", "basics!", "every", "thursday"]
 ->>> c.sort(key = len)
 ->>> print(c)
-['every', 'python', 'basics', 'thursday']
+['every', 'python', 'basics!', 'thursday']
 ```
 
 **Note:** Observe that all list methods modify the list contents in-place. This is due to mutability property of lists.
@@ -333,9 +333,8 @@ print("Sum of digits of {0} is {1}".format(number_3, sum_of_digits))
 
 ```diff
 list_strings = ["its", "and", "mount", "other", "ranges", "elegant"]
-vowel = 0
 def user_func (x):
-    x[-1]
+    return x[-1]
     
 list_strings.sort(key = user_func)
 print(list_strings)
@@ -365,6 +364,8 @@ print(list_tuple)
 ```
 
 ***
+
+**Use of tuples over lists**: If the items in a sequence are static, use tuples as they exhibit much lesser execution time than lists.
 
 ## Programming practice
 
