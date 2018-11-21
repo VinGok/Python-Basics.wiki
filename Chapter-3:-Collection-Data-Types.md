@@ -318,18 +318,21 @@ print("Sum of digits of {0} is {1}".format(number_3, sum_of_digits))
 ->>> b.sort()
 ->>> print(b)
 ['basics', 'every', 'python', 'thursday']
-
-->>> c = ["python", "basics!", "every", "thursday"]
-->>> c.sort(key = len)
-->>> print(c)
-['every', 'python', 'basics!', 'thursday']
 ```
 
 **Note:** Observe that all list methods modify the list contents in-place. This is due to mutability property of lists.
 
 **Example** 
 
-**1.** Sort the list **["its", "and", "mount", "other", "ranges", "elegant"]** in the ascending order based on the last character in the string.
+**1.** Sort the list **["python", "basics!", "every", "thursday"]** in the ascending order based on the string lengths.
+
+```diff
+list_strings = ["python", "basics!", "every", "thursday"]
+list_strings.sort(key = len)
+print(list_strings)
+```
+
+**2.** Sort the list **["its", "and", "mount", "other", "ranges", "elegant"]** in the ascending order based on the last character in the string.
 
 ```diff
 list_strings = ["its", "and", "mount", "other", "ranges", "elegant"]
@@ -340,7 +343,7 @@ list_strings.sort(key = user_func)
 print(list_strings)
 ```
 
-**2.** Sort the list **[21, 1024, 332, 2052, 431, 19]** in the ascending order based on the two parameters in the following order:\
+**3.** Sort the list **[21, 1024, 332, 2052, 431, 19]** in the ascending order based on the two parameters in the following order:\
 (i) number of digits, (ii) last digit. 
 
 ```diff
@@ -352,7 +355,7 @@ list_int = [21, 1024, 332, 2052, 431, 19]
 list_int.sort(key = user_func)
 print(list_int)
 
-**3.** Sort the list elements in the ascending order of the second items of the tuple. 
+**4.** Sort the list elements in the ascending order of the second items of the tuple. 
 
 ```diff
 def user_func(x):
