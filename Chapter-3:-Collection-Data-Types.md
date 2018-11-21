@@ -108,14 +108,14 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 ->>> print(things, type(things))
 [1, 2, 'a', 'b'] <class 'list'>
 
-->>> course = "Python basics"
-->>> print(list(course))
-['P', 'y', 't', 'h', 'o', 'n', ' ', 'b', 'a', 's', 'i', 'c', 's']
-
 ->>> a = [1, 2, 3, "python"]
 ->>> a[3] = "basics"
 ->>> print(a)
 [1, 2, 3, 'basics']
+
+->>> a = [1, 2, 3, "python"]
+->>> a[3][2] = "Z"
+TypeError: 'str' object does not support item assignment
 
 ->>> b = [1, 2, 3, 'basics', (-6.88, "biology", "genomics", False), "nature"]
 ->>> print(b[4][1][6])
@@ -124,10 +124,13 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 ->>> b[4][1].strip('goly')
 'bi'
 
-->>> b = [1, 2, 3, 'basics', (-6.88, "biology", "genomics", False), "nature"]
-->>> b = b + ["science"]
-->>> print(b)
-[1, 2, 3, 'basics', (-6.88, 'biology', 'genomics', False), 'nature', 'science']
+->>> course = "Python basics"
+->>> print(list(course))
+['P', 'y', 't', 'h', 'o', 'n', ' ', 'b', 'a', 's', 'i', 'c', 's']
+
+->>> course = "Python basics"
+->>> print(tuple(course))
+('P', 'y', 't', 'h', 'o', 'n', ' ', 'b', 'a', 's', 'i', 'c', 's')
 ```
 
 **List Methods**
@@ -138,8 +141,9 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 |L.extend(x) |Adds level-1 elements of item **x** individually to the end of list **L** (equivalent to operation **+**)|
 |L.count(x) |Returns the number of times item **x** occurs in list **L** at level-1|
 |L.index(x,start,end) |Returns the index position of the leftmost occurrence of item **x** in list **L** (or in the start:end slice of **L** ) at level-1; otherwise, raises a ValueError exception|
-|L.insert(i, x) |Inserts item **x** into list **L** at index position integer **i**|
+|L.insert(i, x) |Inserts item **x** into list **L** at index **i**|
 |L.pop() |Returns and removes the rightmost item of list **L** at level-1|
+|L.pop(i) |Returns and removes the item at index **i** of list **L**|
 |L.remove(x) |Removes the leftmost occurrence of item **x** from list **L** at level-1, or raises a ValueError exception if **x** is not found|
 |L.reverse() |Reverses list **L** in-place at level-1|
 |L.sort(key = , reverse = ) |Sorts list **L** in-place at level-1; **key** argument specifies the rule for sorting, **reverse** specifies ascending or descending order. Both **key** and **reverse** are optional|
@@ -151,24 +155,21 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 ->>> print(course)
 ['Python basics', ['Python advanced']]
 
+->>> course = ["Python basics", ['Python advanced']]
 ->>> course[1].append('runs every Friday')
 ->>> print(course)
 ['Python basics', ['Python advanced', 'runs every Friday']]
-
-->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
-->>> course.count('P')
-0
 
 ->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
 ->>> course.count("Python advanced")
 0
 
 ->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
-->>> course.count("Python basics")
+->>> course[1].count("Python advanced")
 1
 
 ->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
-->>> course[1].count("Python advanced")
+->>> course.count("Python basics")
 1
 
 ->>> course = ['Python basics', ['Python advanced', 'runs every Friday']]
@@ -186,11 +187,10 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 ->>> len(course[2][0])
 15
 
+->>> course = ['Python basics', 'runs every Thursday', ['Python advanced', 'runs every Friday']]
 ->>> course[1].split(" ")
 ['runs', 'every', 'Thursday']
 
-->>> course[0][3] = "A"
-TypeError: 'str' object does not support item assignment
 
 ->>> course[0] = "today"
 ->>> print(course)
@@ -201,6 +201,7 @@ TypeError: 'str' object does not support item assignment
 ->>> print(course)
 [['Python advanced', 'runs every Friday'], 'runs every Thursday', 'Python basics']
 
+->>> course = [['Python advanced', 'runs every Friday'], 'runs every Thursday', 'Python basics']
 ->>> course[0].reverse()
 ->>> print(course)
 [['runs every Friday', 'Python advanced'], 'runs every Thursday', 'Python basics']
