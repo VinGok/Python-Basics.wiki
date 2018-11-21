@@ -386,14 +386,14 @@ print(list_tuple)
 **1.** Sort the elements of the tuple based on the following parameters: (i) vowel count, (ii) string length, (iii) first character.\
 **tuple_string = ("theory", "finding", "year end", "practice", "make", "elegant")** 
 
-**Output:** ['make', 'theory', 'finding', 'elegant', 'practice', 'year end']
+**Output:** ('make', 'theory', 'finding', 'elegant', 'practice', 'year end')
 
 ***
 
 ## Sets
 
 - **unordered** collection data type
-- contain only immutable data types
+- can contain only immutable data types
 - unique items
 - useful while checking for the existence of items in a sequence
 
@@ -442,6 +442,15 @@ TypeError: unhashable type: 'list'
 ->>> a-b # difference
 {0, ('x', 11), 'veil', 'sun'}
 
+->>> int_tuple = (2,4,3,1,3)
+->>> int_set = set(int_tuple)
+->>> print(int_set)
+{1, 2, 3, 4}
+
+->>> int_set = {1, 2, 3, 4}
+->>> int_list = list(int_set)
+->>> print(int_list)
+[1, 2, 3, 4]
 ```
 
 **Other Set Methods**
