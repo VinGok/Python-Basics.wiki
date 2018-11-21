@@ -206,11 +206,18 @@ Lists are collections of one or more heterogeneous object references. Lists are 
 ->>> len(course[0])
 13
 
-->>> len(course[2])
-2
-
 ->>> len(course[2][0])
 15
+
+->>> course[1].split(" ")
+['runs', 'every', 'Thursday']
+
+->>> course[0][3] = "A"
+TypeError: 'str' object does not support item assignment
+
+->>> course[0] = "today"
+->>> print(course)
+['today', 'runs every Thursday', ['Python advanced', 'runs every Friday']]
 
 ->>> course = ['Python basics', 'runs every Thursday', ['Python advanced', 'runs every Friday']]
 ->>> course.reverse()
