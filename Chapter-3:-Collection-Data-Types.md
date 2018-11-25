@@ -612,8 +612,6 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 
 |Syntax| Description|
 |---------------------|--------------------------------------------------------------------------|
-|d.clear()| Removes all items from dict **d** |
-|d.copy() |Returns a shallow copy of dict **d** |
 |d.values() |Returns an iterable of all the values in dict **d** |
 |d.keys() |Returns an iterable of all the keys in dict **d**|
 |d.items() |Returns an iterable all the *(key, value)* pairs in dict **d**|
@@ -678,12 +676,10 @@ y corresponds to 2
 
 ***
 
-
-
 **Iterables and Iterators**
 
 An **iterable** data type is one that can return each of its items one at a time. For example, string, list, tuples, dictionary, etc.
-An **iterator** is an object that provides a **next()** method which returns each successive item in turn in an iterable.
+An **iterator** is an object that provides returns each successive item in turn in an iterable.
 
 
 **Common Iterable Operators and Functions**
@@ -754,29 +750,6 @@ Python
 ->>> print(list(reversed(languages)))
 ['George', 'Perl', 'Java', 'C++', 'Python']
 
-## Sorting a list
-->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
-->>> print(sorted(languages))
-['C++', 'George', 'Java', 'Perl', 'Python']
-
-## Reverse sorting a list
-->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
-->>> print(sorted(languages, reverse = True))
-['Python', 'Perl', 'Java', 'George', 'C++']
-
-## Sort a list based on the length of each item
-->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
-->>> def length(item):
-->>>     return len(item)
-->>> print(sorted(languages, key = length))
-['C++', 'Java', 'Perl', 'Python', 'George']
-
-->>> print(sorted(languages, key = length, reverse = True))
-['Python', 'George', 'Java', 'Perl', 'C++']
-
-->>> sortedList = sorted(languages, key = length)
-->>> print(list(reversed(sortedList)))
-['George', 'Python', 'Perl', 'Java', 'C++']
 
 ->>> names = ['d', 'b', 'a', 'c']
 ->>> marks = [10, 30, 20, 19]
