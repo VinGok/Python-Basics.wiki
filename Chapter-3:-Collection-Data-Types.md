@@ -668,7 +668,7 @@ ValueError: dictionary update sequence element #1 has length 3; 2 is required
 {1: 'this', 2: 'just', 5: 'an', 6: 'example'}
 ```
 
-**Built-in Dictionary Functions and Methods**
+**Built-in Dictionary Methods**
 
 |Syntax| Description|
 |---------------------|--------------------------------------------------------------------------|
@@ -677,9 +677,8 @@ ValueError: dictionary update sequence element #1 has length 3; 2 is required
 |d.items() |Returns an iterable all the *(key, value)* pairs in dict **d**|
 |d.get(k) |Returns key **k**'s associated value, or None if **k** is not in dict **d**|
 |d.get(k, v) |Returns key **k**'s associated value, or v if **k** is not in dict **d** |
-|d.fromkeys(s, v) |Returns a dict whose keys are the items in sequence s and whose values are None or v if v is given|
 |d.pop(k) |Returns key **k**'s associated value and removes the item whose key is **k**, or raises a KeyError exception if **k** isn’t in **d** |
-|d.setdefault(k, v) |The same as the /*dict.get()*/ method, except that if the key is not in dict **d**, a new item is inserted with the key **k**, and with a value of None or of **v** if **v** is given
+|d.setdefault(k, v) |The same as the **dict.get()** method, except that if the key is not in dict **d**, a new item is inserted with the key **k**, and with a value of None or of **v** if **v** is given
 
 ```diff
 ->>> dictionary = {'id': 1948, 'size': 3, 'name': "Washer"}
