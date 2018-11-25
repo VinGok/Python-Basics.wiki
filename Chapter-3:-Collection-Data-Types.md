@@ -444,6 +444,14 @@ TypeError: unhashable type: 'list'
 [1, 2, 3, 4]
 ```
 
+**Note**: Since tuples do not support ordering of elements, the concept of indexing is invalid here.
+
+```diff
+->>> string_set = {"the", "winter", "is", "coming"}
+->>> print(string_set[2])
+TypeError: 'set' object does not support indexing
+```
+
 **Other Set Methods**
 
 |Syntax | Description |
@@ -469,7 +477,7 @@ Write a Python program to determine\
 
 ***
 
-**List Example:** Remove list items that have more than 10 characters. **["himalayas", "mountain ranges", "mighty nature", "Cauveri"]**
+**List Example:** Remove list items with length more than 10. **["himalayas", "mountain ranges", "mighty nature", "Cauveri"]**
 
 ```diff
 list_strings = ["mountain ranges", "mighty nature", "himalayas", "Cauveri"]
