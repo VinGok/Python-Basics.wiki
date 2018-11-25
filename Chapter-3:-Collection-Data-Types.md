@@ -355,6 +355,7 @@ def user_func(x):
 list_int = [21, 1024, 332, 2052, 431, 19]
 list_int.sort(key = user_func)
 print(list_int)
+```
 
 **4.** Sort the list elements in the ascending order of the second items of the tuple. 
 
