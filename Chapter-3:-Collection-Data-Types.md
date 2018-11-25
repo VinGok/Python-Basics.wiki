@@ -593,21 +593,71 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 
 ## Dictionaries
 
-- unordered collection of key–value pairs
-- keys must be immutable objects and unique to the dictionary
+- unordered collection of _key–value_ pairs
+- keys must be immutable objects (int, float, string, tuple) and unique to the dictionary
 - values may be objects of any type i.e. mutable or immutable; can be non-unique
 - mutable data type - can add, modify, replace items
 
 
 ```diff
 ->>> dictionary = {'size': 3, 'id': 1948, 'name': "Washer"}
-->>> print(dictionary)
-{'size': 3, 'id': 1948, 'name': 'Washer'}
+->>> print(dict_1, type(dict_1))
+{'size': 3, 'id': 1948, 'name': 'Washer'} <class 'dict'>
 
-->>> dictionary = {1: 3, 3: 1948, 'name': "Washer", 'name' : 'Washing'}
+->>> dictionary = {1: ["random", 3.45, ("hello", 2)], ("tuple", "as", "key"): ["list", "as", "value"]}
+->>> print(dictionary[1][1])
+3.45
+
+->>> dictionary = {1: ["random", 3.45, ("hello", 2)], ("tuple", "as", "key"): ["list", "as", "value"]}
+->>> print(dictionary[("tuple", "as", "key")])
+["list", "as", "value"]
+
+->>> dictionary = {1: ["random", 3.45, ("hello", 2)], ("tuple", "as", "key"): ["list", "as", "value"]}
+->>> dictionary[1].append(-239)
 ->>> print(dictionary)
-{1: 3, 3: 1948, 'name': 'Washing'}
+{1: ['random', 3.45, ('hello', 2), -239], ('tuple', 'as', 'key'): ['list', 'as', 'value']}
+
+->>> dictionary = {1: ["random", 3.45, ("hello", 2)], ("tuple", "as", "key"): ["list", "as", "value"]}
+->>> print(dictionary[1][0].split('n'))
+['ra', 'dom']
+
+->>> dictionary = {1: {1: "A", 2: "B", 3: "C"}, (3, 4, 5): [6, 7, 8]}
+->>> dictionary[1][2] = "D"
+->>> print(dictionary)
+{1: {1: 'A', 2: 'D', 3: 'C'}, (3, 4, 5): [6, 7, 8]}
+
+->>> list_int = [(1, "this"), (2, "is"), (5, "an"), (6, "example")]
+->>> dictionary = dict(list_int)
+{1: 'this', 2: 'is', 5: 'an', 6: 'example'}
+
+->>> tuple_int = ((1, "this"), (2, "is"), (5, "an"), (6, "example"))
+->>> dictionary = dict(tuple_int)
+{1: 'this', 2: 'is', 5: 'an', 6: 'example'}
+
+->>> set_int = {(1, "this"), (2, "is"), (5, "an"), (6, "example")}
+->>> dictionary = dict(set_int)
+->>> print(dictionary)
+{2: 'is', 1: 'this', 6: 'example', 5: 'an'}
+
+->>> list_int = [1, 2, 3]
+->>> print(dict(list_int))
+TypeError: cannot convert dictionary update sequence element #0 to a sequence
+
+->>> list_int = [(1, 2), (3, 4, 5)]
+->>> print(dict(list_int))
+ValueError: dictionary update sequence element #1 has length 3; 2 is required
+
+->>> dictionary = {1: 'this', 2: 'is', 5: 'an', 6: 'example'}
+->>> dictionary[3] = "just"
+->>> print(dictionary)
+{1: 'this', 2: 'is', 5: 'an', 6: 'example', 3: 'just'}
+
+->>> dictionary = {1: 'this', 2: 'is', 5: 'an', 6: 'example'}
+->>> dictionary[2] = "just"
+->>> print(dictionary)
+{1: 'this', 2: 'just', 5: 'an', 6: 'example'}
 ```
+
 **Built-in Dictionary Functions and Methods**
 
 |Syntax| Description|
