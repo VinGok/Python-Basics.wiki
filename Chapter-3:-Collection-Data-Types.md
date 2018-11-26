@@ -608,6 +608,26 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 - values may be objects of any type i.e. mutable or immutable; can be non-unique
 - mutable data type - can add, modify, replace items
 
+**Tuple/List v/s dictionary example**: In the below sequence consisting of companies and their corresponding profits, find the profit of the company **Godrej**.
+
+ **(('Google', 10.6), ('Quora', 0.6), ('Godrej', 6.76), ('Microsoft', 6.8))**
+
+```diff
+## Using lists
+list_company = (('Google', 10.6), ('Quora', 0.6), ('Godrej', 6.76), ('Microsoft', 6.8))
+for i in list_company:
+    if (i[0] == "Godrej"):
+        print ("Godrej's profit = ", i[1])
+        break
+
+
+## Using lists   
+list_company = [['Google', 10.6], ['quora', 0.6], ['Godrej', 6.76], ['Microsoft', 6.8]]
+dictionary = dict(list_company)
+print("Godrej's profit = ", dictionary['Godrej'])
+```
+
+
 
 ```diff
 ->>> dictionary = {'size': 3, 'id': 1948, 'name': "Washer"}
@@ -680,27 +700,104 @@ ValueError: dictionary update sequence element #1 has length 3; 2 is required
 |d.pop(k) |Returns key **k**'s associated value and removes the item whose key is **k**, or raises a KeyError exception if **k** isn’t in **d** |
 |d.setdefault(k, v) |The same as the **dict.get()** method, except that if the key is not in dict **d**, a new item is inserted with the key **k**, and with a value of None or of **v** if **v** is given
 
+
+**Dictionary Examples**:
+
+**1.** Print the dictionary keys along with the corresponding values.
+
 ```diff
-->>> dictionary = {'id': 1948, 'size': 3, 'name': "Washer"}
-->>> for i in dictionary.items():
-->>>	print(i[0],i[1])
-	
-id 1948
-size 3
-name Washer
+## Approach 1
+dictionary = {"apple": 9, "orange": 5, "grape": 10}
 
-->>> dictionary = {'x': 1, 'y': 2, 'z': 3}
-->>> for key in dictionary.keys():
-->>>	print( key, 'corresponds to', dictionary [key])
-	
-x corresponds to 1
-z corresponds to 3
-y corresponds to 2
+for i, j in dictionary.items():
+    print(i, j)
 
-->>> dictionary = {'id': 1948, 'size': 3, 'name': "Washer"}
-->>> print(len(dictionary))
-3
+## Approach 2
+dictionary = {"apple": 9, "orange": 5, "grape": 10}
+
+for i in dictionary.items():
+    print(i[0], i[1])
+
+
+## Approach 3
+dictionary = {"apple": 9, "orange": 5, "grape": 10}
+
+for i in dictionary.keys():
+    print(i, dictionary[i])
 ```
+
+**2.** Calculate the total price of each item present from the below dictionaries.
+
+quantity = {"apple": 9, "orange": 5, "grape": 10}\
+price = {"grape": 35, "apple": 50, "orange": 60}
+
+```diff
+quantity = {"apple": 9, "orange": 5, "grape": 10}    
+price = {"grape": 35, "apple": 50, "orange": 60}
+
+for i in quantity.keys():
+   total =  quantity[i]*price[i]
+   print("Total price of {0}s is {1}".format(i, total))
+```
+
+**3.** Calculate the total price of entire stock from the below dictionaries.
+
+quantity = {"apple": 9, "orange": 5, "grape": 10}\
+price = {"grape": 35, "apple": 50, "orange": 60}
+
+```diff
+quantity = {"apple": 9, "orange": 5, "grape": 10}    
+price = {"grape": 35, "apple": 50, "orange": 60}
+total = 0
+
+for i in quantity.keys():
+   total = total + quantity[i]*price[i] 
+
+print("Total price = {0}".format(total))
+```
+
+**4.** From the below dictionary, add all profits of Google from year 2008 and 2010.
+
+**{2008: {"Google": 10.98, "Nokia": 3.45}, 2009: {"Nokia": 4.67}, 2010: {"Google": 9.89}}**
+
+```diff
+## Wrong approach
+
+profits_year = {2008: {"Google": 10.98, "Nokia": 3.45}, 2009: {"Nokia": 4.67}, 2010: {"Google": 9.89}}
+
+profit_google = 0
+
+for i in profits_year.values():
+    profit_google = profit_google + i["Google"]
+
+print("Google's profit: ", profit_google)
+
+
+## Wrong approach
+
+profits_year = {2008: {"Google": 10.98, "Nokia": 3.45}, 2009: {"Nokia": 4.67}, 2010: {"Google": 9.89}}
+
+profit_google = 0
+
+for i in profits_year.values():
+    profit_google = profit_google + i.get("Google")
+
+print("Google's profit: ", profit_google)
+
+
+## Correct approach
+
+profits_year = {2008: {"Google": 10.98, "Nokia": 3.45}, 2009: {"Nokia": 4.67}, 2010: {"Google": 9.89}}
+
+profit_google = 0
+
+for i in profits_year.values():
+    profit_google = profit_google + i.get("Google", 0)
+
+print("Google's profit: ", profit_google)
+```
+
+**2.** 
 
 ## Programming Practice
 
