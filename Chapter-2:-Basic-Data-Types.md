@@ -172,34 +172,35 @@ True
 
 **Jump to [Control Structures](https://github.com/VinGok/Python-Basics/wiki/Chapter-4:-Control-Structures) and return to this point** 
 
-**Base Conversion Functions**
+***
 
-|Syntax |Description|
-|-------------------|---------------------------------------------------------------------------------------|
-|bin(i)| Returns the binary representation of int **i** as a string|
-|hex(i)|Returns the hexadecimal representation of **i** as a string |
-|oct(i)|Returns the octal representation of **i** as a string |
-|int(i)| Converts object **i** to an integer; raises ValueError on failure—or TypeError if **i**'s data type does not support integer conversion. If **i** is a floating-point number, the fractional part it is truncated.|
-|int(i, base)         | Converts string **i** to an integer; raises ValueError on failure. The base argument should be an integer between 2 and 36 inclusive.|
+## Base system
+
+Number base system provides different forms of representing a number analogous to representing length in centimeter, inch, foot, yard, miles, etc. However, one could easily convert from one form to another when necessary. 
+
+Commonly used base systems are binary (0, 1), octal (0 to 8), decimal (0 to 9), and hexadecimal (0 to 9, A to F).
 
 **Steps for base conversion**
 
-1. Decimal to binary 
-- Go on **dividing** decimal number **d** by 2 until it is no more divisible
+**1. Decimal to binary** 
+- **Divide** the decimal number by 2 until it is no more divisible
 - After each division, note down the remainders (1 or 0)
-- At the end, write the remainders in reverse chronological order to get the binary equivalent of **d** </br></br>
+- At the end, write the remainders in reverse chronological order to get the binary equivalent </br></br>
 
-
-2. Binary to decimal
+**2. Binary to decimal**
 - Associate each digit of binary number with 2<sup>x</sup>, where x = 0 for the rightmost digit and increases by 1 per digit to it's left
 - **Multiply** each digit with the corresponding pow(2, x)
-- Add all products to get the decimal number
+- Add all products to get the decimal equivalent
 
-3. Decimal to any
-- Replace 2 in (1) by the current base
 
-4. Any to decimal
-- Replace 2 in (2) by the current base
+**Base Conversion Functions**
+
+|Syntax |Description|
+|---------------------------|---------------------------------------------------------------------------------------|
+|bin(i)| Returns the binary representation of int **i** as a string|
+|hex(i)|Returns the hexadecimal representation of **i** as a string |
+|oct(i)|Returns the octal representation of **i** as a string |
+|int(i, b)| Converts string **i** to an integer; raises ValueError on failure. The argument **b** should be an integer between 2 and 36, inclusive of both.|
 
 
 ```diff
@@ -212,15 +213,40 @@ True
 ->>> int('1010')
 1010
 
-->>> int('giraffe',20)
-ValueError: invalid literal for int() with base 20: 'giraffe'
+->>> oct(40)
+'0o50'
 
-->>> int('giraffe',28)
-8036858914
+->>> int ('50', 8)
+40
+
+->>> hex(255)
+'0xff'
+
+->>> int('ff', 16)
+255
 ```
 
-##Programming Practice 
-3. Convert 120 in octal to hexadecimal number system.
+**Example**: 
+
+**1.** Convert 150 in octal to hexadecimal number system.
+
+```diff
+dec = int('150', 8)
+print(hex(dec))
+```
+
+**2.** Convert 43 in 5-base to octal number system.
+
+```diff
+dec = int('43', 5)
+print(oct(dec))
+```
+
+## Programming Practice 
+
+**1.** Convert the list of base-20 numbers into a list of hexadecimal numbers.
+
+list_hex = ['AAB', '1039', '2GA3', 'JGH9']
  
 ***
 
