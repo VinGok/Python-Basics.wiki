@@ -711,13 +711,14 @@ dictionary = {"apple": 9, "orange": 5, "grape": 10}
 
 for i, j in dictionary.items():
     print(i, j)
+print()
 
 ## Approach 2
 dictionary = {"apple": 9, "orange": 5, "grape": 10}
 
 for i in dictionary.items():
     print(i[0], i[1])
-
+print()
 
 ## Approach 3
 dictionary = {"apple": 9, "orange": 5, "grape": 10}
@@ -740,23 +741,8 @@ for i in quantity.keys():
    print("Total price of {0}s is {1}".format(i, total))
 ```
 
-**3.** Calculate the total price of entire stock from the below dictionaries.
 
-quantity = {"apple": 9, "orange": 5, "grape": 10}\
-price = {"grape": 35, "apple": 50, "orange": 60}
-
-```diff
-quantity = {"apple": 9, "orange": 5, "grape": 10}    
-price = {"grape": 35, "apple": 50, "orange": 60}
-total = 0
-
-for i in quantity.keys():
-   total = total + quantity[i]*price[i] 
-
-print("Total price = {0}".format(total))
-```
-
-**4.** From the below dictionary, add all profits of Google from year 2008 and 2010.
+**3.** From the below dictionary, add all profits of Google from year 2008 and 2010.
 
 **{2008: {"Google": 10.98, "Nokia": 3.45}, 2009: {"Nokia": 4.67}, 2010: {"Google": 9.89}}**
 
@@ -771,7 +757,7 @@ for i in profits_year.values():
     profit_google = profit_google + i["Google"]
 
 print("Google's profit: ", profit_google)
-
+print()
 
 ## Wrong approach
 
@@ -783,7 +769,7 @@ for i in profits_year.values():
     profit_google = profit_google + i.get("Google")
 
 print("Google's profit: ", profit_google)
-
+print()
 
 ## Correct approach
 
@@ -797,9 +783,38 @@ for i in profits_year.values():
 print("Google's profit: ", profit_google)
 ```
 
-**2.** 
+**4.** Below are two dictionaries **dict1** and **dict2**. Add the keys of **dict2** along with their values that are not present in **dict1**. For keys of **dict2** that are already present in **dict1**, do not add update.
+
+```diff
+dict1 = {1: "a", 2: "b", 3: "c", 9: "e", 5: "s"}
+dict2 = {2: "f", 4: "b", 6: "c", 1: "e", 10: "s"}
+
+for i in dict2.keys():
+    dict1.setdefault(i, dict2[i])
+
+print(dict1)
+```
+
+
+***
 
 ## Programming Practice
+
+**1.** Calculate the total price of entire stock from the below dictionaries.
+
+quantity = {"apple": 9, "orange": 5, "grape": 10}\
+price = {"grape": 35, "apple": 50, "orange": 60}
+
+**2.** Below are two dictionaries: **course** containing course names, and **score_name** containing the scores attained by the students in the respective courses. For example, in **Python** course, **Student_1** scored 90 and **Student_2** scored 90. In **Algorithms**, **Student_1** scored 80 and **Student_2** scored 85.
+
+**course**= ("Python", "Algorithms", "Calculus")\
+**score_name**= [([90, "Student_1"], [90, "Student_2"]), ([80, "Student_1"], [85, "Student_2"]), ([72, "Student_1"], [65, "Student_2"])]
+
+Create a dictionary that consists of course names as keys, and student-score as values as shown below.
+
+dictionary = {'Python': {'Student_1': 90, 'Student_2': 90}, 'Algorithms': {'Student_1': 80, 'Student_2': 85}, 'Calculus': {'Student_1': 72, 'Student_2': 65}}
+
+ 
 
 **4.** Below are two dictionaries: **companies_2010** containing the list of companies that existed in 2010 along with their corresponding worth in million Euros, and **companies_2012** containing the list of companies that existed in 2012 along with their corresponding worth in million Euros. Assume that all companies that existed in 2012 but not in 2010 were all established in 2011, and all companies present in **companies_2010** but not in **companies_2012** were shut down due to loss. Write a Python program for the following tasks.
 1. Create a dictionary **companies_profit** that consists of companies (keys) that have generated profits along with their total profits (value).
