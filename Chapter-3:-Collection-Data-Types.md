@@ -805,38 +805,12 @@ print(dict1)
 quantity = {"apple": 9, "orange": 5, "grape": 10}\
 price = {"grape": 35, "apple": 50, "orange": 60}
 
-**2.** Below are two dictionaries: **course** containing course names, and **score_name** containing the scores attained by the students in the respective courses. For example, in **Python** course, **Student_1** scored 90 and **Student_2** scored 90. In **Algorithms**, **Student_1** scored 80 and **Student_2** scored 85.
-
-**course**= ("Python", "Algorithms", "Calculus")\
-**score_name**= [([90, "Student_1"], [90, "Student_2"]), ([80, "Student_1"], [85, "Student_2"]), ([72, "Student_1"], [65, "Student_2"])]
-
-Create a dictionary that consists of course names as keys, and student-score as values as shown below.
-
-dictionary = {'Python': {'Student_1': 90, 'Student_2': 90}, 'Algorithms': {'Student_1': 80, 'Student_2': 85}, 'Calculus': {'Student_1': 72, 'Student_2': 65}}
-
- 
-
-**4.** Below are two dictionaries: **companies_2010** containing the list of companies that existed in 2010 along with their corresponding worth in million Euros, and **companies_2012** containing the list of companies that existed in 2012 along with their corresponding worth in million Euros. Assume that all companies that existed in 2012 but not in 2010 were all established in 2011, and all companies present in **companies_2010** but not in **companies_2012** were shut down due to loss. Write a Python program for the following tasks.
-1. Create a dictionary **companies_profit** that consists of companies (keys) that have generated profits along with their total profits (value).
-2. Create a dictionary **companies_loss** that consists of companies (keys) that have faced losses and their total loss (value), assuming that a company shuts down as soon as the profit reached zero.
-3. Create a dictionary **companies_loss** that consists of companies that were shut down (keys) along with their total loss (value), assuming that a company shuts down as soon as its worth reaches zero.
-4. Create a dictionary **companies_open** that consists of companies that were opened after 2010 (keys) along with their total worth (value).
-
-**companies_2010** = {"Amazon": 2.39, "Google": 3.56, "JawBone":0.22, "Apple": 3.4, "Nokia": 1.67, "Invento": 0.3, "Virtualado": "0.21", "Quixey": 1.11}
-
-**companies_2012** = {"DuckDuckGo": 0.45, "Amazon": 4.89, "Google": 6.99, "Apple": 6.4, "Nokia": 1.99, "Invento": 2.13, "Quora": 0.25}
-
-**5.** Below are two dictionaries: **name** containing the mapping between registration numbers and names of authors, and **books** containing the mapping between registration numbers and number of published articles. Write a python program to list the registration number, name, and number of published books of all students whose first and/or second names begin with 'S'.
+**2.** **5.** Below are two dictionaries: **name** containing the mapping between registration numbers and names of authors, and **books** containing the mapping between registration numbers and number of published articles. Write a python program to list the registration number, name, and number of published books of all students whose first and/or second names begin with 'S'.
 
 **name** = {1140 : "Sally Floyd", 1156 : "Steven Low", 1157: "Hari Balakrishnan", 1136: "Subhasis Chaudhuri", 1142: "Keith Ross", 1190 : "Mark Handley", 1185: "Ben Shneiderman", 1179: "Alex Smola", 1165: "Henning Schulzrinne", 1197: "Jim Kurose"}
 
-**books** = {1140 : 14, 1156 : 23, 1157: 17, 1136: 10, 1142: 8, 1190 : 11, 1185: 5, 1179: 8, 1165: 6, 1197: 7}
 
-**6.** Output the dictionary entries whose _values_ are prime numbers.
-
-**items** = {'1': 163, '2': 7, '3': 19, '4': 23, '5': 33, '6': 20, '7': 101, '8': 92} 
-
-**7.** The below lists contain items located in various storehouses of a retail company and their corresponding price. Write a Python code to display all available items along with their total prices across storehouses.
+**3.** The below lists contain items located in various storehouses of a retail company and their corresponding price. Write a Python code to display all available items along with their total prices across storehouses.
 
 **store_1** = [{'Apple': 3900, 'Orange': 1875, 'Mango': 2500}, {'Carrot': 1100, 'Cucumber': 900}]
 
