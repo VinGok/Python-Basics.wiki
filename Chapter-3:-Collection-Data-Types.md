@@ -716,14 +716,14 @@ dictionary = {"apple": 9, "orange": 5, "grape": 10}
 
 for i in dictionary.values():
     print(i)
-print()
+
 
 ## Approach 3
 dictionary = {"apple": 9, "orange": 5, "grape": 10}
 
 for i, j in dictionary.items():
     print(i, j)
-print()
+
 ```
 
 **2.** Calculate the total price of each group present from the below dictionaries.
