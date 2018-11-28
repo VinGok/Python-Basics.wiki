@@ -609,11 +609,11 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 
 In the below sequence consisting of companies and their corresponding profits, find the profit of the company **Godrej**.
 
- **(('Google', 10.6), ('Quora', 0.6), ('Godrej', 6.76), ('Microsoft', 6.8))**
+ **[('Google', 10.6), ('Quora', 0.6), ('Godrej', 6.76), ('Microsoft', 6.8)]**
 
 ```diff
 ## Using lists
-list_company = (('Google', 10.6), ('Quora', 0.6), ('Godrej', 6.76), ('Microsoft', 6.8))
+list_company = [['Google', 10.6], ['quora', 0.6], ['Godrej', 6.76], ['Microsoft', 6.8]]
 for i in list_company:
     if (i[0] == "Godrej"):
         print ("Godrej's profit = ", i[1])
