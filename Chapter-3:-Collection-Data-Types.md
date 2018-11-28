@@ -496,7 +496,6 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 
 **Assignment** 
 - binds the copy to the same reference
-- the reference may or may not change depending on the operation
 
 ```diff
 ## Assignment operation without change of reference
@@ -512,16 +511,14 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 ->>> parent.append(5)
 ->>> print (child, parent)
 [1, 2, 3, 4, 5] [1, 2, 3, 4, 5]
-
-->>> del parent
-->>> print (child)
-[1, 2, 3, 4, 5] 
 ```
 
 **Shallow copy** 
+
 - one level deeper copying than assignment
-- copies the reference for child objects
+- copies the references for level-1 objects  
 - slicing is nothing but shallow copying
+
 ```diff
 ## Modifying a list of lists
 ->>> import copy
@@ -608,7 +605,9 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 - values may be objects of any type i.e. mutable or immutable; can be non-unique
 - mutable data type - can add, modify, replace items
 
-**Tuple/List v/s dictionary example**: In the below sequence consisting of companies and their corresponding profits, find the profit of the company **Godrej**.
+**List v/s dictionary example**:
+
+In the below sequence consisting of companies and their corresponding profits, find the profit of the company **Godrej**.
 
  **(('Google', 10.6), ('Quora', 0.6), ('Godrej', 6.76), ('Microsoft', 6.8))**
 
@@ -621,7 +620,7 @@ for i in list_company:
         break
 
 
-## Using lists   
+## Using dictionaries
 list_company = [['Google', 10.6], ['quora', 0.6], ['Godrej', 6.76], ['Microsoft', 6.8]]
 dictionary = dict(list_company)
 print("Godrej's profit = ", dictionary['Godrej'])
@@ -644,8 +643,8 @@ print("Godrej's profit = ", dictionary['Godrej'])
 
 ->>> dictionary = {1: ["random", 3.45, ("hello", 2)], ("tuple", "as", "key"): ["list", "as", "value"]}
 ->>> dictionary[1].append(-239)
-->>> print(dictionary)
-{1: ['random', 3.45, ('hello', 2), -239], ('tuple', 'as', 'key'): ['list', 'as', 'value']}
+->>> print(dictionary[1])
+['random', 3.45, ('hello', 2), -239]
 
 ->>> dictionary = {1: ["random", 3.45, ("hello", 2)], ("tuple", "as", "key"): ["list", "as", "value"]}
 ->>> print(dictionary[1][0].split('n'))
@@ -654,7 +653,7 @@ print("Godrej's profit = ", dictionary['Godrej'])
 ->>> dictionary = {1: {1: "A", 2: "B", 3: "C"}, (3, 4, 5): [6, 7, 8]}
 ->>> dictionary[1][2] = "D"
 ->>> print(dictionary)
-{1: {1: 'A', 2: 'D', 3: 'C'}, (3, 4, 5): [6, 7, 8]}
+{1: 'A', 2: 'D', 3: 'C'}
 
 ->>> list_int = [(1, "this"), (2, "is"), (5, "an"), (6, "example")]
 ->>> dictionary = dict(list_int)
@@ -692,8 +691,8 @@ ValueError: dictionary update sequence element #1 has length 3; 2 is required
 
 |Syntax| Description|
 |---------------------|--------------------------------------------------------------------------|
-|d.values() |Returns an iterable of all the values in dict **d** |
 |d.keys() |Returns an iterable of all the keys in dict **d**|
+|d.values() |Returns an iterable of all the values in dict **d** |
 |d.items() |Returns an iterable all the *(key, value)* pairs in dict **d**|
 |d.get(k) |Returns key **k**'s associated value, or None if **k** is not in dict **d**|
 |d.get(k, v) |Returns key **k**'s associated value, or v if **k** is not in dict **d** |
@@ -709,25 +708,25 @@ ValueError: dictionary update sequence element #1 has length 3; 2 is required
 ## Approach 1
 dictionary = {"apple": 9, "orange": 5, "grape": 10}
 
-for i, j in dictionary.items():
-    print(i, j)
-print()
+for i in dictionary.keys():
+    print(i, dictionary[i])
 
 ## Approach 2
 dictionary = {"apple": 9, "orange": 5, "grape": 10}
 
-for i in dictionary.items():
-    print(i[0], i[1])
+for i in dictionary.values():
+    print(i)
 print()
 
 ## Approach 3
 dictionary = {"apple": 9, "orange": 5, "grape": 10}
 
-for i in dictionary.keys():
-    print(i, dictionary[i])
+for i, j in dictionary.items():
+    print(i, j)
+print()
 ```
 
-**2.** Calculate the total price of each item present from the below dictionaries.
+**2.** Calculate the total price of each group present from the below dictionaries.
 
 quantity = {"apple": 9, "orange": 5, "grape": 10}\
 price = {"grape": 35, "apple": 50, "orange": 60}
@@ -751,43 +750,43 @@ for i in quantity.keys():
 
 profits_year = {2008: {"Google": 10.98, "Nokia": 3.45}, 2009: {"Nokia": 4.67}, 2010: {"Google": 9.89}}
 
-profit_google = 0
+profit = 0
 
 for i in profits_year.values():
-    profit_google = profit_google + i["Google"]
+    profit = profit + i["Google"]
 
-print("Google's profit: ", profit_google)
-print()
+print("Google's profit: ", profit)
+
 
 ## Wrong approach
 
 profits_year = {2008: {"Google": 10.98, "Nokia": 3.45}, 2009: {"Nokia": 4.67}, 2010: {"Google": 9.89}}
 
-profit_google = 0
+profit = 0
 
 for i in profits_year.values():
-    profit_google = profit_google + i.get("Google")
+    profit = profit + i.get("Google")
 
-print("Google's profit: ", profit_google)
-print()
+print("Google's profit: ", profit)
+
 
 ## Correct approach
 
 profits_year = {2008: {"Google": 10.98, "Nokia": 3.45}, 2009: {"Nokia": 4.67}, 2010: {"Google": 9.89}}
 
-profit_google = 0
+profit = 0
 
 for i in profits_year.values():
-    profit_google = profit_google + i.get("Google", 0)
+    profit_google = profit + i.get("Google", 0)
 
-print("Google's profit: ", profit_google)
+print("Google's profit: ", profit)
 ```
 
 **4.** Below are two dictionaries **dict1** and **dict2**. Add the keys of **dict2** along with their values that are not present in **dict1**. For keys of **dict2** that are already present in **dict1**, do not add update.
 
 ```diff
-dict1 = {1: "a", 2: "b", 3: "c", 9: "e", 5: "s"}
-dict2 = {2: "f", 4: "b", 6: "c", 1: "e", 10: "s"}
+dict1 = {1: "a", 2: "b", 3: "c", 9: "e"}
+dict2 = {2: "f", 4: "b", 6: "c", 1: "e"}
 
 for i in dict2.keys():
     dict1.setdefault(i, dict2[i])
@@ -805,18 +804,12 @@ print(dict1)
 quantity = {"apple": 9, "orange": 5, "grape": 10}\
 price = {"grape": 35, "apple": 50, "orange": 60}
 
-**2.** **5.** Below are two dictionaries: **name** containing the mapping between registration numbers and names of authors, and **books** containing the mapping between registration numbers and number of published articles. Write a python program to list the registration number, name, and number of published books of all students whose first and/or second names begin with 'S'.
+**2.** Below are two dictionaries: **names** containing author registration numbers (keys) and author names (values), and **books** containing author registration numbers (keys) and number of published articles (values). Write a python program to list the registration number, name, and number of published books of all author whose first and/or second names begin with 'S'.
 
-**name** = {1140 : "Sally Floyd", 1156 : "Steven Low", 1157: "Hari Balakrishnan", 1136: "Subhasis Chaudhuri", 1142: "Keith Ross", 1190 : "Mark Handley", 1185: "Ben Shneiderman", 1179: "Alex Smola", 1165: "Henning Schulzrinne", 1197: "Jim Kurose"}
+**names** = {1140 : "Sally Floyd", 1156 : "Steven Low", 1157: "Hari Balakrishnan", 1136: "Subhasis Chaudhuri", 1142: "Keith Ross", 1190 : "Mark Handley", 1185: "Ben Shneiderman", 1179: "Alex Smola", 1165: "Henning Schulzrinne", 1197: "Jim Kurose"}
 
+**books** = {1185: 5, 1140 : 14, 1157: 17, 1136: 10, 1156 : 23, 1142: 8, 1190 : 11, 1179: 8, 1165: 6, 1197: 7}
 
-**3.** The below lists contain items located in various storehouses of a retail company and their corresponding price. Write a Python code to display all available items along with their total prices across storehouses.
-
-**store_1** = [{'Apple': 3900, 'Orange': 1875, 'Mango': 2500}, {'Carrot': 1100, 'Cucumber': 900}]
-
-**store_2** = [{'Grape': 1350, 'Orange': 3619, 'Pear': 1250, 'Watermelon': 1659}, {'Cucumber': 1100, 'Peas': 1200, 'Potato': 1678}]
-
-**store_3** = [{'Apple': 1200, 'Pear': 1187, 'Peach': 600}, {'Potato': 1100, 'Tomato': 4200}]
 
 
 ***
