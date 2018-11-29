@@ -777,7 +777,7 @@ profits_year = {2008: {"Google": 10.98, "Nokia": 3.45}, 2009: {"Nokia": 4.67}, 2
 profit = 0
 
 for i in profits_year.values():
-    profit_google = profit + i.get("Google", 0)
+    profit = profit + i.get("Google", 0)
 
 print("Google's profit: ", profit)
 ```
