@@ -1095,21 +1095,23 @@ dic={'golden coin':
     'ruby': 
               {'price': 1000, 'weight': 200, 'amount': 2}}
 ```
-# Practice
+### Practice
 You have to divide all your crew members into 2 teams with the next rules: those who are elder than 40 y.o. or younger than 20, should be on the first ship and all the others - on the second. It will helps the young sailors gain the experience of the elder collegues. The input data will be the dictionary where keys will be the surnames of the sailors and the values will be their ages. After the crew formating, you should sort all of the sailors in the alphabetical order in the each list of surnames.
 
-Input: Dictionary with the sailors and their ages.
+Input: Dictionary with the sailors and their ages. The method two_teams is up to you.
 e.g.
-**two_teams**({
+```diff
+two_teams({
     'Smith': 34,
     'Wesson': 22,
     'Coleman': 45,
     'Abrahams': 19})
-
-Output: List of the lists with 2 teams.
-[['Abrahams', 'Coleman'], ['Smith', 'Wesson']]
-
 ```
+Output: List of the lists with 2 teams.
+```diff
+[['Abrahams', 'Coleman'], ['Smith', 'Wesson']]
+```
+
 ### Filter function
 ```diff
 ->>> is_even = lambda item: item[1] % 2 == 0
