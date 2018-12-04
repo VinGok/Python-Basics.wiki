@@ -962,15 +962,15 @@ Above function name is add, it expects two arguments x and y and returns their s
 
 Let’s see how we can convert the above function into a lambda function:
 ```diff
-add = lambda x, y : x + y 
+->>> add = lambda x, y : x + y 
   
-print add(2, 3) # Output: 5
+->>> print add(2, 3) # Output: 5
 ```
 In lambda x, y: x + y; x and y are arguments to the function and x + y is the expression which gets executed and its values is returned as output.
 
 lambda x, y: x + y returns a function object which can be assigned to any variable, in this case function object is assigned to the add variable.
 ```diff
-type (add) # Output: function
+->>> type(add) # Output: function
 ```
 If we check type of add, it is a function.
 
@@ -986,25 +986,25 @@ Example:
 ```diff
 def multiply2(x):
   return x * 2
-map(multiply2, [1, 2, 3, 4]) # Output [2, 4, 6, 8]
+->>> map(multiply2, [1, 2, 3, 4]) # Output [2, 4, 6, 8]
 ```
 In the above example, map executes multiply2 function for each element in the list i.e. 1, 2, 3, 4 and returns [2, 4, 6, 8]
 
 Let’s see how we can write the above code using map and lambda.
 ```diff
-map(lambda x : x*2, [1, 2, 3, 4]) #Output [2, 4, 6, 8]
+->>> map(lambda x : x*2, [1, 2, 3, 4]) #Output [2, 4, 6, 8]
 ```
 Just one line of code and that’s it.
 
 **Iterating over a dictionary using map and lambda**
 ```diff
-dict_a = [{'name': 'python', 'points': 10}, {'name': 'java', 'points': 8}]
+->>> dict_a = [{'name': 'python', 'points': 10}, {'name': 'java', 'points': 8}]
   
-map(lambda x : x['name'], dict_a) # Output: ['python', 'java']
+->>> map(lambda x : x['name'], dict_a) # Output: ['python', 'java']
   
-map(lambda x : x['points']*10,  dict_a) # Output: [100, 80]
+->>> map(lambda x : x['points']*10,  dict_a) # Output: [100, 80]
 
-map(lambda x : x['name'] == "python", dict_a) # Output: [True, False]
+->>> map(lambda x : x['name'] == "python", dict_a) # Output: [True, False]
 ```
 In the above example, each dict of dict_a will be passed as parameter to the lambda function. Result of lambda function expression for each dict will be given as output.
 
@@ -1012,10 +1012,10 @@ Multiple iterables to the map function
 
 We can pass multiple sequences to the map functions as shown below:
 ```diff
-list_a = [1, 2, 3]
-list_b = [10, 20, 30]
+->>> list_a = [1, 2, 3]
+->>> list_b = [10, 20, 30]
   
-map(lambda x, y: x + y, list_a, list_b) # Output: [11, 22, 33]
+->>> map(lambda x, y: x + y, list_a, list_b) # Output: [11, 22, 33]
 ```
 Here, each i^th element of list_a and list_b will be passed as argument to the lambda function.
 
@@ -1025,12 +1025,12 @@ Neither we can access the elements of the map object with index nor we can use l
 
 We can force convert the map output i.e. the map object to list as shown below:
 ```diff
-map_output = map(lambda x: x*2, [1, 2, 3, 4])
-print(map_output) # Output: map object: <map object at 0x04D6BAB0>
+->>> map_output = map(lambda x: x*2, [1, 2, 3, 4])
+->>> print(map_output) # Output: map object: <map object at 0x04D6BAB0>
 
-list_map_output = list(map_output)
+->>> list_map_output = list(map_output)
 
-print(list_map_output) # Output: [2, 4, 6, 8]
+->>> print(list_map_output) # Output: [2, 4, 6, 8]
 
 ### filter
 **Basic syntax**
@@ -1042,46 +1042,47 @@ Like _map _function, _filter _function also returns a list of element. Unlike _m
 
 Example: Even number using _filter _function
 ```diff
-a = [1, 2, 3, 4, 5, 6]
-filter(lambda x : x % 2 == 0, a) # Output: [2, 4, 6]
+->>> a = [1, 2, 3, 4, 5, 6]
+->>> filter(lambda x : x % 2 == 0, a) # Output: [2, 4, 6]
 ```
 **Filter list of dicts**
 ```diff
-dict_a = [{'name': 'python', 'points': 10}, {'name': 'java', 'points': 8}]
+->>> dict_a = [{'name': 'python', 'points': 10}, {'name': 'java', 'points': 8}]
 
-filter(lambda x : x['name'] == 'python', dict_a) # Output: [{'name': 'python', 'points': 10}]
+->>> filter(lambda x : x['name'] == 'python', dict_a) # Output: [{'name': 'python', 'points': 10}]
 ```
 Similar to map, _filter _function in Python3 returns a _filter _object or the iterator which gets lazily evaluated. Neither we can access the elements of the filter object with index nor we can use len() to find the length of the filter object.
 ```diff
-list_a = [1, 2, 3, 4, 5]
+->>> list_a = [1, 2, 3, 4, 5]
 
-filter_obj = filter(lambda x: x % 2 == 0, list_a) # filter object <filter at 0x4e45890>
+->>> filter_obj = filter(lambda x: x % 2 == 0, list_a) # filter object <filter at 0x4e45890>
 
-even_num = list(filter_obj) # Converts the filer obj to a list
+->>> even_num = list(filter_obj) # Converts the filer obj to a list
 
 print(even_num) # Output: [2, 4]
 ```
 ### reduce
 Reduce is a really useful function for performing some computation on a list and returning the result. It applies a rolling computation to sequential pairs of values in a list. For example, if you wanted to compute the product of a list of integers. You need to iterate over the dictionary while reducing it with an initial value of zero. Note, iterating over a dictionary, actually iterates over the keys so you need to index the dictionary to get the value
 ```diff
-reduce(lambda x, key:x + h[key] * (h[key] - 1), h, 0)
+->>> reduce(lambda x, key:x + h[key] * (h[key] - 1), h, 0)
 ```
 Alternatively, as you are only interested in the values of the dictionary, caring least about the key, just iterate on the values of the dictionary
 ```diff
-reduce(lambda x, value:x + value * (value - 1), h.values(), 0)
+->>> reduce(lambda x, value:x + value * (value - 1), h.values(), 0)
 ```
 **Example**
 ```diff
-product = 1
+->>> product = 1
 
-list = [1, 2, 3, 4]
-for num in list:
-    product = product * num
+->>> list = [1, 2, 3, 4]
+->>> for num in list:
+...      product = product * num
 
-from functools import reduce
-product = reduce((lambda x, y: x * y), [1, 2, 3, 4])
-Explain the example
-
+->>> from functools import reduce
+->>> product = reduce((lambda x, y: x * y), [1, 2, 3, 4])
+```
+### Explain the example
+```diff
 dic={'golden coin': 
               {'price': 100, 'weight': 50, 'amount': 200}, 
     'silver coin': 
@@ -1091,30 +1092,31 @@ dic={'golden coin':
 
 
 # Uses the list composition to make the key value pairs over a dictionary.
-dict2list = lambda dic: [(k, v) for (k, v) in dic.items()]
+
+->>> dict2list = lambda dic: [(k, v) for (k, v) in dic.items()]
 
 # Use the built in dictionary constructor to convert the list.
-list2dict = lambda lis: dict(lis)
-```
-# Example Usage follows:
-```diff
-dict1 = { 'a':1, 'b':2, 'c':3, 'd':4 }
+->>> list2dict = lambda lis: dict(lis)
 
+# Example Usage follows:
+
+->>> dict1 = { 'a':1, 'b':2, 'c':3, 'd':4 }
+```
 ### Filter function
 ```diff
-is_even = lambda item: item[1] % 2 == 0
-
+->>> is_even = lambda item: item[1] % 2 == 0
+```
 ## Map functions
 ```diff
-add_two = lambda item: (item[0], item[1] + 2)
-add_sss = lambda item: ("%s SSS" % item[0], item[1])
+->>> add_two = lambda item: (item[0], item[1] + 2)
+->>> add_sss = lambda item: ("%s SSS" % item[0], item[1])
 ```
 ## Reduce function
 ```diff
-add_all = lambda x, y: ("%s %s" % (x[0], y[0]), x[1] + y[1])
+->>> add_all = lambda x, y: ("%s %s" % (x[0], y[0]), x[1] + y[1])
 
 # Make sure you have the [] around the reduce call.
-list2dict([reduce(add_all, map(add_two, map(add_sss, filter(is_even, dict2list( dict1 )))))])
+->>> list2dict([reduce(add_all, map(add_two, map(add_sss, filter(is_even, dict2list( dict1 )))))])
 ```
 Exaples of usage map,filter, reduce and others
 In Python3, the functionality of _map _and _filter _was intentionally changed to return iterators, and _reduce _was removed from being a built-in and placed in functools.reduce.
