@@ -1086,7 +1086,7 @@ Alternatively, as you are only interested in the values of the dictionary, carin
 ->>> from functools import reduce
 ->>> product = reduce((lambda x, y: x * y), [1, 2, 3, 4])
 ```
-### Explain the example
+### Explain the example - dictionary within dictionary
 ```diff
 dic={'golden coin': 
               {'price': 100, 'weight': 50, 'amount': 200}, 
@@ -1094,18 +1094,21 @@ dic={'golden coin':
               {'price': 10, 'weight': 20, 'amount': 1000}, 
     'ruby': 
               {'price': 1000, 'weight': 200, 'amount': 2}}
+```
+# Practice
+You have to divide all your crew members into 2 teams with the next rules: those who are elder than 40 y.o. or younger than 20, should be on the first ship and all the others - on the second. It will helps the young sailors gain the experience of the elder collegues. The input data will be the dictionary where keys will be the surnames of the sailors and the values will be their ages. After the crew formating, you should sort all of the sailors in the alphabetical order in the each list of surnames.
 
+Input: Dictionary with the sailors and their ages.
+e.g.
+**two_teams**({
+    'Smith': 34,
+    'Wesson': 22,
+    'Coleman': 45,
+    'Abrahams': 19})
 
-# Uses the list composition to make the key value pairs over a dictionary.
+Output: List of the lists with 2 teams.
+[['Abrahams', 'Coleman'], ['Smith', 'Wesson']]
 
-->>> dict2list = lambda dic: [(k, v) for (k, v) in dic.items()]
-
-# Use the built in dictionary constructor to convert the list.
-->>> list2dict = lambda lis: dict(lis)
-
-# Example Usage follows:
-
-->>> dict1 = { 'a':1, 'b':2, 'c':3, 'd':4 }
 ```
 ### Filter function
 ```diff
