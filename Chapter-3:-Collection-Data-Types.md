@@ -972,6 +972,10 @@ lambda x, y: x + y returns a function object which can be assigned to any variab
 ```diff
 ->>> type(add) # Output: function
 ```
+**Lambda and if,elif,else, multiple if**
+```diff
+->>> lambda x: x*10 if x<2 else (x**2 if x<4 else x+10)
+```
 If we check type of add, it is a function.
 
 Mostly lambda functions are passed as parameters to a function which expects a function objects as parameter like map, reduce, filter functions
@@ -1171,5 +1175,10 @@ List comprehension is a complete substitute for the lambda function as well as t
 # Generator comprehension
 # Is prime?
 ->>> all(number%x != 0 for x in range(2,number))
+# one way to change key and value in dictionary 
+->>> a={1:2,3:4,5:6,7:8}
+->>> b={v:k for k,v in a.items() if v > 4}
+->>> b
+{8: 7, 6: 5}
 ->>> 
 ```
