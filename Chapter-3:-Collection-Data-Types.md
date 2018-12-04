@@ -940,7 +940,211 @@ Sort the items on the basis of (i) IP addresses, (ii) number of attempts (if the
 
 Expected output: [('cd', 68), ('a', 34), ('gf', 25), ('me', 2.4), ('fg', -0.23), ('abc', -2.25)]
 ***
+## Lambda, filter, reduce and map
+The lambda operator or lambda function is **a way to create small anonymous functions**, i.e. functions without a name. These functions are throw-away functions, i.e. they are just needed where they have been created. Lambda functions are mainly used in combination with the functions _filter()_, _map()_ and _reduce()_. The lambda feature was added to Python due to the demand.
+
+### Basic syntax
+
+_lambda arguments : expression_
+lambda operator can have any number of arguments, but it can have only one expression. It cannot contain any statements and it returns a function object which can be assigned to any variable.
+
+**Example:**
+```diff
+# Call the function
+->>> add(2, 3)  # Output: 5
+```
+**Function in python:**
+```diff
+def add(x, y): 
+    return x + y
+```
+Above function name is add, it expects two arguments x and y and returns their sum.
+
+Let’s see how we can convert the above function into a lambda function:
+```diff
+add = lambda x, y : x + y 
+  
+print add(2, 3) # Output: 5
+```
+In lambda x, y: x + y; x and y are arguments to the function and x + y is the expression which gets executed and its values is returned as output.
+
+lambda x, y: x + y returns a function object which can be assigned to any variable, in this case function object is assigned to the add variable.
+```diff
+type (add) # Output: function
+```
+If we check type of add, it is a function.
+
+Mostly lambda functions are passed as parameters to a function which expects a function objects as parameter like map, reduce, filter functions
+
+### map
+**Basic syntax**
+
+_map(function_object, iterable1, iterable2,...)_
+map functions expects a function object and any number of iterables like list, dictionary, etc. It executes the function_object for each element in the sequence and returns a list of the elements modified by the function object.
+
+Example:
+```diff
+def multiply2(x):
+  return x * 2
+map(multiply2, [1, 2, 3, 4]) # Output [2, 4, 6, 8]
+```
+In the above example, map executes multiply2 function for each element in the list i.e. 1, 2, 3, 4 and returns [2, 4, 6, 8]
+
+Let’s see how we can write the above code using map and lambda.
+```diff
+map(lambda x : x*2, [1, 2, 3, 4]) #Output [2, 4, 6, 8]
+```
+Just one line of code and that’s it.
+
+**Iterating over a dictionary using map and lambda**
+```diff
+dict_a = [{'name': 'python', 'points': 10}, {'name': 'java', 'points': 8}]
+  
+map(lambda x : x['name'], dict_a) # Output: ['python', 'java']
+  
+map(lambda x : x['points']*10,  dict_a) # Output: [100, 80]
+
+map(lambda x : x['name'] == "python", dict_a) # Output: [True, False]
+```
+In the above example, each dict of dict_a will be passed as parameter to the lambda function. Result of lambda function expression for each dict will be given as output.
+
+Multiple iterables to the map function
+
+We can pass multiple sequences to the map functions as shown below:
+```diff
+list_a = [1, 2, 3]
+list_b = [10, 20, 30]
+  
+map(lambda x, y: x + y, list_a, list_b) # Output: [11, 22, 33]
+```
+Here, each i^th element of list_a and list_b will be passed as argument to the lambda function.
+
+In Python3, map function returns an iterator or map object which gets lazily evaluated. Just like zip function is lazily evaluated. Lazily evaluation is explained in more detail in the zip function article
+
+Neither we can access the elements of the map object with index nor we can use len() to find the length of the map object
+
+We can force convert the map output i.e. the map object to list as shown below:
+```diff
+map_output = map(lambda x: x*2, [1, 2, 3, 4])
+print(map_output) # Output: map object: <map object at 0x04D6BAB0>
+
+list_map_output = list(map_output)
+
+print(list_map_output) # Output: [2, 4, 6, 8]
+
+### filter
+**Basic syntax**
+
+_filter(function_object, iterable)_
+filter function expects two arguments, function_object and an iterable. function_object returns a boolean value. function_object is called for each element of the iterable and filter returns only those element for which the function_object returns true.
+
+Like _map _function, _filter _function also returns a list of element. Unlike _map _function _filter _function can only have one iterable as input.
+
+Example: Even number using _filter _function
+```diff
+a = [1, 2, 3, 4, 5, 6]
+filter(lambda x : x % 2 == 0, a) # Output: [2, 4, 6]
+```
+**Filter list of dicts**
+```diff
+dict_a = [{'name': 'python', 'points': 10}, {'name': 'java', 'points': 8}]
+
+filter(lambda x : x['name'] == 'python', dict_a) # Output: [{'name': 'python', 'points': 10}]
+```
+Similar to map, _filter _function in Python3 returns a _filter _object or the iterator which gets lazily evaluated. Neither we can access the elements of the filter object with index nor we can use len() to find the length of the filter object.
+```diff
+list_a = [1, 2, 3, 4, 5]
+
+filter_obj = filter(lambda x: x % 2 == 0, list_a) # filter object <filter at 0x4e45890>
+
+even_num = list(filter_obj) # Converts the filer obj to a list
+
+print(even_num) # Output: [2, 4]
+```
+### reduce
+Reduce is a really useful function for performing some computation on a list and returning the result. It applies a rolling computation to sequential pairs of values in a list. For example, if you wanted to compute the product of a list of integers. You need to iterate over the dictionary while reducing it with an initial value of zero. Note, iterating over a dictionary, actually iterates over the keys so you need to index the dictionary to get the value
+```diff
+reduce(lambda x, key:x + h[key] * (h[key] - 1), h, 0)
+```
+Alternatively, as you are only interested in the values of the dictionary, caring least about the key, just iterate on the values of the dictionary
+```diff
+reduce(lambda x, value:x + value * (value - 1), h.values(), 0)
+```
+**Example**
+```diff
+product = 1
+
+list = [1, 2, 3, 4]
+for num in list:
+    product = product * num
+
+from functools import reduce
+product = reduce((lambda x, y: x * y), [1, 2, 3, 4])
+Explain the example
+
+dic={'golden coin': 
+              {'price': 100, 'weight': 50, 'amount': 200}, 
+    'silver coin': 
+              {'price': 10, 'weight': 20, 'amount': 1000}, 
+    'ruby': 
+              {'price': 1000, 'weight': 200, 'amount': 2}}
 
 
+# Uses the list composition to make the key value pairs over a dictionary.
+dict2list = lambda dic: [(k, v) for (k, v) in dic.items()]
+
+# Use the built in dictionary constructor to convert the list.
+list2dict = lambda lis: dict(lis)
+```
+# Example Usage follows:
+```diff
+dict1 = { 'a':1, 'b':2, 'c':3, 'd':4 }
+
+### Filter function
+```diff
+is_even = lambda item: item[1] % 2 == 0
+
+## Map functions
+```diff
+add_two = lambda item: (item[0], item[1] + 2)
+add_sss = lambda item: ("%s SSS" % item[0], item[1])
+```
+## Reduce function
+```diff
+add_all = lambda x, y: ("%s %s" % (x[0], y[0]), x[1] + y[1])
+
+# Make sure you have the [] around the reduce call.
+list2dict([reduce(add_all, map(add_two, map(add_sss, filter(is_even, dict2list( dict1 )))))])
+```
+Exaples of usage map,filter, reduce and others
+In Python3, the functionality of _map _and _filter _was intentionally changed to return iterators, and _reduce _was removed from being a built-in and placed in functools.reduce.
+
+So, for _filter _and map, you can wrap them with list() to see the results like you did before.
+```diff
+->>> def f(x): return x % 2 != 0 and x % 3 != 0
+
+->>> list(filter(f, range(2, 25)))
+[5, 7, 11, 13, 17, 19, 23]
+->>> def cube(x): return x*x*x
+
+->>> list(map(cube, range(1, 11)))
+[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
+->>> import functools
+->>> def add(x,y): return x+y
+
+->>> functools.reduce(add, range(1, 11))
+55
+->>>
+
+->>> def f(x): return x % 2 != 0 and x % 3 != 0
+
+->>> [i for i in range(2, 25) if f(i)]
+[5, 7, 11, 13, 17, 19, 23]
+->>> def cube(x): return x*x*x
+
+->>> [cube(i) for i in range(1, 11)]
+[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
+->>>
+```
 
  
