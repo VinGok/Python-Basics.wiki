@@ -1059,7 +1059,7 @@ Similar to map, _filter _function in Python3 returns a _filter _object or the it
 
 ->>> even_num = list(filter_obj) # Converts the filer obj to a list
 
-print(even_num) # Output: [2, 4]
+->>> print(even_num) # Output: [2, 4]
 ```
 ### reduce
 Reduce is a really useful function for performing some computation on a list and returning the result. It applies a rolling computation to sequential pairs of values in a list. For example, if you wanted to compute the product of a list of integers. You need to iterate over the dictionary while reducing it with an initial value of zero. Note, iterating over a dictionary, actually iterates over the keys so you need to index the dictionary to get the value
@@ -1148,5 +1148,28 @@ So, for _filter _and map, you can wrap them with list() to see the results like 
 [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
 ->>>
 ```
+## List (not only) Comprehension
+List comprehension is an elegant way to define and create list in Python. 
 
- 
+List comprehension is a complete substitute for the lambda function as well as the functions map(), filter() and reduce(). For most people the syntax of list comprehension is easier to understand. 
+
+### Examples
+```diff
+->>> Celsius = [39.2, 36.5, 37.3, 37.8]
+->>> Fahrenheit = [ ((float(9)/5)*x + 32) for x in Celsius ]
+->>> print(Fahrenheit)
+[102.56, 97.700000000000003, 99.140000000000001, 100.03999999999999]
+->>> 
+```
+**Look at mighty Python**
+```diff
+->>> codes = [g + s + c for g in "MF" for s in "SMLX" for c in "BGW" if not (g == "F" and s == "X")]
+->>> codes
+['MSB', 'MSG', 'MSW', 'MMB', 'MMG', 'MMW', 'MLB', 'MLG', 'MLW', 'MXB', 'MXG', 'MXW',
+'FSB', 'FSG', 'FSW', 'FMB', 'FMG', 'FMW', 'FLB', 'FLG', 'FLW']
+
+# Generator comprehension
+# Is prime?
+->>> all(number%x != 0 for x in range(2,number))
+->>> 
+```
