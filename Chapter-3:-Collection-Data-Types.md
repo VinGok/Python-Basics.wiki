@@ -1066,6 +1066,7 @@ Similar to map, _filter _function in Python3 returns a _filter _object or the it
 ->>> print(even_num) # Output: [2, 4]
 ```
 ### reduce
+![](https://camo.githubusercontent.com/642b6b863e9ec8a7af3fb34a9a87249fe1612d13/68747470733a2f2f7777772e707974686f6e2d636f757273652e65752f696d616765732f7265647563655f6469616772616d2e706e67)
 Reduce is a really useful function for performing some computation on a list and returning the result. It applies a rolling computation to sequential pairs of values in a list. For example, if you wanted to compute the product of a list of integers. You need to iterate over the dictionary while reducing it with an initial value of zero. Note, iterating over a dictionary, actually iterates over the keys so you need to index the dictionary to get the value
 ```diff
 ->>> reduce(lambda x, key:x + h[key] * (h[key] - 1), h, 0)
