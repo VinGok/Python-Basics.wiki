@@ -974,7 +974,7 @@ print(list_prices)
 print(list(zip(prices.keys(), prices.values())))
 ```
 
-**12. ** Find the item with the highest price.
+**12.** Find the item with the highest price.
 
 ```diff
 prices = {
