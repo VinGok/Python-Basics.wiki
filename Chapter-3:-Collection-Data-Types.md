@@ -810,14 +810,12 @@ price = {"grape": 35, "apple": 50, "orange": 60}
 
 **books** = {1185: 5, 1140 : 14, 1157: 17, 1136: 10, 1156 : 23, 1142: 8, 1190 : 11, 1179: 8, 1165: 6, 1197: 7}
 
-
-
 ***
 
 **Iterables and Iterators**
 
 An **iterable** data type is one that can be iterated over and returns one item at a time. For example, string, list, tuples, set, and dictionary are all iterables.
-An **iterator** is an object that provides access to each successive item in an iterable.
+An **iterator** is an object that provides access to each item successively in an iterable.
 
 
 **Common Iterable Operators and Functions**
@@ -828,63 +826,111 @@ An **iterator** is an object that provides access to each successive item in an 
 |s * n| Returns a sequence that is int **n** concatenations of sequence **s**|
 |x in i|Returns True if item **x** is present in iterable **i** ; use **not in** to reverse the test|
 |len(x) |Returns the length of the iterable **x** at level-1.|
+|reversed(i)|Returns an iterator that returns the items from iterable **i** in reverse order|
 |max(i, key) |Returns the biggest item in iterable **i** or the item with the biggest **key** value if a key function is specified|
 |min(i, key) |Returns the smallest item in iterable **i** or the item with the smallest key(item) value if a **key** function is given|
-|reversed(i)|Returns an iterator that returns the items from iterable **i** in reverse order|
+|enumerate(i,start)|Normally used in **for** ... **in** loops to provide a sequence of (index, item) tuples with indexes starting at 0 or **start**|
+|zip(i1,..., iN)|Returns an iterator of tuples using the iterables **i1** to **iN**|
 |sorted(i,key,reverse)|Returns a list of the items from iterator **i** in ascending order; **key** is used to specify sorting parameter. If **reverse** is True the sorting is done in descending order.|
 |sum(i,start)|Returns the sum of the items in iterable **i** plus **start** (which defaults to 0); **i** may not contain strings|
-|zip(i1,..., iN)|Returns an iterator of tuples using the iterators **i1** to **iN**|
-|enumerate(i,start)|Normally used in **for** ... **in** loops to provide a sequence of (index, item) tuples with indexes starting at 0 or **start**|
 |all(i)| Returns True if every item in iterable **i** evaluates to **True**|
 |any(i) |Returns True if any item in iterable **i** evaluates to **True**|
 
+
+**Examples**
+
+**1. ** Check whether the key **apple** is present in dictionary **price**.
+
 ```diff
-->>> numbers_1 = [1, 2, 3, 4, 5, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 46, 47, 48, 49, 55, 56, 57, 58, 59, 60]
-->>> numbers_2 = [2, 4, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 76, 78, 80, 82]
-->>> print((31 in numbers_1) and (35 in numbers_2))
-False
+price = {"grape": 35, "apple": 50, "orange": 60}
+print("apple" in price.keys())
+```
 
-->>> print(pow(8, 2) not in numbers_2)
-True
+**2. ** Check whether the key **peach** is present in dictionary **price**.
 
-->>> languages = ['Python', 'C++', 'Java', 'Perl']
-->>> list1 = list(enumerate(languages))
-->>> for num, lang in list1:
-->>>     print ("{0} is at index {1}".format(lang, num))
-Python is at index 0
-C++ is at index 1
-Java is at index 2
-Perl is at index 3
+```diff
+price = {"grape": 35, "apple": 50, "orange": 60}
+fruits = set(price.keys())
+print('peach' in fruits)
+```
 
-## Find the maximum number
-->>> numbers = [16, 29, 35, 90, 65, 167, 98]
-->>> print(max(numbers))
-167
+**3. ** Find the element with maximum length.
 
-## Find the number with highest last digit
-->>> numbers = [16, 29, 35, 90, 65, 167, 98]
-->>> def last(num):
-->>>     return num%10
-->>> print (max(numbers, key=last))
+```diff
+languages = ('Python', 'C++', 'Java', 'Perl')
+print(max(languages, key = len))
+```
 
-## Find the longest item
-->>> languages = ['Python', 'C++', 'Java', 'Perl']
-->>> def length(lang):
-->>>     return len(lang)
-->>> print (max(languages, key=length))
-Python
+**4.** Find the maximum number in the below list.
 
-## Find longest item; in case of conflict find the one with highest first character
-->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
-->>> def largest(lang):
-->>>     return len(lang), lang[0]
-->>> print (max(languages, key=largest))
-Python
+```diff
+numbers = [16, 29, 35, 90, 65, 167, 98]
+print(max(numbers))
+```diff
 
-## Reversing a list
-->>> languages = ['Python', 'C++', 'Java', 'Perl', 'George']
-->>> print(list(reversed(languages)))
-['George', 'Perl', 'Java', 'C++', 'Python']
+**5.** Find the number with highest last digit
+
+```diff
+numbers = [16, 29, 35, 90, 65, 167, 98]
+
+## Method 1
+def last(num):
+    return num%10
+
+print (max(numbers, key=last))
+
+## Method 2
+def last(num):
+    num = str(num)
+    return num[-1]
+
+print (max(numbers, key=last))
+```
+
+**5.** Find the longest element in the list; in case of conflict find the one with highest first character
+
+```diff
+languages = ['Python', 'C++', 'Java', 'Perl', 'George']
+
+def largest(lang):
+    count = 0
+    for i in lang:
+        if i.lower() in "aeiou":
+            count = count + 1
+    return len(lang), count
+
+print (max(languages, key=largest))
+```
+
+**6.** Print list elements along with their corresponding indices.
+
+```diff
+languages = ['Python', 'C++', 'Java', 'Perl']
+list1 = list(enumerate(languages))
+for num, lang in list1:
+    print ("{0} is at index {1}".format(lang, num))
+```
+
+**7.** Assign student registration numbers starting from 11100 and print the names and corresponding numbers.
+```diff
+students = ['Alex', 'Veronika', 'Martin', 'Sowmya']
+
+for i in enumerate(students, 11100):
+    print ("{0}'s reg. number is {1}".format(i[1], i[0]))
+```
+
+**8.** Enumerate dictionary keys.
+
+```diff
+profits = {"Google": 10.98, "Nokia": 3.45, "Siemens": 2.67}
+
+print(list(enumerate(profits.keys())))
+```
+
+## Reversing a tuple
+->>> languages = ('Python', 'C++', 'Java', 'Perl', 'George'])
+->>> print(tuple(reversed(languages)))
+('George', 'Perl', 'Java', 'C++', 'Python')
 
 
 ->>> names = ['d', 'b', 'a', 'c']
@@ -923,7 +969,7 @@ sorted prices:
 ->>> price = dict(zip(prices.values(), prices.keys()))
 ->>> price
 {10.75: 'FB', 205.55: 'IBM', 612.78: 'AAPL', 45.23: 'ACME', 37.2: 'HPQ'}
-```
+
 
 ***
 ## Programming Practice:
