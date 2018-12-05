@@ -23,8 +23,7 @@ _{keyexpression: valueexpression for key, value in iterable} {keyexpression: val
 ->>> s
 [('Diary0002_watermark.tif', 43779222), ('Dopis Hindenburg.tif', 27879198), ('01-KfN1400010001_watermark.jpg', 6614857), ('Dopis Hindenburg_watermark.jpg', 2346677), ('6.zip', 1544925), ('tibia.jpg', 1245268),
 
-->>> file_sizes = {name: os.path.getsize(name) for name in os.listdir(".")
-if name.endswith(".tif") or name.endswith(".jpg")}
+->>> file_sizes = {name: os.path.getsize(name) for name in os.listdir(".") if name.endswith(".tif") or name.endswith(".jpg")}
 ->>> file_sizes
 {'Dopis Hindenburg_small.jpg': 42387, 'arcsight.jpg': 9294, '01-KfN1400010001_watermark.tif': 528000, '3.jpg': 4722, 'Dopis Hindenburg.tif': 27879198, '01-KfN1400010001_watermark.jpg': 6614857, 'tibia-watermarked.jpg': 339213, 'kdo2_watermark.jpg': 17844, 'Dopis Hindenburg_watermark.jpg': 2346677, 'baby_labut.jpg': 8678, '01-KfN1400010001-watermarked.tif': 8, 'brvnatka.jpg': 88393, 'Dopis Hindenburg.tif_small.jpg': 107001, 'logo_ju2_small.jpg': 79456, 'accept.jpg': 841, '5125a665-780a-4630-9e1a-0e06985ebb16_l.jpg': 123645, '01-KfN1400010001.tif': 535516, 'Diary0002_watermark.tif': 43779222, 'tibia.jpg': 1245268}
 
