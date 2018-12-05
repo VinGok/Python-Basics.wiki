@@ -814,8 +814,8 @@ price = {"grape": 35, "apple": 50, "orange": 60}
 
 **Iterables and Iterators**
 
-An **iterable** data type is one that can be iterated over and returns one item at a time. For example, string, list, tuples, set, and dictionary are all iterables.
-An **iterator** is an object that provides access to each item successively in an iterable.
+An **iterable** is an entity that can be iterated over in order to access successive items. For example, string, list, tuples, set, and dictionary are all iterables.\
+An **iterator** is an object that provides access to each item in an iterable.
 
 
 **Common Iterable Operators and Functions**
