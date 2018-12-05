@@ -1,8 +1,18 @@
 ### Dictionary Comprehensions
 A dictionary comprehension is an expression and a loop with an optional condition enclosed in braces, very similar to a set comprehension. Like list and set comprehensions, two syntaxes are supported:
 
-{keyexpression: valueexpression for key, value in iterable} {keyexpression: valueexpression for key, value in iterable if condition}
+_{keyexpression: valueexpression for key, value in iterable} {keyexpression: valueexpression for key, value in iterable if condition}_
 ```diff
+->>> names
+[(1, 'Marta'), (2, 'Peggy'), (3, 'Peter')]
+->>> surnames
+[(1, 'Vohnoutova'), (2, 'Muller'), (22, 'Tolar'), (3, 'Sahlas'), (4, 'Behluli')]
+->>> full_names={name[1]:surname[1] for name in names for surname in surnames if name[0] == surname[0]}
+->>> full_names
+{'Peggy': 'Muller', 'Marta': 'Vohnoutova', 'Peter': 'Sahlas'}
+->>> 
+# more complicated example
+
 ->>>file_sizes = {name: os.path.getsize(name) for name in os.listdir(".")}
 ->>> file_sizes
 {'METS_Archivematica.py': 7777, '327_zmena_pixelu3.py': 920, 'GC5JDGNo.txt': 4072, 'GC5TB1W_imaginarni_sendmail_ssl465_pokus2.py': 2301, 'image_change_format_and_resolution_pokus2_and_make_watermark.py': 1519
