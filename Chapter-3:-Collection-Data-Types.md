@@ -882,7 +882,7 @@ print (max(numbers, key=last))
 ## Method 2
 def last(num):
     num = str(num)
-    return num[-1]
+    return int(num[-1])
 
 print (max(numbers, key=last))
 ```
