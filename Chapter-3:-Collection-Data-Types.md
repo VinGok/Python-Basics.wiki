@@ -975,19 +975,19 @@ print(list(enumerate(profits)))
 
 ```diff
 names = ['Alex', 'Veronika', 'Martin', 'Sowmya']
-marks = [10, 30, 20, 19]
+score = [10, 30, 20, 19]
 
 ## Method 1
 list_new = []
 for i in range (0, len(names)):
-    list_new.append((names[i], marks[i]))
+    list_new.append((names[i], score[i]))
 
 print(list_new)
 
 print()
 
 ## Method 2
-list_new = list(zip(names, marks)) 
+list_new = list(zip(names, score)) 
 print(list_new)
 ```
 
