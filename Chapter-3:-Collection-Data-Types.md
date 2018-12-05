@@ -828,8 +828,8 @@ An **iterator** is an object that provides access to each item in an iterable.
 |len(x) |Returns the length of the iterable **x** at level-1.|
 |max(i, key) |Returns the biggest item in iterable **i** or the item with the biggest **key** value if a key function is specified|
 |min(i, key) |Returns the smallest item in iterable **i** or the item with the smallest key(item) value if a **key** function is given|
-|reversed(i)|Returns an iterator that returns the items from iterable **i** in reverse order|
-|enumerate(i,start)|Normally used in **for** ... **in** loops to provide a sequence of (index, item) tuples with indexes starting at 0 or **start**|
+|reversed(i)|Returns an iterator of items from iterable **i** in reverse order|
+|enumerate(i,start)|Returns an iterator for sequence of (index, item) tuples with indexes starting at 0 or **start**; normally used in **for** ... **in** loops|
 |zip(i1,..., iN)|Returns an iterator of tuples using the iterables **i1** to **iN**|
 |sorted(i,key,reverse)|Returns a list of the items from iterator **i** in ascending order; **key** is used to specify sorting parameter. If **reverse** is True the sorting is done in descending order.|
 |sum(i,start)|Returns the sum of the items in iterable **i** plus **start** (which defaults to 0); **i** may not contain strings|
@@ -936,7 +936,11 @@ for i in enumerate(students, 11100):
 ```diff
 profits = {"Google": 10.98, "Nokia": 3.45, "Siemens": 2.67}
 
+## Method 1
 print(list(enumerate(profits.keys())))
+
+## Method 2
+print(list(enumerate(profits)))
 ```
 
 **10.** Zipping lists.
