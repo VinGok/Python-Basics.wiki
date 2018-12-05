@@ -899,10 +899,15 @@ def largest(lang):
             count = count + 1
     return len(lang), count
 
+## Method 1
+languages.sort(key = largest, reverse = True)
+print(languages[0])
+
+## Method 2
 print (max(languages, key=largest))
 ```
 
-**6. ** Reversing a tuple
+**6.** Reversing a tuple
 ```diff
 languages = ('Python', 'C++', 'Java', 'Perl', 'George')
 
@@ -914,21 +919,42 @@ print(tuple(reversed(languages)))
 ```
 
 
-**7.** Print list elements along with their corresponding indices.
+**7.** Display list elements along with their corresponding indices.
 
 ```diff
 languages = ['Python', 'C++', 'Java', 'Perl']
 
-for i in enumerate(languages):
-    print ("{0} is at index {1}".format(i[1], i[0]))
+## Method 1
+count = 0
+for i in languages:
+    print("{0} is at index {1}".format(i, count))
+    count = count + 1
+
+print()
+
+## Method 2
+for i, j in enumerate(languages):
+    print ("{0} is at index {1}".format(j, i))
 ```
 
 **8.** Assign student registration numbers starting from 11100 and print the names and corresponding numbers.
 ```diff
 students = ['Alex', 'Veronika', 'Martin', 'Sowmya']
 
-for i in enumerate(students, 11100):
-    print ("{0}'s reg. number is {1}".format(i[1], i[0]))
+## Method 1
+regNo = 11100
+list_new = []
+for i in students:
+    list_new.append((regNo, i))
+    regNo = regNo+1
+
+print(list_new)
+
+print()
+
+## Method 2
+list_new = list(enumerate(students, 11100))
+print(list_new)
 ```
 
 **9.** Enumerate dictionary keys.
@@ -939,6 +965,8 @@ profits = {"Google": 10.98, "Nokia": 3.45, "Siemens": 2.67}
 ## Method 1
 print(list(enumerate(profits.keys())))
 
+print()
+
 ## Method 2
 print(list(enumerate(profits)))
 ```
@@ -948,7 +976,19 @@ print(list(enumerate(profits)))
 ```diff
 names = ['Alex', 'Veronika', 'Martin', 'Sowmya']
 marks = [10, 30, 20, 19]
-print(list(zip(names, marks)))
+
+## Method 1
+list_new = []
+for i in range (0, len(names)):
+    list_new.append((names[i], marks[i]))
+
+print(list_new)
+
+print()
+
+## Method 2
+list_new = list(zip(names, marks)) 
+print(list_new)
 ```
 
 **11.** Zipping dictionaries.
@@ -985,18 +1025,10 @@ prices = {
    'Pantene': 10.75
 }
 
-## Method 1
-def user(item):
-    return prices[item]
-
-company = max(prices, key = user)
-print(company, prices[company])
-
-## Method 2
 print(max(zip(prices.values(), prices.keys())))
 ```
 
-**13.** Sort the dictionary item in the increasing order of their price.
+**13.** Sort the dictionary items in the increasing order of their price.
 ```diff
 prices = {
    'Lakme': 45.23,
@@ -1010,7 +1042,7 @@ prices = {
 def user(item):
     return prices[item]
     
-list_keys = list(prices)
+list_keys = list(prices.keys())
 list_keys.sort(key = user)
 
 list_sorted = []
