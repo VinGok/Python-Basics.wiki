@@ -49,6 +49,11 @@ List comprehension is a complete substitute for the lambda function as well as t
 ->>> codes
 ['MSB', 'MSG', 'MSW', 'MMB', 'MMG', 'MMW', 'MLB', 'MLG', 'MLW', 'MXB', 'MXG', 'MXW',
 'FSB', 'FSG', 'FSW', 'FMB', 'FMG', 'FMW', 'FLB', 'FLG', 'FLW']
+
+# and different approach - two formulas with if-else
+->>> a=[1,2,5,8,9,7,4,5]
+->>> [x*x if x>5 else x*x*x for x in a]
+[1, 8, 125, 64, 81, 49, 64, 125]
 ```
 **Generator comprehension**
 ```diff
