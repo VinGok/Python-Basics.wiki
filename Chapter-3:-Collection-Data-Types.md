@@ -826,9 +826,9 @@ An **iterator** is an object that provides access to each item successively in a
 |s * n| Returns a sequence that is int **n** concatenations of sequence **s**|
 |x in i|Returns True if item **x** is present in iterable **i** ; use **not in** to reverse the test|
 |len(x) |Returns the length of the iterable **x** at level-1.|
-|reversed(i)|Returns an iterator that returns the items from iterable **i** in reverse order|
 |max(i, key) |Returns the biggest item in iterable **i** or the item with the biggest **key** value if a key function is specified|
 |min(i, key) |Returns the smallest item in iterable **i** or the item with the smallest key(item) value if a **key** function is given|
+|reversed(i)|Returns an iterator that returns the items from iterable **i** in reverse order|
 |enumerate(i,start)|Normally used in **for** ... **in** loops to provide a sequence of (index, item) tuples with indexes starting at 0 or **start**|
 |zip(i1,..., iN)|Returns an iterator of tuples using the iterables **i1** to **iN**|
 |sorted(i,key,reverse)|Returns a list of the items from iterator **i** in ascending order; **key** is used to specify sorting parameter. If **reverse** is True the sorting is done in descending order.|
@@ -902,7 +902,19 @@ def largest(lang):
 print (max(languages, key=largest))
 ```
 
-**6.** Print list elements along with their corresponding indices.
+**6. ** Reversing a tuple
+```diff
+languages = ('Python', 'C++', 'Java', 'Perl', 'George')
+
+## Method 1
+print(languages[::-1])
+
+## Method 2
+print(tuple(reversed(languages)))
+```
+
+
+**7.** Print list elements along with their corresponding indices.
 
 ```diff
 languages = ['Python', 'C++', 'Java', 'Perl']
@@ -911,7 +923,7 @@ for num, lang in list1:
     print ("{0} is at index {1}".format(lang, num))
 ```
 
-**7.** Assign student registration numbers starting from 11100 and print the names and corresponding numbers.
+**8.** Assign student registration numbers starting from 11100 and print the names and corresponding numbers.
 ```diff
 students = ['Alex', 'Veronika', 'Martin', 'Sowmya']
 
@@ -919,7 +931,7 @@ for i in enumerate(students, 11100):
     print ("{0}'s reg. number is {1}".format(i[1], i[0]))
 ```
 
-**8.** Enumerate dictionary keys.
+**9.** Enumerate dictionary keys.
 
 ```diff
 profits = {"Google": 10.98, "Nokia": 3.45, "Siemens": 2.67}
@@ -927,57 +939,76 @@ profits = {"Google": 10.98, "Nokia": 3.45, "Siemens": 2.67}
 print(list(enumerate(profits.keys())))
 ```
 
-## Reversing a tuple
-->>> languages = ('Python', 'C++', 'Java', 'Perl', 'George'])
-->>> print(tuple(reversed(languages)))
-('George', 'Perl', 'Java', 'C++', 'Python')
+**10.** Zipping lists.
 
+```diff
+names = ['Alex', 'Veronika', 'Martin', 'Sowmya']
+marks = [10, 30, 20, 19]
+print(list(zip(names, marks)))
+```
 
-->>> names = ['d', 'b', 'a', 'c']
-->>> marks = [10, 30, 20, 19]
-->>> print(list(zip(names, marks)))
-[('d', 10), ('b', 30), ('a', 20), ('c', 19)]
+**11. ** Find the item with the highest price.
 
-->>> prices = {
-->>>    'ACME': 45.23,
-->>>    'AAPL': 612.78,
-->>>    'IBM': 205.55,
-->>>    'HPQ': 37.20,
-->>>    'FB': 10.75
-->>> }
+prices = {
+   'Lakme': 45.23,
+   'Schwarzkopf': 612.78,
+   'Nivea': 205.55,
+   'Ponds': 37.20,
+   'Pantene': 10.75
+}
 
-## Find min and max price
-->>> min_price = min(zip(prices.values(), prices.keys()))
-->>> print('min price:', min_price)
-min price: (10.75, 'FB')
+```diff
+prices = {
+   'Lakme': 45.23,
+   'Schwarzkopf': 612.78,
+   'Nivea': 205.55,
+   'Ponds': 37.20,
+   'Pantene': 10.75
+}
 
-->>> max_price = max(zip(prices.values(), prices.keys()))
-->>> print('max price:', max_price)
-max price: (612.78, 'AAPL')
+## Method 1
+def user(item):
+    return prices[item]
 
-->>> print('sorted prices:')
-->>> prices_sorted = sorted(zip(prices.values(), prices.keys()))
-->>> for price, name in prices_sorted:
-->>>     print('    ', name, price)
-sorted prices:
-     FB 10.75
-     HPQ 37.2
-     ACME 45.23
-     IBM 205.55
-     AAPL 612.78
+company = max(prices, key = user)
+print(company, prices[company])
 
-->>> price = dict(zip(prices.values(), prices.keys()))
-->>> price
-{10.75: 'FB', 205.55: 'IBM', 612.78: 'AAPL', 45.23: 'ACME', 37.2: 'HPQ'}
+## Method 2
+print(max(zip(prices.values(), prices.keys())))
+```
 
+**12. ** Sort the dictionary item in the increasing order of their price.
+```diff
+prices = {
+   'Lakme': 45.23,
+   'Schwarzkopf': 612.78,
+   'Nivea': 205.55,
+   'Ponds': 37.20,
+   'Pantene': 10.75
+}
+
+list_sorted = []
+
+## Method 1
+def user(item):
+    return prices[item]
+    
+list_keys = list(prices)
+
+list_keys.sort(key = user)
+
+for i in list_keys:
+    list_sorted.append((i, prices[i]))
+print(list_sorted)
+
+## Method 2
+print(sorted(zip(prices.values(), prices.keys())))
+```
 
 ***
 ## Programming Practice:
 
-**7.** The below dictionary **ip_access** consists of a list of IP addresses along with their number of access to a particular website.
-**ip_access** = {"48.21.210.112": 9, "110.48.210.54": 5, "180.237.190.30": 5}
-
-Sort the items on the basis of (i) IP addresses, (ii) number of attempts (if there is conflict use IP addresses as the tie breaker)
+**7.** 
 
 **8.** In the below dictionary, sort the _values_ in descending order, and display _keys_ and _values_ in the sorted order.
 **items** = {'a': 34, 'cd': 68, 'gf': 25, 'me': 2.4, 'abc': -2.25, 'fg': -0.23}
