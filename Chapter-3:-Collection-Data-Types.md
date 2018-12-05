@@ -1008,12 +1008,18 @@ print(sorted(zip(prices.values(), prices.keys())))
 ***
 ## Programming Practice:
 
-**7.** 
+**7.** In the below dictionary, sort the items of a year on the basis of their profits, and in case of conflict sort in the descending order of the lengths of company names. 
 
-**8.** In the below dictionary, sort the _values_ in descending order, and display _keys_ and _values_ in the sorted order.
-**items** = {'a': 34, 'cd': 68, 'gf': 25, 'me': 2.4, 'abc': -2.25, 'fg': -0.23}
+companies = {2008: {"Google": 10.98, "Nokia": 3.45, "Samsung": 10.98},\
+             2009: {"Google": 3.27, "Nokia": 4.67, "Samsung": 3.99},\
+             2010: {"Google": 9.89, "Nokia": 5.94, "Samsung": 4.45}\
+            } 
 
-Expected output: [('cd', 68), ('a', 34), ('gf', 25), ('me', 2.4), ('fg', -0.23), ('abc', -2.25)]
+**Expected output:** 
+
+2008 [(3.45, 'Nokia'), (10.98, 'Samsung'), (10.98, 'Google')]
+2009 [(3.27, 'Google'), (3.99, 'Samsung'), (4.67, 'Nokia')]
+2010 [(4.45, 'Samsung'), (5.94, 'Nokia'), (9.89, 'Google')]
 ***
 
 
