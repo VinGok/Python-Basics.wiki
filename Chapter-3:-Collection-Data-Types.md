@@ -839,14 +839,14 @@ An **iterator** is an object that provides access to each item successively in a
 
 **Examples**
 
-**1. ** Check whether the key **apple** is present in dictionary **price**.
+**1.** Check whether the key **apple** is present in dictionary **price**.
 
 ```diff
 price = {"grape": 35, "apple": 50, "orange": 60}
 print("apple" in price.keys())
 ```
 
-**2. ** Check whether the key **peach** is present in dictionary **price**.
+**2.** Check whether the key **peach** is present in dictionary **price**.
 
 ```diff
 price = {"grape": 35, "apple": 50, "orange": 60}
@@ -854,7 +854,7 @@ fruits = set(price.keys())
 print('peach' in fruits)
 ```
 
-**3. ** Find the element with maximum length.
+**3.** Find the element with maximum length.
 
 ```diff
 languages = ('Python', 'C++', 'Java', 'Perl')
@@ -866,7 +866,7 @@ print(max(languages, key = len))
 ```diff
 numbers = [16, 29, 35, 90, 65, 167, 98]
 print(max(numbers))
-```diff
+```
 
 **5.** Find the number with highest last digit
 
