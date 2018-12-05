@@ -951,8 +951,9 @@ marks = [10, 30, 20, 19]
 print(list(zip(names, marks)))
 ```
 
-**11. ** Find the item with the highest price.
+**11.** Zipping dictionaries.
 
+```diff
 prices = {
    'Lakme': 45.23,
    'Schwarzkopf': 612.78,
@@ -960,6 +961,20 @@ prices = {
    'Ponds': 37.20,
    'Pantene': 10.75
 }
+
+## Method 1
+list_prices = []
+
+for i in prices:
+    list_prices.append((i, prices[i]))
+
+print(list_prices)
+
+## Method 2
+print(list(zip(prices.keys(), prices.values())))
+```
+
+**12. ** Find the item with the highest price.
 
 ```diff
 prices = {
@@ -981,7 +996,7 @@ print(company, prices[company])
 print(max(zip(prices.values(), prices.keys())))
 ```
 
-**12. ** Sort the dictionary item in the increasing order of their price.
+**13.** Sort the dictionary item in the increasing order of their price.
 ```diff
 prices = {
    'Lakme': 45.23,
@@ -991,15 +1006,14 @@ prices = {
    'Pantene': 10.75
 }
 
-list_sorted = []
-
 ## Method 1
 def user(item):
     return prices[item]
     
 list_keys = list(prices)
-
 list_keys.sort(key = user)
+
+list_sorted = []
 
 for i in list_keys:
     list_sorted.append((i, prices[i]))
@@ -1010,6 +1024,7 @@ print(sorted(zip(prices.values(), prices.keys())))
 ```
 
 ***
+
 ## Programming Practice:
 
 **7.** In the below dictionary, sort the items of each year in the ascending order of their profits, and in case of conflict sort them in the descending order of lengths of company names. 
