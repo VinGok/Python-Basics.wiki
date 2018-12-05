@@ -258,7 +258,7 @@ So, for _filter _and map, you can wrap them with list() to see the results like 
 [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
 ->>>
 ```
-**Solution of homework 21 with List Comprehention**
+**Solution of homework 21 with List Comprehensions (could be even shorter)**
 ```diff
 press = list([j,k,i] for i in companies.keys() for j,k in companies[i].items())
 press = sorted(press, key = lambda key: key[1]) 
