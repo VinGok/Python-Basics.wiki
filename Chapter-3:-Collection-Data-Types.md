@@ -887,7 +887,7 @@ def last(num):
 print (max(numbers, key=last))
 ```
 
-**5.** Find the longest element in the list; in case of conflict find the one with highest first character
+**5.** Find the longest element in the list; in case of conflict find the one with highest number of vowels.
 
 ```diff
 languages = ['Python', 'C++', 'Java', 'Perl', 'George']
@@ -918,9 +918,9 @@ print(tuple(reversed(languages)))
 
 ```diff
 languages = ['Python', 'C++', 'Java', 'Perl']
-list1 = list(enumerate(languages))
-for num, lang in list1:
-    print ("{0} is at index {1}".format(lang, num))
+
+for i in enumerate(languages):
+    print ("{0} is at index {1}".format(i[1], i[0]))
 ```
 
 **8.** Assign student registration numbers starting from 11100 and print the names and corresponding numbers.
