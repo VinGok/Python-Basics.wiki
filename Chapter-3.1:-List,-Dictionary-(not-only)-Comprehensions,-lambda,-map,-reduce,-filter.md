@@ -93,7 +93,16 @@ lambda x, y: x + y returns a function object which can be assigned to any variab
 ```
 If we check type of add, it is a function.
 Mostly lambda functions are passed as parameters to a function which expects a function objects as parameter like map, reduce, filter functions
-
+**Sometimes lambda could surprise :-)**
+```diff
+->>> list(lambda i:i**3 for i in range(1, 11))
+[<function <genexpr>.<lambda> at 0x7fd34bfe9268>, <function <genexpr>.<lambda> at 0x7fd34bfe9378>, <function <genexpr>.<lambda> at 0x7fd34bfe9400>, <function <genexpr>.<lambda> at 0x7fd34bfe9488>, <function <genexpr>.<lambda> at 0x7fd34bfe9510>, <function <genexpr>.<lambda> at 0x7fd34bfe9598>, <function <genexpr>.<lambda> at 0x7fd34bfe9620>, <function <genexpr>.<lambda> at 0x7fd34bfe96a8>, <function <genexpr>.<lambda> at 0x7fd34bfe9730>, <function <genexpr>.<lambda> at 0x7fd34bfe97b8>]
+->>> [(lambda i:i**3)(i) for i in range(1, 11)]
+[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
+or better
+->>> [i**3 for i in range(1, 11)]
+[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
+```
 ### map
 **Basic syntax**
 _map(function_object, iterable1, iterable2,...) _
