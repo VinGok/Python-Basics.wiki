@@ -227,7 +227,7 @@ two_teams({
 
 Output: List of the lists with 2 teams.
 [['Abrahams', 'Coleman'], ['Smith', 'Wesson']]
-```
+
 ### Filter functions
 ```diff
 ->>> is_even = lambda item: item[1] % 2 == 0
