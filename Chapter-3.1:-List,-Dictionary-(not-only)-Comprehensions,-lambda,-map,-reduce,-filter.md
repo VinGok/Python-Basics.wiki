@@ -221,6 +221,9 @@ Alternatively, as you are only interested in the values of the dictionary, carin
  
 ->>> from functools import reduce
 ->>> product = reduce((lambda x, y: x * y), [1, 2, 3, 4])
+or with if
+->>> reduce((lambda x,y:x-y if x>y else y-x),[14,8,55,1,12,7,88,9,77,100,88,7,1,44,56,77])
+58
 ```
 **Explain the example - dictionary within dictionary**
 ```diff
