@@ -109,6 +109,13 @@ or
 [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
 
 ->>> 
+another example - you saw zip, here is map usage
+->>> students=["Julian","Tamara","Angelina"]
+->>> scores=[15,16,18]
+->>> xxx=lambda x,y: [x[0],y]
+->>> list(map(xxx,students,scores))
+[['J', 15], ['T', 16], ['A', 18]]
+->>> 
 ```
 ### map
 **Basic syntax**
