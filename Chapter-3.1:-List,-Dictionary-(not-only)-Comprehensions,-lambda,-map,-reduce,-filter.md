@@ -93,6 +93,7 @@ lambda x, y: x + y returns a function object which can be assigned to any variab
 ```
 If we check type of add, it is a function.
 Mostly lambda functions are passed as parameters to a function which expects a function objects as parameter like map, reduce, filter functions
+
 **Sometimes lambda could surprise :-)**
 ```diff
 ->>> list(lambda i:i**3 for i in range(1, 11))
@@ -102,6 +103,12 @@ Mostly lambda functions are passed as parameters to a function which expects a f
 or better
 ->>> [i**3 for i in range(1, 11)]
 [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
+or
+->>> qqq=lambda i:i**3
+->>> [qqq(i) for i in range(1, 11)]
+[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
+
+->>> 
 ```
 ### map
 **Basic syntax**
