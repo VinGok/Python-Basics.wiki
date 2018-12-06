@@ -140,6 +140,8 @@ Let’s see how we can write the above code using map and lambda.
 
 ```diff
 ->>> map(lambda x : x*2, [1, 2, 3, 4]) #Output [2, 4, 6, 8]
+what to do
+->>> surname = [(1, 'Vohnoutova'), (2, 'Muller'), (22, 'Tolar'), (3, 'Sahlas'), (4, 'Behluli')]
 ```
 Just one line of code and that’s it.
 
