@@ -105,6 +105,11 @@ map functions expects a function object and any number of iterables like list, d
 def multiply2(x):
   return x * 2
 ->>> map(multiply2, [1, 2, 3, 4]) # Output [2, 4, 6, 8]
+<map object at 0x7fd34bfd3748>
+->>> set(map(multiply2, [1, 2, 3, 4]) # Output [2, 4, 6, 8])
+{8, 2, 4, 6}
+->>> set(map(chr,[88,119,55,98]))
+{'X', '7', 'w', 'b'}
 ```
 
 In the above example, map executes multiply2 function for each element in the list i.e. 1, 2, 3, 4 and returns [2, 4, 6, 8]
