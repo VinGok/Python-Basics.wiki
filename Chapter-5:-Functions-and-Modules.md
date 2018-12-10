@@ -1,38 +1,112 @@
 ## Functions
-Function is a block of code that can be reused any number of times in the program. We have already used functions in case of _key_ parameter specification for methods like max(), sorted(), etc.
 
-Functions examples:
-
-```diff
-->>> def check_divisibility(dividend, divisor):
-->>>     if (dividend%divisor == 0):
-->>>         print ('Divisible')
-->>>     else:
-->>>         print ('Non-divisible')
-->>>     return None
-
-->>> check_divisibility (100, 34)
-Non-divisible
-
-->>> check_divisibility (1296, 54)
-Divisible
-
-->>> x = 100
-->>> y = 34
-->>> check_divisibility (x, y)
-Non-divisible
-``` 
+Suppose we want to execute the same block of code multiple time from different parts of a program.
 
 ```diff
-## General syntax
+## 20 lines of code
+.
+.
 
+if (number1 > 0):
+    print("positive number")
+elif (number1 < 0):
+    print("negative number")
+else:
+    print("zero")
+
+
+
+## 30 lines of code
+.
+.
+
+if (number2 > 0):
+    print("positive number")
+elif (number2 < 0):
+    print("negative number")
+else:
+    print("zero")
+
+## 20 lines of code
+.
+.
+
+if (number3 > 0):
+    print("positive number")
+elif (number3 < 0):
+    print("negative number")
+else:
+    print("zero")
+
+```
+
+Function is a block of code that can be reused any number of times in the program.
+
+**Functions examples:**
+
+```diff
+def sign (number):
+    if (number > 0):
+        print(number, "is positive number")
+    elif (number < 0):
+        print(number, "is negative number")
+    else:
+        print("zero")
+
+
+sign (20)
+sign (30)
+sign (-10)
+```
+
+We have already used built-in functions like print(), len(), etc.
+
+**More examples:**
+
+```diff
+def addition (x, y):
+    return x + y
+
+c = addition (-3, +15)
+print (c)
+```
+
+```diff
+def prime (x):
+    for i in range (2,x//2+1):
+        if (x%i == 0):
+            print (x, "is non-prime")
+            break
+    print (x, "is prime")
+
+prime (31)
+prime (28)
+```
+
+```diff
+def consonants (x):
+    count = 0
+    for i in x:
+        if i.lower() not in "aeiou" and i.isalpha():
+            count = count + 1
+    return count
+
+a = "function example"
+num = consonants (a)
+
+print ("Number of consonants is ", num)
+```
+
+**General syntax**
+
+```diff
 ## function definition
-->>> def function_name(parameters):
-->>>     function_suite 
-->>>     _return_ return_value
+def function_name(parameters):
+    block of codes 
+    _return_ return_value
 
 ## function calling
-->>> function_name (arguments)
+function_name (arguments)
 
 ## determine the entry with highest total of constituent digits
 ->>> def maximum (num):
