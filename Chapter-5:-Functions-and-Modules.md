@@ -106,42 +106,53 @@ def function_name(parameters):
     _return_ return_value
 
 ## function calling
-function_name (arguments)
+value = function_name (arguments)
+```
 
-## determine the entry with highest total of constituent digits
-->>> def maximum (num):
-->>>     total = 0
-->>>     num_str = str(num)
-->>>     for i in num_str:
-->>>         total += int(i)
-->>>     return total
-
-## the iterable before key is taken as the default argument
-->>> print(max([19, 29, 87, 39, 51], key = maximum))
-
-
-``` 
-**Positional arguments** are passed based on positions of parameters in function definition.
-```diff
-->>> def func(a, b, c, d):
-->>> 	return a+b+c+d
-
-->>> func (1,2,3,4)
-10
-``` 
-
-**Keyword arguments** In certain scenarios, the arguments can be passed using the _same variable names_ as parameters during function calling. By doing so, one need not bother about the order of arguments. The function can also have default parameters.
+**Positional arguments** - Assignment of arguments based on positions of parameters in function definition.
 
 ```diff
-->>> def func(a, b, c, d):
-->>> 	return a+b+c+d
+def func(a, b, c, d):
+    return a*b-c+d
 
-->>> func (b=1, d=2, a=3, c=4)
-10
-``` 
+num = func (1,2,3,4)
+print(num)
 
-**Default parameters**
-In many scenarios, it is convenient to provide default values to parameters in a function. If no arguments are passed for default parameters, then the default value is taken. Otherwise, the passed argument overwrites the default value. 
+num = func (4, 3, 1, 2)
+print(num)
+
+num = func (4, 3, 1)
+print(num)
+```
+
+**Examples of Built-in functions with positional arguments:**
+
+```diff
+print(pow(2,3))
+
+print(pow(3,2))
+```  
+
+```diff
+
+```  
+
+**Keyword arguments** - In certain scenarios, the arguments can be passed using the _same variable names_ as parameters. By doing so, one need not bother about the order of arguments.
+
+```diff
+def func(a, b, c, d):
+    return a*b-c+d
+
+num = func (b=1, d=2, a=3, c=4)
+print(num)
+
+num = func (d=2, a=3, b=1, c=4)
+print(num)
+```
+
+ 
+
+**Default parameters** - In many scenarios, it is convenient to provide default values to parameters in a function. If no arguments are passed for default parameters, then the default value is taken. Otherwise, the passed argument overwrites the default value. 
 
 ```diff
 ->>> def odd_even(dividend, divisor=2):
