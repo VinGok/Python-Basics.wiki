@@ -134,7 +134,12 @@ print(pow(3,2))
 ```  
 
 ```diff
+x = [1, 2, 3]
+y = ["a", "b", "c"]
 
+print(list(zip(x, y)))
+
+print(list(zip(y, x)))
 ```  
 
 **Keyword arguments** - In certain scenarios, the arguments can be passed using the _same variable names_ as parameters. By doing so, one need not bother about the order of arguments.
@@ -150,86 +155,119 @@ num = func (d=2, a=3, b=1, c=4)
 print(num)
 ```
 
- 
-
-**Default parameters** - In many scenarios, it is convenient to provide default values to parameters in a function. If no arguments are passed for default parameters, then the default value is taken. Otherwise, the passed argument overwrites the default value. 
+**Examples of Built-in functions/methods with keyword arguments:**
 
 ```diff
-->>> def odd_even(dividend, divisor=2):
-->>>     if (dividend%divisor == 0):
-->>>         print ('Even')
-->>>     else:
-->>>         print ('Odd')
+x = ["this", "is", "python", "language"]
+x.sort(reverse = True, key = len)
+print(x)
 
-->>> odd_even (100)
-Even
-
-->>> def func(item1, item2 = 10):
-->>>     return item1 - item2
-
-->>> print(func(20))
-10
-
-->>> print(func(20, 20))
-0
-```
-_key_ and _reverse_ arguments in _sorted( )_ have default values _None_.
-
-When a mix of default and non-default parameters are used, the non-default parameters should always precede the default ones. As a consequence, the positional arguments should always precede the keyword arguments.
-
-```diff
-->>> def odd_even(divisor=2, dividend):
-->>>     if (dividend%divisor == 0):
-->>>         print ('Even')
-->>>     else:
-->>>         print ('Odd')
-SyntaxError: non-default argument follows default argument
-
-->>> def odd_even(dividend, divisor=2):
-->>>     if (dividend%divisor == 0):
-->>>         print ('Even')
-->>>     else:
-->>>         print ('Odd')
-
-->>> odd_even(divisor=3, 5)
-SyntaxError: positional argument follows keyword argument
+x = ["this", "is", "python", "language"]
+x.sort(key = len, reverse = True)
+print(x)
 ```
 
-**Scope of variables** 
-
-**Local** variables are those variables whose validity is only inside a function. On the other hand, **global** variables have life both inside and outside a function.
+**Hybrid positional-keyword arguments:** A combination of positional and keywords arguments can also be used. However, in  such cases, the positional arguments should always precede keyword arguments.
 
 ```diff
-## demonstrating localness of variables
-->>> total = 100
-->>> print('Value before function {0}'.format(total))
+def func(a, b, c, d):
+    return a*b-c+d
 
-->>> def func():
-->>>     total = 200
-->>>     return total
+num = func (1, 2, c=3, d=4)
+print(num)
 
-->>> print ('Value inside function is {0}'.format(func()))
-->>> print ('Value outside function is {0}'.format(total))
+num = func (c=3, d=4, 1, 2)
+print(num)
+```
 
-100
-200
-100
+**Examples of Built-in functions/methods with hybrid arguments:**
 
-## demonstrating globalness of variables
-->>> total = 100
-->>> print('Value before function {0}'.format(total))
+```diff
+x = ("this", "is", "python", "language")
+x_sort = sorted(x, reverse = True, key = len)
+print(x_sort)
 
-->>> def func():
-->>>     global total
-->>>     total = 200
-->>>     return total
+x = ("this", "is", "python", "language")
+x_sort = sorted(x, key = len, reverse = True)
+print(x_sort)
+```
 
-->>> print('Value inside function {0}'.format(func()))
-->>> print('Value outside function {0}'.format(total))
+**Default parameters** - In many scenarios, it is convenient to provide default values to parameters in function definition. Passing arguments for default parameters can be skipped during function call. If an argument is passed for a default parameter, then the default value of parameter is overwritten. 
 
-100
-200
-200
+```diff
+def func(a, b=2):
+    return a+b
+
+print(func(3))
+
+print(func(3, 3))
+
+print(func(a = 5))
+
+print(func(3, b=4))
+
+print(func(b=5, a=5))
+```
+
+In function definition, when a mix of default and non-default parameters are used, the non-default parameters should always precede the default ones.
+
+```diff
+def func(b=2, a):
+    return a+b
+
+print(func(5))
+```
+
+**Scope of variables**
+
+Variables initiated outside a function can be accessed from inside the function. However, variables initiated inside a function have no accessibility outside that function.
+
+**Local** variables are those variables whose validity is only inside a function. On the other hand, **global** variables have identity both inside as well as outside a function.
+
+Accessing global variables in a function
+```diff
+total = 100
+
+def func(a):
+    a = a + total
+    return a
+
+print(func(50))
+```
+
+Attempt to accessing local variables outside a function
+```diff
+def func(a):
+    total = 100    
+    
+print(total)
+```
+
+Example of local and global variables with same variable names  
+```diff
+total = 100
+print('Value before function {0}'.format(total))
+
+def func():
+    total = 200
+    print ('Value inside function is {0}'.format(total))
+
+func()
+print ('Value outside function is {0}'.format(total))
+```
+
+Globalizing variables inside a function 
+```diff
+total = 100
+print('Value before function {0}'.format(total))
+
+def func():
+    global total
+    total = 200
+    print ('Value inside function is {0}'.format(total))
+
+func()
+print ('Value outside function is {0}'.format(total))
 ```
 
 **Variable length arguments**
