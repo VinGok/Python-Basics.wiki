@@ -209,7 +209,7 @@ print(func(3, b=4))
 print(func(b=5, a=5))
 ```
 
-In function definition, when a mix of default and non-default parameters are used, the non-default parameters should always precede the default ones.
+In function definition, when a combination of default and non-default parameters is used, the non-default parameters should always precede the default ones.
 
 ```diff
 def func(b=2, a):
