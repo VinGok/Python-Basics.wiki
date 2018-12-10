@@ -218,6 +218,18 @@ def func(b=2, a):
 print(func(5))
 ```
 
+**Examples of Built-in functions/methods with default parameters:**
+
+```diff
+x = ("this", "is", "python", "language")
+
+print(sorted (x))
+
+print(sorted(x, reverse = True))
+
+print(sorted(x, key = len))
+```
+
 **Scope of variables**
 
 Variables initiated outside a function can be accessed from inside the function. However, variables initiated inside a function have no accessibility outside that function.
@@ -256,7 +268,7 @@ func()
 print ('Value outside function is {0}'.format(total))
 ```
 
-Globalizing variables inside a function 
+Accessing globalizing variables inside a function 
 ```diff
 total = 100
 print('Value before function {0}'.format(total))
