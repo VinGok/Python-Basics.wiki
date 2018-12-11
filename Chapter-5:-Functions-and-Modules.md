@@ -282,110 +282,67 @@ func()
 print ('Value outside function is {0}'.format(total))
 ```
 
-**Variable length arguments**
-At times, one would need to have a variable length arguments in which case the asterisk operator * can be utilized. For example, *variable as a parameter refers to all arguments from the start (subjective) to end of arguments list.
+***
 
-```diff
-## Using variable length arguments 
-->>> def func (*a):
-->>> 	for i in a:
-->>> 		print (i)
+**Programming Practice**
 
-->>> func (1, 2, 3, [4, 5, 'a', 'b'])
-1
-2
-3
-[4, 5, 'a', 'b']
+**1.** Convert your **HW 9: Alphabet encoding** solutions to a function with two parameters - one for user-input integer and the other for user-input string. Call the function with different user-inputs.
 
-->>> def func (a, *b):
-->>> 	for i in b:
-->>> 		print (i)
 
-->>> func (1, 2, 3, [4, 5, 'a', 'b'])
-2
-3
-[4, 5, 'a', 'b']
+**2.** Write a function that generates an integer pattern based on a user-input integer (**n**) and a user-input character as per the following table.
 
-->>> def func (*a, *b):
-->>> 	for i in b:
-->>> 		print (i)
-SyntaxError: invalid syntax
-
-def func (*a, b):
-->>> 	for i in b:
-->>> 		print (i)
-
-->>> func (1, 2, 3, [4, 5, 'a', 'b'])
-TypeError: func() missing 1 required keyword-only argument: 'b'
-
-->>> func (1, 2, 3, [4, 5, 'a', 'b'], b=36)
-1
-2
-3
-[4, 5, 'a', 'b']
-
-## Using * operator while calling a function
-->>> def func(arg1, arg2, arg3):
-->>>     return arg1+arg2+arg3
-
-->>> var = [1, 2, 3]
-->>> func (*var)
-6
-```
-**Lambda functions** - Quite often, simple (for example, without loops) operations can be implemented inline without using separate functions using lambda functions.
-
-**General syntax**
-## definition
-func = lambda _parameter_: _operation_
-
-## calling
-func(_argument_)
-
-```diff
-## find square of a number
-## using standard function
-->>> def func (num):
-->>>     return pow(num, 2)
-->>> print(func(3))
-9
-
-## using lambda function
-->>> func = lambda num: pow(num, 2)
-->>> print(func(3))
-9
-
-## sort a list of strings in increasing order based on last character 
-## using standard function
-->>> def func (item):
-->>>     return item[-1]
-->>> print(sorted(['basics', 'of', 'python', 'lecture'], key = func))
-
-## using lambda function
-->>> print(sorted(['basics', 'of', 'python', 'lecture'], key = lambda e: e[-1]))
-['lecture', 'of', 'python', 'basics']
-```
-
-## Programming Practice
-**1.** Write a function that generates **n** integers based on the following values of **m**.
-
-|Code |Pattern|
+|**X**|Pattern|
 |-------|---------------------------------------------------------------------------------------|
-|'P' |first **n** positive prime numbers|
-|'O' |first **n** negative odd numbers|
-|'E' |first **n** positive even numbers|
-|'I' |first **n** negative integers|
+|'A' |first **n** positive prime numbers|
+|'B' |first **n** negative prime numbers|
+|'C' |first **n** positive even numbers|
+|'D' |first **n** negative even numbers|
 
-If the inputted value of **m** does not match any of the values in the table, display appropriate message to the user.
+Pass only **n** and **X** as arguments in function call.
 
-**Example function calling**: _function_name_ (n = 15, m = 'P')
+***
 
-**2.** Write a function to print the Pascal triangle, where the number of rows in inputted from user (from 1 to 5). Below is the Pascal triangle with 5 rows. Please do not mess up with the shape of triangle :-) 
+
+**Variable length arguments**
+
+At times, the number of arguments in the function call can be a variable during which we the asterisk operator (*) with the parameter to refer to the arguments from current position until the end.
+
 ```diff
-    1
-   1 1
-  1 2 1
- 1 3 3 1
-1 4 6 4 1
+def func (*a):
+    for i in a:
+        print (i)
+
+func (1, 2, 3, [4, 5, 'a', 'b'])
+
+func (1, 2, 3, [4, 5, 'a', 'b'], (1, 2, 'xyz'), '23',
+      {12: 'a', 21: 'b', 31: 'c'},
+      {'a': 12, 'b': ('a', 'b'), 'c': 100})
+```
+
+```diff
+def func (a, *b):
+    for i in b:
+        print (i)
+
+func (1, 2, 3, [4, 5, 'a', 'b'])
+```
+
+```diff
+def func (*a, *b):
+    for i in b:
+        print (i)
+
+func (1, 2, 3, [4, 5, 'a', 'b'])
+```
+
+```diff
+def func (*a, b):
+    for i in b:
+        print (i)
+
+func (1, 2, 3, [4, 5, 'a', 'b'])
+
+func (1, 2, 3, [4, 5, 'a', 'b'], b=36)
 ```
 
 ***
@@ -457,9 +414,7 @@ Example:
 
 **3.** Create a module named _prime_ that consists of a function to generate **n** prime numbers where n is the function parameter. From another program, generate prime numbers by importing _prime_ module.
 
-**4.** Create a module for matrix multiplication, and display the resultant matrix from the importing program.
-
-**5.** Create a module containing a functions for each of the below operations.
-- Finding whether a string is palindrome,
+**5.** Create a module containing a function for each of the below operations.
+- Finding whether a string is palindrome or not,
 - Finding whether two strings are anagrams,
 - Finding all non-alphabetic characters in a string.
