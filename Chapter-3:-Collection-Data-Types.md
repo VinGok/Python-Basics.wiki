@@ -1071,6 +1071,21 @@ companies = {2008: {"Google": 10.98, "Nokia": 3.45, "Samsung": 10.98},\
 2008 [('Nokia', 3.45), ('Samsung', 10.98), ('Google', 10.98)]\
 2009 [('Google', 3.27), ('Samsung', 3.99), ('Nokia', 4.67)]\
 2010 [('Samsung', 4.45), ('Nokia', 5.94), ('Google', 9.89)]
+
+**Solution:**
+
+```diff
+companies = {2008: {"Google": 10.98, "Nokia": 3.45, "Samsung": 10.98},
+             2009: {"Google": 3.27, "Nokia": 4.67, "Samsung": 3.99},
+             2010: {"Google": 9.89, "Nokia": 5.94, "Samsung": 4.45}
+            }
+
+def user(item):
+    return item[1], 100-len(item[0])
+
+for i in companies:
+    print(i, sorted(zip(companies[i].keys(), companies[i].values()), key = user)
+```
 ***
 
 
