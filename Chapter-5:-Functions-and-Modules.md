@@ -72,22 +72,29 @@ print (c)
 ```
 
 ```diff
-def prime (x):
-    for i in range (2,x//2+1):
-        if (x%i == 0):
-            print (x, "is non-prime")
-            break
-    print (x, "is prime")
+import math
 
-prime (31)
-prime (28)
+def func (x):
+    flag = True
+    for i in range (2,math.ceil(x/2)):
+        if (x%i == 0):
+            flag = False
+            break
+
+    if (flag):
+        print (x, "is _____")
+    else:
+        print(x, "is _____")
+
+func (31)
+func (28)
 ```
 
 ```diff
 def consonants (x):
     count = 0
     for i in x:
-        if i.lower() not in "aeiou" and i.isalpha():
+        if  i.isalpha() and i.lower() not in "aeiou":
             count = count + 1
     return count
 
