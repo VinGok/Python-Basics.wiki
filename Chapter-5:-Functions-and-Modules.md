@@ -295,15 +295,6 @@ print ('Value outside function is {0}'.format(total))
 
 **1.** Convert your **HW 9: Alphabet encoding** solutions to a function with two parameters - one for user-input integer and the other for user-input string. Call the function with different user-inputs.
 
-
-**2.** Write a function for each of the below functionalities:
-
-(i) first **n** positive prime numbers,
-(ii) first **n** negative even numbers,
-(iii) first **n** positive odd numbers,
-
-where **n** is a user-input integer. Pass only **n** as argument in function call.
-
 ***
 
 
@@ -349,14 +340,37 @@ func (1, 2, 3, [4, 5, 'a', 'b'])
 func (1, 2, 3, [4, 5, 'a', 'b'], b=36)
 ```
 
+Variable length keyword arguments
+
+```diff
+def func (**a):
+    for i in a.items():
+        print (i)
+
+func (x = 1, y = 2, z = 3)
+
+func (x = [1,2,3], y = ['a','b','c'])
+```
+
+Variable length hybrid arguments
+
+```diff
+def func (*a, **b):
+    for i in a:
+        print ("positional", i)
+    for j in b.items():
+        print ("keyword", j)
+
+func (1, 2, 3, x = [1,2,3], y = ['a','b','c'])
+```
+
 ***
 
 ## Modules
-- Chunks of code that can be used by any Python program
+- Functions and/or variables can be accessed from any Python program by treating files as modules
 - They can be thought of as being similar to functions except for their scope. While functions can be used anywhere in the program it is defined in, modules can be used by any program.
-- Already used built-in modules like _math_ and _decimal_ for mathematical operations with _float_ and _decimal_ data types, respectively.
 - Accessed using _import_ command that executes the codes in the imported module, and makes the entire module available to the importing program.
-- Specific objects can be imported using _from_.
+- Specific objects can be imported using keywords _from_ and _import_.
 
 Example:
 
