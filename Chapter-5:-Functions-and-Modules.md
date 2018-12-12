@@ -296,16 +296,13 @@ print ('Value outside function is {0}'.format(total))
 **1.** Convert your **HW 9: Alphabet encoding** solutions to a function with two parameters - one for user-input integer and the other for user-input string. Call the function with different user-inputs.
 
 
-**2.** Write a function that generates an integer pattern based on a user-input integer (**n**) and a user-input character as per the following table.
+**2.** Write a function for each of the below functionalities:
 
-|**X**|Pattern|
-|-------|---------------------------------------------------------------------------------------|
-|'A' |first **n** positive prime numbers|
-|'B' |first **n** negative prime numbers|
-|'C' |first **n** positive even numbers|
-|'D' |first **n** negative even numbers|
+(i) first **n** positive prime numbers,
+(ii) first **n** negative even numbers,
+(iii) first **n** positive odd numbers,
 
-Pass only **n** and **X** as arguments in function call.
+where **n** is a user-input integer. Pass only **n** as argument in function call.
 
 ***
 
