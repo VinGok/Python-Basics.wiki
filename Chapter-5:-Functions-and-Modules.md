@@ -372,7 +372,29 @@ func (1, 2, 3, x = [1,2,3], y = ['a','b','c'])
 - Accessed using _import_ command that executes the codes in the imported module, and makes the entire module available to the importing program.
 - Specific objects can be imported using keywords _from_ and _import_.
 
-Example:
+
+Example: Program to count the number of vowels and special characters in a string.
+
+```diff
+def vowel_count(x):
+    count = 0
+    for i in x:
+        if (i.isalpha() and i.lower() in "aeiou"):
+            count = count + 1
+    return count
+
+def specialChar_count(x):
+    count = 0
+    for i in x:
+        if (not i.isalpha() and i!= " "):
+            count = count + 1
+    return count
+
+
+string = "This isn't anything useful! :-)"
+print(vowel_count (string))
+print(specialChar_count (string))
+```
 
 ```diff
 ## sys module stores all python interpreter related information
@@ -413,26 +435,6 @@ Example:
 - File with .py extension can be used as module, and should be loaded in system path (_sys.path_)
 - Module name = file name (without the extension)
 
- ```diff
-## file name sum_digits.py saved in system path
-->>> def sum_of_digits(num):
-->>>     total = 0
-->>>     for i in str(num):
-->>>         total += int(i)
-->>>     return total
 
-## another file
-->>> import sum_digits
-->>> print(sum_digits.sum_of_digits(1345))
-13
-```
 ***
 
-## Programming Practice
-
-**3.** Create a module named _prime_ that consists of a function to generate **n** prime numbers where n is the function parameter. From another program, generate prime numbers by importing _prime_ module.
-
-**5.** Create a module containing a function for each of the below operations.
-- Finding whether a string is palindrome or not,
-- Finding whether two strings are anagrams,
-- Finding all non-alphabetic characters in a string.
