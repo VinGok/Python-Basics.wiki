@@ -61,6 +61,18 @@ sign (-10)
 
 We have already used built-in functions like print(), len(), etc.
 
+**General syntax**
+
+```diff
+## function definition
+def function_name(parameters):
+    block of codes 
+    return return_value
+
+## function calling
+value = function_name (arguments)
+```
+
 **More examples:**
 
 ```diff
@@ -104,18 +116,6 @@ num = consonants (a)
 print ("Number of consonants is ", num)
 ```
 
-**General syntax**
-
-```diff
-## function definition
-def function_name(parameters):
-    block of codes 
-    _return_ return_value
-
-## function calling
-value = function_name (arguments)
-```
-
 **Positional arguments** - Assignment of arguments based on positions of parameters in function definition.
 
 ```diff
@@ -155,11 +155,11 @@ print(list(zip(y, x)))
 def func(a, b, c, d):
     return a*b-c+d
 
-num = func (b=1, d=2, a=3, c=4)
-print(num)
+num = func (3, 1, 4, 2)
+print("positional", num)
 
-num = func (d=2, a=3, b=1, c=4)
-print(num)
+num = func (b=1, d=2, a=3, c=4)
+print("keyword", num)
 ```
 
 **Examples of Built-in functions/methods with keyword arguments:**
@@ -230,11 +230,9 @@ print(func(5))
 ```diff
 x = ("this", "is", "python", "language")
 
-print(sorted (x))
+print(sorted (x, reverse = True, key = len))
 
-print(sorted(x, reverse = True))
-
-print(sorted(x, key = len))
+print(sorted(x))
 ```
 
 **Scope of variables**
