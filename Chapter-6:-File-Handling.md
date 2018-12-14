@@ -125,7 +125,7 @@ file.close()
 ## Programming Practice
 
 **1.** The file [movies.txt](https://github.com/VinGok/Python-Basics/blob/master/movies.txt) consists of movie names, year of release, and their genres. Write a Python program to separately count the number of movies \
-(i) with the genre comedy,\
+(i) with the genre **comedy**,\
 (ii) released from 1980 to 2005.
 
 **1.** Write multiplication tables from 1 to 5 into a file such that consecutive tables are placed side-by-side as follows.
