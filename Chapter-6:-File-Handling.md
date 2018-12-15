@@ -118,8 +118,24 @@ print(text)
 file.close()
 ```
 
-
 ***
+
+Automatic file closing after reading/writing.
+
+```diff
+file = open('sample.txt')
+text = file.read()
+print(text)
+
+print("File is closed: ", file.closed)
+
+
+with open('sample.txt') as file:
+    text = file.read()
+    print(text)
+
+print("File is closed: ", file.closed)
+```
 
 
 ## Programming Practice
@@ -128,15 +144,25 @@ file.close()
 (i) with the genre **comedy**,\
 (ii) released from 1980 to 2005.
 
-**1.** Write multiplication tables from 1 to 5 into a file such that consecutive tables are placed side-by-side as follows.
+
+***
+
+
+## Handling CSV files
+
+CSV - Comma Separated Values.\
+This format is typically used while downloading data from a database directly into a file. It uses commas as delimiters between fields.
+
+Reading a CSV file.
+
 ```diff
-1x1=1     2x1=2              5x1=5
-1x2=2     2x2=4              5x2=10
-1x3=3     2x3=6     . . . .  5x3=15
-  .         .                  .
-  .         .                  .
-1x10=10   2x10=20            5x10=50 
+
 ```
 
-Subsequently, read each table into a dictionary as follows, where the keys are integer multiplicands separated by comma (,) and the values are the corresponding products.\
-**dict_table** = {'1,1':1, '1,2':2, '1,3':3, ..., '2,1':2, '2,2':4, ... '5,1':5, '5,2':10, ...., '5,10':50,}
+Writing into a CSV file.
+
+```diff
+
+```
+
+
