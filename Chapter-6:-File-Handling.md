@@ -204,7 +204,7 @@ with open ('tables.csv') as csvFile:
         print(names)
 ```
 
-Writing into a CSV file.
+Writing lists/tuples into a CSV file.
 
 ```diff
 import csv
@@ -231,6 +231,20 @@ with open ('new_tables.csv', 'w') as csvFile:
     for names in data:
         csvWrite.writerow(names)
 ```
+
+Writing dictionary into a CSV file.
+
+```diff
+import csv
+
+data = {"6":"Fred","Canary":"Mr","24 The Street":"AU"}
+
+with open ('new_tables.csv', 'w') as csvFile:
+    csvWrite = csv.writer(csvFile, delimiter = ':')
+    for names in data:
+        csvWrite.writerow((names, data[names]))
+```
+
 
 Appending a CSV file.
 
