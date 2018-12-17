@@ -240,7 +240,7 @@ import csv
 data = {"6":"Fred","Canary":"Mr","24 The Street":"AU"}
 
 with open ('new_tables.csv', 'w') as csvFile:
-    csvWrite = csv.writer(csvFile, delimiter = ':')
+    csvWrite = csv.writer(csvFile, delimiter = ',')
     for names in data:
         csvWrite.writerow((names, data[names]))
 ```
@@ -269,6 +269,8 @@ with open ('new_tables.csv', 'w') as csvFile:
     csvWrite = csv.writer(csvFile, delimiter = ',')
     for names in data:
         csvWrite.writerow(names)
+    csvWrite.writerow("")
+    csvWrite.writerow("")
 
 with open ('new_tables.csv', 'a') as csvFile:
     csvWrite = csv.writer(csvFile, delimiter = ',')
