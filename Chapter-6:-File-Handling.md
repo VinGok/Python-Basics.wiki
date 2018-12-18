@@ -75,22 +75,6 @@ file_read.close()
 
 If the file is present, new contents are appended to the old ones. Otherwise, a new file is created.
 
-***
-
-
-Importance of closing a file.
-
-```diff
-file = open('sample.txt','w')
-text = "We are currently studying file handling.\nThis is an example to demonstrate file write."
-file.write(text)
-
-file = open('sample.txt')
-text = file.read()
-print(text)
-file.close()
-```
-
 If a file is kept open even after it's usage, then it unnecessarily consumes space in RAM.
 ***
 
