@@ -84,7 +84,7 @@ If a file is kept open even after it's usage, then it unnecessarily consumes spa
 |r |Read mode; pointer at the start|
 |w |Write mode; pointer at the start|
 |a |Append mode; pointer at the end|
-|r+|Read and write mode; pointer at the start|
+|w+|Write and read mode; pointer at the start|
 |a+|Append and read mode; pointer at the end|
 
 ***
