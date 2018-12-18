@@ -17,7 +17,8 @@ file.write(text)
 file.close()
 ```
 
-If a file is present, write replaces the contents with new ones. Otherwise, a new file is created.
+If a file is present, write replaces the contents with new ones. Otherwise, a new file is created.\
+**write**() takes only string as an argument.
 ***
 
 Reading from a .txt file
@@ -28,6 +29,10 @@ text = file.read()
 print(text)
 file.close()
 ```
+**read**() return a string.
+
+***
+
 
 Reading a file line-by-line
 
@@ -40,6 +45,10 @@ while True:
     else:
         break
 ```
+**readline**() returns a string.
+
+***
+
 
 Reading a file into a list
 
@@ -56,7 +65,7 @@ print(text)
 file.close()
 ```
 
-If a file is present, its contents are read into the variable as a string. Otherwise, 'file not found' error is received.
+**readlines**() returns a list.
 ***
 
 Append an existing .txt file - pointer at the end of the file.
