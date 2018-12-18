@@ -481,13 +481,13 @@ Write a Python program to determine\
 **List Example:** Remove list items with length more than 10. **["himalayas", "mountain ranges", "mighty nature", "Cauveri"]**
 
 ```diff
-list_strings = ["mountain ranges", "mighty nature", "himalayas", "Cauveri"]
+names = ["mountain ranges", "mighty nature", "himalayas", "Cauveri"]
 
-for i in list_strings:
+for i in names:
     if (len(i) > 10):
-        list_strings.remove(i)
+        names.remove(i)
 
-print(list_strings)
+print(names)
 ```
 
 ## Copying Data Types
