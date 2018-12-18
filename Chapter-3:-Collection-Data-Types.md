@@ -478,10 +478,10 @@ Write a Python program to determine\
 
 ***
 
-**List Example:** Remove list items with length more than 10. **["himalayas", "mountain ranges", "mighty nature", "Cauveri"]**
+**List Example:**
 
 ```diff
-names = ["mountain ranges", "mighty nature", "himalayas", "Cauveri"]
+names = ["mountain ranges", "mighty nature", "Himalayas", "Kaveri"]
 
 for i in names:
     if (len(i) > 10):
@@ -503,6 +503,8 @@ Assigning a value to a variable is nothing but binding the variable to the refer
 ->>> child = parent
 ->>> print (parent, child)
 [1, 2, 3] [1, 2, 3]
+
+->>> print(id(parent), id(child))
 
 ->>> child.append(4)
 ->>> print (child, parent)
