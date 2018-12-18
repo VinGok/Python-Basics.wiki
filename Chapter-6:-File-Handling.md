@@ -1,19 +1,20 @@
 It is pretty common in any programming language to transact with data files . Python provides a rich set of features to interact (read and write) with files stored in computer memory.
 
-**File handling Methods**
+**.txt File handling functions**
 
-- **write**() is used to extract the contents of an existing file
-- **read**() is used to write or append data into an existing file depending on the mode
-- **open**() is used to open a new or existing file and set its mode
+- **open**() is used to get access to a new or existing file
+- **read**() is used to extract the contents of an existing file
+- **write**() is used to write or append data into an existing file
+- **close**() is used to clear file contents from cache
 
 Writing to a .txt file
 
 ```diff
 ## writing into 'sample.txt' file
-file_write = open('sample.txt','w')
-text_write = "We are currently studying file handling.\nThis is an example to demonstrate file write."
-file_write.write(text_write)
-file_write.close()
+file = open('sample.txt','w')
+text = "We are currently studying file handling.\nThis is an example to demonstrate file write."
+file.write(text)
+file.close()
 ```
 
 If a file is present, write replaces the contents with new ones. Otherwise, a new file is created.
@@ -22,10 +23,10 @@ If a file is present, write replaces the contents with new ones. Otherwise, a ne
 Reading from a .txt file
 
 ```diff
-file_read = open('sample.txt')
-text_read = file_read.read()
-print(text_read)
-file_read.close()
+file = open('sample.txt')
+text = file.read()
+print(text)
+file.close()
 ```
 
 Reading a file line-by-line
@@ -40,7 +41,7 @@ while True:
         break
 ```
 
-Reading a file line-by-line into a list
+Reading a file into a list
 
 ```diff
 file = open('sample.txt', 'w')
