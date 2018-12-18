@@ -138,8 +138,19 @@ print("File is closed: ", file.closed)
 CSV - Comma Separated Values.\
 This format is typically used while downloading data from a database directly into a file. It uses commas as delimiters between fields.
 
+Database
+
+|ID|Firstname|Surname|Title|Address|Country|
+|---------|------------------------|------------------------|-----------|------------------------------------|----|
+|1|Polly|Parrot|Miss|42 The Lane|CZ|
+|2|Mabel|Canary|Mrs|24 The Street|SK|
+|3|Zöe|Zebra|Ms|856 The Avenue|IN|
+|4|José|Arara|Miss|Nenhuma Rua|OS|
+
+Equivalent CSV format
+
 ```diff
-id,firstnames,surname,title,address,Country
+ID,Firstname,Surname,Title,Address,Country
 1,Polly,Parrot,Miss,42 The Lane,CZ
 2,Mabel,Canary,Mrs,24 The Street,SK
 3,Zöe,Zebra,Ms,856 The Avenue,IN
