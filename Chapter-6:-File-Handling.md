@@ -24,12 +24,13 @@ If a file is present, write replaces the contents with new ones. Otherwise, a ne
 Reading from a .txt file
 
 ```diff
-file = open('sample.txt')
+file = open('sample.txt', 'r')
 text = file.read()
 print(text)
 file.close()
 ```
-**read**() return a string.
+**read**() returns a string.\
+If a mode is not specified, the file is open in read mode by default.
 
 ***
 
