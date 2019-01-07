@@ -85,5 +85,22 @@ Interactive mode: **Application**--> **Programming** --> **IDLE**. To execute, t
 Script mode: **Application**--> **Programming** --> **IDLE** --> **File**--> **New File** --> Save it with **.py** extension. To execute, type a command and press **F5**.
 ***
 
+## Examination Structure:
+
+**Part 1 - Objective type**
+
+- mostly analyzing code snippets to determine output
+- 15 questions, 35 marks, 75 minutes
+- no access to books, internet, or any other materials
+- obtain passing score for qualifying to Part 2 
+- score also determines the level of your Part 2 question
+
+**Part 2 - Programming**
+
+- has one question each in **basic** and **advanced** levels
+- 
+
+**Calculating score**
+
 Feel free to contact us for anything related to the course at **vgokhale@prf.jcu.cz**, **mvohnoutova@prf.jcu.cz**
 
