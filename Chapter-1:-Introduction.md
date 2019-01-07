@@ -92,15 +92,35 @@ Script mode: **Application**--> **Programming** --> **IDLE** --> **File**--> **N
 - mostly analyzing code snippets to determine output
 - 15 questions, 35 marks, 75 minutes
 - no access to books, internet, or any other materials
-- obtain passing score for qualifying to Part 2 
+- obtain passing score (40%) or higher to qualify for Part 2 
 - score also determines the level of your Part 2 question
 
 **Part 2 - Programming**
 
-- has one question each in **basic** and **advanced** levels
-- 
+- two levels (a) **basic** (40% <= score < 70% in Part 1), and (b) **advanced** (score > 70% in Part 1)
+- each level has a programming task
+- you can access books, materials copied in a memory drive; no internet
+- output will be evaluated for all boundary conditions; penalty if we identify flaws in your program
 
-**Calculating score**
+***
+
+
+**Grading Scheme**
+
+- homeworks carry a weightage of 25% 
+- **basic** and **advanced** levels of Part 2 have weights of 40% and 50%, respectively
+- rest will be for Part 1
+- total score will be evaluated on a scale of 100
+
+|Score|Grade|
+|------------------------|----------------------------------------------------------------------------------|
+|80-100 |A|
+|65-79 |B|
+|50-64|C|
+|40-49|D|
+
+***
+
 
 Feel free to contact us for anything related to the course at **vgokhale@prf.jcu.cz**, **mvohnoutova@prf.jcu.cz**
 
