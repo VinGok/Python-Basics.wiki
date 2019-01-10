@@ -97,7 +97,8 @@ Script mode: **Application**--> **Programming** --> **IDLE** --> **File**--> **N
 
 **Part 2 - Programming**
 
-- two levels (a) **basic** (40% <= score < 70% in Part 1), and (b) **advanced** (score > 70% in Part 1)
+- two levels 
+(a) **basic** (40% <= score < 70% in Part 1), (b) **advanced** (score > 70% in Part 1)
 - each level has a programming task
 - deadline of 3 hrs (180 minutes) from the start
 - you can access books, materials copied in a memory drive; no internet
