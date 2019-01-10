@@ -92,7 +92,7 @@ Script mode: **Application**--> **Programming** --> **IDLE** --> **File**--> **N
 - mostly analyzing code snippets to determine output
 - 15 questions, 35 marks, 75 minutes
 - no access to books, internet, or any other materials
-- obtain passing score (40%) or higher to qualify for Part 2 
+- obtain passing score (roughly 40%) or higher to qualify for Part 2 
 - score also determines the level of your Part 2 question
 
 **Part 2 - Programming**
@@ -109,7 +109,7 @@ Script mode: **Application**--> **Programming** --> **IDLE** --> **File**--> **N
 **Grading Scheme**
 
 - total score will be evaluated on a scale of 100
-- homeworks carry a weightage of 25% 
+- HWs carry a weightage of 25% 
 - the score of Part 1 will be scaled to 25
 - **basic** and **advanced** levels of Part 2 will be evaluated on a scale of 40 and 50, respectively
 - total score is the sum of scores from these three components (HW + Part 1 + Part 2)
