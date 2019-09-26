@@ -1088,7 +1088,30 @@ def user(item):
 for i in companies:
     print(i, sorted(zip(companies[i].keys(), companies[i].values()), key = user)
 ```
-***
+***How can I merge two Python dictionaries in a single expression?***
+```diff
+->>> x = {'a': 1, 'b': 2}
+->>> y = {'b': 3, 'c': 4}
+->>> z1=zip(x,y)
+->>> z1
+<zip object at 0x02DEA5A8>
+->>> z1=dict(zip(x,y))
+->>> z1
+{'a': 'c', 'b': 'b'}  # WRONG
+>>> z2=x.copy()
+>>> z2.update(y)
+>>> z2
+{'a': 1, 'c': 4, 'b': 3}
+
+->>> z3 = dict(x.items() | y.items())
+->>> z3
+{'a': 1, 'c': 4, 'b': 3}
+
+->>> z4={**x,**y}  # python above v.3.5
+{'a': 1, 'c': 4, 'b': 3}
+->>> z4
+{'a': 1, 'c': 4, 'b': 3}
+```
 
 
 
