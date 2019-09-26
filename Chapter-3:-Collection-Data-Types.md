@@ -1112,6 +1112,10 @@ for i in companies:
 ->>> z4
 {'a': 1, 'c': 4, 'b': 3}
 ```
+In these examples, Python merges dictionary keys
+in the order listed in the expression, overwriting 
+duplicates from left to right.
+
 
 
 
